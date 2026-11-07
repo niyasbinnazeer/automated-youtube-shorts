@@ -162,6 +162,7 @@ def execute_deal_pipeline(
                 description=meta["description"],
                 tags=meta["tags"],
                 privacy_status=privacy,
+                pinned_comment=meta.get("pinned_comment", ""),
             )
         except Exception as e:
             print(f"YouTube upload error: {e}")

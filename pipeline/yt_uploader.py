@@ -162,6 +162,7 @@ def upload_short_to_youtube(
     client_secrets_file: str = "client_secrets.json",
     token_pickle_file: str = "token.pickle",
     privacy_status: str = "unlisted",
+    pinned_comment: str = "",
     dry_run: bool = False,
 ) -> Optional[str]:
     """Uploads video to YouTube using official YouTube Data API v3.
@@ -221,19 +222,42 @@ def upload_short_to_youtube(
     video_url = f"https://youtube.com/shorts/{video_id}"
     print(f"\nSuccessfully uploaded: {video_url} (Status: {privacy_status})")
 
+    # Attempt to post top-level affiliate deal comment automatically
+    if pinned_comment:
+        post_video_comment(youtube, video_id, pinned_comment)
+
     # Send mobile handoff alert
     alert_msg = (
         f"🎬 *Short Uploaded!* ({privacy_status.upper()})\n\n"
         f"*{title}*\n"
-        f"Link: {video_url}\n\n"
-        f"👉 *Next Action (30s):*\n"
-        f"1. Open YouTube Studio App\n"
-        f"2. Tap Edit -> Products\n"
-        f"3. Attach product tag sticker and set Public!"
+        f"Link: {video_url}\n"
     )
     send_telegram_alert(alert_msg)
 
     return video_id
+
+
+def post_video_comment(youtube, video_id: str, comment_text: str) -> Optional[str]:
+    """Posts a top-level affiliate link comment on the uploaded video."""
+    if not comment_text:
+        return None
+    try:
+        body = {
+            "snippet": {
+                "videoId": video_id,
+                "topLevelComment": {
+                    "snippet": {
+                        "textOriginal": comment_text
+                    }
+                }
+            }
+        }
+        res = youtube.commentThreads().insert(part="snippet", body=body).execute()
+        print(f"✓ Top affiliate comment posted on video {video_id}!")
+        return res.get("id")
+    except Exception as e:
+        print(f"Auto-comment note (requires youtube.force-ssl scope): {e}")
+        return None
 
 
 def main():
