@@ -58,6 +58,8 @@ def format_youtube_metadata(
         "⚖️ AFFILIATE DISCLOSURE:",
         "This video contains affiliate links. When you purchase through links in this description, I earn an affiliate commission at zero additional cost to you.",
         "",
+        "🎵 Music: 'Cipher' by Kevin MacLeod (incompetech.com) Licensed under Creative Commons By Attribution 4.0",
+        "",
         "#Shorts #TechShorts #AmazonFinds #AmazonDeals #TechGadgets #Gadgets2026 #DealCircuit",
     ])
 
