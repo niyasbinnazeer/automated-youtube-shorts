@@ -1,0 +1,65 @@
+name: Autonomous YouTube Shorts Publisher
+
+on:
+  schedule:
+    # Runs 3 times a day at peak Indian mobile hours (UTC times):
+    # 03:30 UTC = 09:00 AM IST (Morning commute)
+    # 08:00 UTC = 01:30 PM IST (Lunch break)
+    # 14:00 UTC = 07:30 PM IST (Evening peak)
+    - cron: '30 3 * * *'
+    - cron: '0 8 * * *'
+    - cron: '0 14 * * *'
+  workflow_dispatch: # Allows manual 1-click trigger from GitHub website anytime
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Allows committing updated history and tracker back to repo
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install System Dependencies (FFmpeg & Fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-montserrat
+
+      - name: Install Python Requirements
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore YouTube OAuth Credentials
+        run: |
+          if [ -n "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" ]; then
+            echo "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" > client_secrets.json
+          fi
+          if [ -n "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" ]; then
+            echo "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" | base64 -d > token.pickle
+          fi
+
+      - name: Execute Autonomous Shorts Pipeline (Unlisted)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+          GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
+          DEFAULT_CTA_MODE: description
+        run: |
+          python run_pipeline.py --privacy unlisted
+
+      - name: Commit & Push Updated History and Tracker
+        run: |
+          git config --global user.name "Autonomous Shorts Bot"
+          git config --global user.email "bot@dealcircuit.daily"
+          git add data/history.json data/tagging_tracker.csv data/tagging_tracker.md
+          git commit -m "Auto-update deal history & tracker [skip ci]" || echo "No changes to commit"
+          git push
+

@@ -1,0 +1,21 @@
+# Core Voice & Audio
+edge-tts>=6.1.12
+mutagen>=1.47.0
+imageio-ffmpeg>=0.6.0
+
+# Gemini AI Scripting
+google-genai>=0.1.1
+google-generativeai>=0.8.0
+
+# Deal Scraping & HTTP
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+pillow>=10.0.0
+
+# YouTube Data API v3 & Auth
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
+
+# Environment & Utilities
+python-dotenv>=1.0.0

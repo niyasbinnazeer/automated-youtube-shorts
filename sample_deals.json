@@ -1,0 +1,21 @@
+[
+  {
+    "title": "ANC Wireless Gaming Headphones",
+    "deal_price": "₹1,499",
+    "original_price": "₹3,999",
+    "discount": "62% OFF",
+    "features": "40mm deep bass drivers, low latency gaming mode, 50-hour battery life",
+    "image_path": "assets/sample_products/test_product.jpg",
+    "affiliate_url": "https://amzn.to/sample-headphones"
+  },
+  {
+    "title": "Smart Fitness Tracker Watch",
+    "deal_price": "₹1,199",
+    "original_price": "₹2,999",
+    "discount": "60% OFF",
+    "features": "1.83-inch HD display, 120+ sports modes, Bluetooth calling, IP68 waterproof",
+    "image_path": "assets/sample_products/test_product.jpg",
+    "affiliate_url": "https://amzn.to/sample-watch"
+  }
+]
+

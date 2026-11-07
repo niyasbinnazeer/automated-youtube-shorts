@@ -1,0 +1,12 @@
+# 📋 Autonomous YouTube Shorts Tagging Tracker
+
+> [!TIP]
+> To tag products on your phone: Copy the **ASIN / Search Key** below, open the **YouTube Studio App**, tap the video ➔ **Edit** ➔ **Products**, paste the ASIN, tap Tag, and set to Public!
+
+| Date & Time | Product | Tag Search Key (ASIN) | Deal Price | YouTube Short | Studio Edit Link | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-07 23:28 | [ECOVACS Deebot N50 Pro Omni](https://www.amazon.in/dp/B0GKFDM4JZ?tag=dealcircuit08-21) | `B0GKFDM4JZ` | Rs. 59,999 | [Watch Short](https://youtube.com/shorts/0DH7opi0LA4) | [Studio Edit](https://studio.youtube.com/video/0DH7opi0LA4/edit) | **Uploaded Unlisted (Ready to Tag)** |
+| 2026-11-07 23:28 | [HIGHSPARK 925 Silver Solitaire](https://www.amazon.in/dp/B091TGF4LL?tag=dealcircuit08-21) | `B091TGF4LL` | Rs. 758 | Pending | N/A | **Ready to Tag** |
+| 2026-11-07 23:29 | [GIVA 925 Silver 18k Gold](https://www.amazon.in/dp/B09PBR3H44?tag=dealcircuit08-21) | `B09PBR3H44` | ₹849 | Pending | N/A | **Rendered Local** |
+| 2026-11-07 23:47 | [MAIRA 925 Sterling Silver Styl](https://www.amazon.in/dp/B0DJ1714S8?tag=dealcircuit08-21) | `B0DJ1714S8` | ₹662 | Pending | N/A | **Rendered Local** |
+| 2026-11-08 00:06 | [White Metal Floral Silver Plat](https://www.amazon.in/dp/B08JZGVWVC?tag=dealcircuit08-21) | `B08JZGVWVC` | ₹95 | [Watch Short](https://youtube.com/shorts/FX0EPS-aAwI) | [Studio Edit](https://studio.youtube.com/video/FX0EPS-aAwI/edit) | **Uploaded Unlisted (Ready to Tag)** |

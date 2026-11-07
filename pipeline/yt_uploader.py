@@ -1,0 +1,304 @@
+from __future__ import annotations
+"""YouTube Upload & Mobile Handoff Module.
+
+Uploads rendered Shorts as UNLISTED via YouTube Data API v3,
+and alerts Telegram for the 30-second mobile product tagging checkpoint.
+"""
+
+import os
+import sys
+import re
+import pickle
+import argparse
+from pathlib import Path
+from typing import Optional, Dict, Any, Union, List
+import requests
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+def format_youtube_metadata(
+    title: str,
+    deal_price: str,
+    original_price: str = "",
+    discount: str = "",
+    features: str = "",
+    affiliate_url: str = "",
+) -> Dict[str, Any]:
+    """Generates high-CTR title, structured description with primary link at line 1, pinned comment, and SEO tags."""
+    clean_title = title.split("|")[0].split("(")[0].strip()
+    if len(clean_title) > 42:
+        clean_title = clean_title[:40].rstrip() + ".."
+
+    disc_tag = f"[{discount}] " if discount else "🔥 "
+    yt_title = f"{disc_tag}{clean_title} Drop! ⚡ Only {deal_price} #Shorts"
+    if len(yt_title) > 75:
+        yt_title = yt_title[:71].rstrip() + "... #Shorts"
+
+    desc_lines = []
+    if affiliate_url:
+        desc_lines.extend([
+            f"⚡ GRAB THIS DEAL HERE: {affiliate_url}",
+            "⚠️ Flash discount verified at time of recording. Price may change soon!",
+            "",
+        ])
+
+    desc_lines.extend([
+        f"🔥 Deal: {title}",
+        f"💰 Offer Price: {deal_price}" + (f" (MRP: {original_price})" if original_price else ""),
+        f"🎯 Highlights: {features or 'Smart compact design, premium durability, high performance'}",
+        "",
+        "🛒 HOW TO BUY / TAGGED PRODUCTS:",
+        "1. Tap the [View Products] sticker on screen!",
+        f"2. Or click the direct Amazon deal link: {affiliate_url or 'Link in bio'}",
+        "",
+        "🔔 SUBSCRIBE for 3 daily hidden Amazon price crashes and secret tech steals!",
+        "",
+        "⚖️ AFFILIATE DISCLOSURE:",
+        "This video contains affiliate links. When you purchase through links in this description, I earn an affiliate commission at zero additional cost to you.",
+        "",
+        "#Shorts #TechShorts #AmazonFinds #AmazonDeals #TechGadgets #Gadgets2026 #DealCircuit",
+    ])
+
+    pinned_comment = (
+        f"🔥 DIRECT DEAL LINK ({discount}): {affiliate_url}\n"
+        f"⏰ Flash discount active at upload! Tap 'View Products' or the link above before it expires.\n"
+        f"🔔 Subscribe to catch the next 3 price crashes today!"
+    )
+
+    tags = [
+        "Shorts",
+        "YouTube Shorts",
+        "tech gadgets",
+        "amazon finds",
+        "amazon tech finds",
+        "gadgets 2026",
+        "cool tech under 1000",
+        "best tech deals",
+        "amazon gadgets india",
+        "smart home gadgets",
+        "tech deals",
+        "viral gadgets",
+        "deals of the day",
+        "amazon affiliate",
+    ]
+
+    # YouTube Data API prohibits < and > in title and description
+    clean_desc = re.sub(r"[<>]", "", "\n".join(desc_lines))
+    clean_yt_title = re.sub(r"[<>]", "", yt_title)
+
+    return {
+        "title": clean_yt_title,
+        "description": clean_desc,
+        "pinned_comment": pinned_comment,
+        "tags": tags,
+    }
+
+
+def send_telegram_alert(message: str) -> bool:
+    """Sends notification to Telegram bot."""
+    bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+
+    if not bot_token or not chat_id:
+        return False
+
+    url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+    payload = {
+        "chat_id": chat_id,
+        "text": message,
+        "parse_mode": "Markdown",
+    }
+    try:
+        res = requests.post(url, json=payload, timeout=10)
+        return res.status_code == 200
+    except Exception as e:
+        print(f"Telegram notification warning: {e}")
+        return False
+
+
+def get_authenticated_service(
+    client_secrets_file: str = "client_secrets.json",
+    token_pickle_file: str = "token.pickle",
+):
+    """Performs or refreshes OAuth2 authentication and returns YouTube service."""
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+
+    SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+    creds = None
+
+    if Path(token_pickle_file).exists():
+        try:
+            with open(token_pickle_file, "rb") as token:
+                creds = pickle.load(token)
+        except Exception:
+            creds = None
+
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            print("\n🔑 Launching browser for YouTube OAuth authorization...")
+            print("Please select your YouTube account/channel and grant permission.")
+            flow = InstalledAppFlow.from_client_secrets_file(client_secrets_file, SCOPES)
+            creds = flow.run_local_server(port=0)
+        with open(token_pickle_file, "wb") as token:
+            pickle.dump(creds, token)
+        print("✓ Successfully authenticated! Credentials saved to token.pickle.")
+
+    return build("youtube", "v3", credentials=creds)
+
+
+def upload_short_to_youtube(
+    video_path: Union[str, Path],
+    title: str,
+    description: str,
+    tags: Optional[List[str]] = None,
+    client_secrets_file: str = "client_secrets.json",
+    token_pickle_file: str = "token.pickle",
+    privacy_status: str = "unlisted",
+    dry_run: bool = False,
+) -> Optional[str]:
+    """Uploads video to YouTube using official YouTube Data API v3.
+
+    Returns the uploaded YouTube Video ID or None if credentials are not configured.
+    """
+    path = Path(video_path).resolve()
+    if not path.exists():
+        raise FileNotFoundError(f"Video file not found: {path}")
+
+    if dry_run:
+        print("\n" + "=" * 60)
+        print("🔍 [DRY-RUN] YOUTUBE UPLOAD PREVIEW")
+        print("=" * 60)
+        print(f"📁 Video:       {path.name} ({path.stat().st_size / (1024*1024):.2f} MB)")
+        print(f"📌 Title:       {title}")
+        print(f"🔒 Visibility:  {privacy_status.upper()}")
+        print(f"🏷️ Tags:        {', '.join(tags or [])}")
+        print(f"📝 Description:\n{description}")
+        print("=" * 60)
+        return "mock_video_id_dry_run"
+
+    secrets_path = Path(client_secrets_file)
+    if not secrets_path.exists():
+        print(f"\n[YouTube Upload Pending] {client_secrets_file} not found.")
+        print(f"Video is ready for manual upload at: {path}")
+        return None
+
+    from googleapiclient.http import MediaFileUpload
+
+    youtube = get_authenticated_service(client_secrets_file, token_pickle_file)
+
+    body = {
+        "snippet": {
+            "title": title[:100],
+            "description": description,
+            "tags": tags or ["Shorts", "Deals", "Affiliate"],
+            "categoryId": "22",  # People & Blogs / Shopping
+        },
+        "status": {
+            "privacyStatus": privacy_status,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+
+    media = MediaFileUpload(str(path), chunksize=-1, resumable=True, mimetype="video/mp4")
+    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+
+    response = None
+    print(f"Uploading {path.name} to YouTube ({privacy_status})...")
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"Uploaded {int(status.progress() * 100)}%...")
+
+    video_id = response.get("id")
+    video_url = f"https://youtube.com/shorts/{video_id}"
+    print(f"\nSuccessfully uploaded: {video_url} (Status: {privacy_status})")
+
+    # Send mobile handoff alert
+    alert_msg = (
+        f"🎬 *Short Uploaded!* ({privacy_status.upper()})\n\n"
+        f"*{title}*\n"
+        f"Link: {video_url}\n\n"
+        f"👉 *Next Action (30s):*\n"
+        f"1. Open YouTube Studio App\n"
+        f"2. Tap Edit -> Products\n"
+        f"3. Attach product tag sticker and set Public!"
+    )
+    send_telegram_alert(alert_msg)
+
+    return video_id
+
+
+def main():
+    parser = argparse.ArgumentParser(description="YouTube Uploader & Telegram Handoff")
+    parser.add_argument("--video", type=str, default="", help="Path to MP4 video file to upload")
+    parser.add_argument("--title", type=str, default="", help="Custom video title")
+    parser.add_argument("--desc", type=str, default="", help="Custom video description")
+    parser.add_argument("--price", type=str, default="", help="Deal price for metadata formatting")
+    parser.add_argument("--mrp", type=str, default="", help="Original MRP")
+    parser.add_argument("--discount", type=str, default="", help="Discount percentage")
+    parser.add_argument("--affiliate-url", type=str, default="", help="Amazon affiliate product link")
+    parser.add_argument("--privacy", type=str, default="unlisted", choices=["public", "unlisted", "private"], help="Privacy status (default: unlisted)")
+    parser.add_argument("--test-meta", action="store_true", help="Print formatted metadata sample")
+    parser.add_argument("--test-telegram", action="store_true", help="Send test message to Telegram bot")
+    parser.add_argument("--auth", action="store_true", help="Run one-time YouTube OAuth authorization in browser")
+    args = parser.parse_args()
+
+    if args.auth:
+        print("Starting one-time YouTube OAuth setup...")
+        get_authenticated_service()
+    elif args.video:
+        vid_path = Path(args.video).resolve()
+        if not vid_path.exists():
+            print(f"Error: Video file not found: {args.video}")
+            sys.exit(1)
+
+        title = args.title or vid_path.stem.replace("_short", "").replace("_", " ")
+        if args.desc:
+            desc = args.desc
+            tags = ["Shorts", "Deals", "Affiliate"]
+        else:
+            meta = format_youtube_metadata(
+                title=title,
+                deal_price=args.price or "Special Price",
+                original_price=args.mrp or "",
+                discount=args.discount or "",
+                affiliate_url=args.affiliate_url or "",
+            )
+            title = meta["title"]
+            desc = meta["description"]
+            tags = meta["tags"]
+
+        upload_short_to_youtube(
+            video_path=vid_path,
+            title=title,
+            description=desc,
+            tags=tags,
+            privacy_status=args.privacy,
+        )
+    elif args.test_meta:
+        meta = format_youtube_metadata(
+            title="Premium Wireless Earbuds",
+            deal_price="₹1,499",
+            original_price="₹3,999",
+            discount="62% OFF",
+            features="Active Noise Cancelling, 40-hr battery, fast USB-C charge",
+            affiliate_url="https://amzn.to/sample-earbuds",
+        )
+        print("TITLE:\n", meta["title"])
+        print("\nDESCRIPTION:\n", meta["description"])
+        print("\nTAGS:\n", meta["tags"])
+    elif args.test_telegram:
+        success = send_telegram_alert("🚀 *Test Alert:* Antigravity YouTube Shorts pipeline is ready!")
+        print("Telegram alert sent successfully!" if success else "Telegram credentials not configured in .env.")
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    main()

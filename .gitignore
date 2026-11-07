@@ -1,0 +1,28 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment Variables & Secrets
+.env
+client_secrets.json
+token.pickle
+token.json
+
+# Ephemeral & Output Files
+temp/*
+!temp/.gitkeep
+output/*
+!output/.gitkeep
+
+# OS generated
+.DS_Store
+Thumbs.db
+scheduler.log
+
