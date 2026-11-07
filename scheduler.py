@@ -112,7 +112,7 @@ def process_next_deal(upload: bool = False, queue_path: Path = QUEUE_FILE) -> Op
             return execute_deal_pipeline(
                 deal=discovered,
                 upload=upload,
-                privacy="unlisted",
+                privacy="public",
             )
         print("No fresh Amazon deals found at this time.")
         return None

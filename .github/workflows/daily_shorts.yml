@@ -46,14 +46,14 @@ jobs:
             echo "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" | base64 -d > token.pickle
           fi
 
-      - name: Execute Autonomous Shorts Pipeline (Unlisted)
+      - name: Execute Autonomous Shorts Pipeline (Public)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
           DEFAULT_CTA_MODE: description
         run: |
-          python run_pipeline.py --privacy unlisted
+          python run_pipeline.py --privacy public
 
       - name: Commit & Push Updated History and Tracker
         run: |

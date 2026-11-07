@@ -199,7 +199,7 @@ def execute_deal_pipeline(
     return rendered_video
 
 
-def run_autonomous_discovery(upload: bool = True, privacy: str = "unlisted", min_discount: int = 35) -> Optional[Path]:
+def run_autonomous_discovery(upload: bool = True, privacy: str = "public", min_discount: int = 35) -> Optional[Path]:
     """Autonomous entrypoint: finds top fresh deal from Amazon and executes pipeline."""
     deal = discover_top_deal(min_discount_pct=min_discount)
     if not deal:
@@ -220,7 +220,7 @@ def main():
     parser.add_argument("--demo", action="store_true", help="Run pipeline with built-in demo deal")
     parser.add_argument("--min-discount", type=int, default=35, help="Minimum discount percentage threshold for auto-discovery (default: 35)")
     parser.add_argument("--no-upload", action="store_true", help="Disable YouTube upload (local render only)")
-    parser.add_argument("--privacy", type=str, default="unlisted", choices=["public", "unlisted", "private"], help="YouTube privacy status (default: unlisted)")
+    parser.add_argument("--privacy", type=str, default="public", choices=["public", "unlisted", "private"], help="YouTube privacy status (default: public)")
     parser.add_argument("--music", type=str, default="assets/music/tech_cipher.mp3", help="Background music track (default: safe tech_cipher.mp3)")
     parser.add_argument("--voice", type=str, default="en-IN-NeerjaNeural", help="Neural voice model")
     parser.add_argument("--title", type=str, default="", help="Manual product title override")
