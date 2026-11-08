@@ -15,6 +15,8 @@ from typing import Optional, Dict, Any, Union, List
 import requests
 from dotenv import load_dotenv
 
+from pipeline.url_cleaner import get_clean_affiliate_url
+
 load_dotenv()
 
 
@@ -31,16 +33,32 @@ def format_youtube_metadata(
     if len(clean_title) > 42:
         clean_title = clean_title[:40].rstrip() + ".."
 
+    clean_aff_url = get_clean_affiliate_url(affiliate_url) if affiliate_url else ""
+
     disc_tag = f"[{discount}] " if discount else "🔥 "
     yt_title = f"{disc_tag}{clean_title} Drop! ⚡ Only {deal_price} #Shorts"
     if len(yt_title) > 75:
         yt_title = yt_title[:71].rstrip() + "... #Shorts"
 
+    tg_link = os.getenv("TELEGRAM_CHANNEL_LINK", "https://t.me/DealCircuitDaily")
+    wa_link = os.getenv("WHATSAPP_CHANNEL_LINK", "")
+    web_link = os.getenv("DEALS_WEBSITE_LINK", "")
+
+    community_lines = [
+        "🚀 JOIN OUR VIP DEALS COMMUNITY (50+ Daily Flash Steals!):",
+        f"📱 Telegram: {tg_link}",
+    ]
+    if wa_link:
+        community_lines.append(f"💬 WhatsApp Channel: {wa_link}")
+    if web_link:
+        community_lines.append(f"🌐 Deals Website: {web_link}")
+    community_lines.append("")
+
     desc_lines = []
-    if affiliate_url:
+    if clean_aff_url:
         desc_lines.extend([
-            f"⚡ GRAB THIS DEAL HERE: {affiliate_url}",
-            "⚠️ Flash discount verified at time of recording. Price may change soon!",
+            f"⚡ GRAB THIS DEAL HERE: {clean_aff_url}",
+            "⚠️ Flash discount verified at upload. Price may change soon!",
             "",
         ])
 
@@ -49,11 +67,11 @@ def format_youtube_metadata(
         f"💰 Offer Price: {deal_price}" + (f" (MRP: {original_price})" if original_price else ""),
         f"🎯 Highlights: {features or 'Smart compact design, premium durability, high performance'}",
         "",
-        "🛒 HOW TO BUY / TAGGED PRODUCTS:",
-        "1. Tap the [View Products] sticker on screen!",
-        f"2. Or click the direct Amazon deal link: {affiliate_url or 'Link in bio'}",
+        "🛒 HOW TO BUY:",
+        f"👉 Direct Amazon Link: {clean_aff_url or 'Link in bio'}",
         "",
-        "🔔 SUBSCRIBE for 3 daily hidden Amazon price crashes and secret tech steals!",
+    ] + community_lines + [
+        "🔔 SUBSCRIBE to @DealCircuitDaily for 3 daily hidden Amazon price crashes!",
         "",
         "⚖️ AFFILIATE DISCLOSURE:",
         "This video contains affiliate links. When you purchase through links in this description, I earn an affiliate commission at zero additional cost to you.",
@@ -64,9 +82,9 @@ def format_youtube_metadata(
     ])
 
     pinned_comment = (
-        f"🔥 DIRECT DEAL LINK ({discount}): {affiliate_url}\n"
-        f"⏰ Flash discount active at upload! Tap 'View Products' or the link above before it expires.\n"
-        f"🔔 Subscribe to catch the next 3 price crashes today!"
+        f"🔥 DIRECT DEAL LINK ({discount}): {clean_aff_url}\n"
+        f"⏰ Flash discount active at upload! Tap the link above before it expires.\n"
+        f"🔔 Join our Telegram for 50+ daily deals: {tg_link}"
     )
 
     tags = [

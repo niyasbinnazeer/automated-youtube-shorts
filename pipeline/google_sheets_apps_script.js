@@ -33,7 +33,8 @@ function doPost(e) {
         "YouTube Video Link",
         "YouTube Studio Edit Link",
         "Tagging Status",
-        "Ready Pinned Comment"
+        "Ready Pinned Comment",
+        "WhatsApp 1-Click Share"
       ];
       sheet.appendRow(headers);
       
@@ -72,7 +73,8 @@ function doPost(e) {
       data.yt_url || "",
       data.studio_edit_url || "",
       data.status || "Ready to Tag",
-      data.pinned_comment || ""
+      data.pinned_comment || "",
+      data.whatsapp_share_url || ""
     ];
     
     if (existingRow !== -1) {

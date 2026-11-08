@@ -104,6 +104,40 @@ class TestPipelineArchitecture(unittest.TestCase):
         history = load_history()
         self.assertTrue(len(history) >= 1)
 
+    def test_08_url_cleaner_and_shortener(self):
+        """Verify Amazon URL cleaner strips bloated session params and outputs canonical links."""
+        from pipeline.url_cleaner import get_clean_affiliate_url, get_display_short_url
+        raw_url = "https://www.amazon.in/boAt-BassHeads-210/dp/B0G48KWP3C/ref=sr_1_1?crid=ABC123XYZ&qid=1731055&sprefix=boat%2Caps%2C243&sr=8-1"
+        clean = get_clean_affiliate_url(raw_url, tag="dealcircuit08-21")
+        self.assertEqual(clean, "https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21")
+        # Ensure no tinyurl or third-party domain is used
+        self.assertNotIn("tinyurl", clean)
+        self.assertNotIn("bit.ly", clean)
+
+    def test_09_telegram_and_whatsapp_format(self):
+        """Verify Telegram HTML and WhatsApp 1-click share formatters."""
+        from pipeline.telegram_broadcaster import format_telegram_caption, format_whatsapp_share_text, get_whatsapp_1click_url
+        mock_deal = {
+            "title": "boAt BassHeads 210 in-Ear Wired Earphones with Mic",
+            "deal_price": "₹499",
+            "original_price": "₹1,599",
+            "discount": "68% OFF",
+            "rating": "4.2",
+            "asin": "B0G48KWP3C",
+            "features": ["Super Extra Bass", "10mm Dynamic Drivers"],
+        }
+        caption = format_telegram_caption(mock_deal, channel_username="@DealCircuitDaily")
+        self.assertIn("68% OFF", caption)
+        self.assertIn("https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21", caption)
+        self.assertIn("@DealCircuitDaily", caption)
+
+        wa_text = format_whatsapp_share_text(mock_deal)
+        self.assertIn("*boAt BassHeads 210", wa_text)
+        self.assertIn("https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21", wa_text)
+
+        wa_url = get_whatsapp_1click_url(mock_deal)
+        self.assertTrue(wa_url.startswith("https://api.whatsapp.com/send?text="))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

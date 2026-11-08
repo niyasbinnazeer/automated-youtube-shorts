@@ -1,0 +1,56 @@
+name: Autonomous Telegram & Omni-Channel Deals Broadcaster
+
+on:
+  schedule:
+    # Runs every 3 hours across Indian active shopping hours (08:00 to 23:00 IST)
+    # UTC times: 03:00, 06:00, 09:00, 12:00, 15:00, 18:00
+    - cron: '0 3,6,9,12,15,18 * * *'
+  workflow_dispatch: # Allows manual 1-click trigger anytime from GitHub Actions tab
+    inputs:
+      limit:
+        description: 'Number of deals to broadcast'
+        required: false
+        default: '5'
+      min_discount:
+        description: 'Minimum discount percentage (e.g. 35)'
+        required: false
+        default: '35'
+
+jobs:
+  broadcast-deals:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Allows committing updated telegram_history.json back to repo
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Python Requirements
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Broadcast Flash Deals to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG || 'dealcircuit08-21' }}
+          GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '5' }}"
+          MIN_DISC="${{ github.event.inputs.min_discount || '35' }}"
+          python -m pipeline.telegram_broadcaster --limit "$LIMIT" --min-discount "$MIN_DISC"
+
+      - name: Commit & Push Updated Broadcast History
+        run: |
+          git config user.name "DealCircuit Telegram Bot"
+          git config user.email "bot@dealcircuit.daily"
+          git add data/telegram_history.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: record broadcasted telegram deals [skip ci]" && git push)

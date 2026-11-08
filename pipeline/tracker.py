@@ -13,11 +13,14 @@ Automatically records every uploaded Short with:
 import os
 import csv
 import json
+import urllib.parse
 import requests
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional
 from dotenv import load_dotenv
+
+from pipeline.url_cleaner import get_clean_affiliate_url
 
 load_dotenv()
 
@@ -44,12 +47,23 @@ def log_deal_to_trackers(
     yt_url = f"https://youtube.com/shorts/{video_id}" if video_id else "N/A"
     studio_edit_url = f"https://studio.youtube.com/video/{video_id}/edit" if video_id else "N/A"
 
-    if not pinned_comment and affiliate_url:
+    clean_aff_url = get_clean_affiliate_url(affiliate_url or asin)
+
+    if not pinned_comment and clean_aff_url:
         pinned_comment = (
-            f"🔥 DEAL LINK ({discount}): {affiliate_url}\n"
+            f"🔥 DEAL LINK ({discount}): {clean_aff_url}\n"
             f"⏰ Flash price verified at upload! Tap 'View Products' on screen or use the link above.\n"
             f"🔔 Subscribe for 3 daily Amazon price crashes!"
         )
+
+    wa_text = (
+        f"🔥 *DEAL ALERT: {discount}!* 🔥\n\n"
+        f"📦 *{title}*\n"
+        f"💰 *Deal Price:* {deal_price}" + (f" ~{original_price}~" if original_price else "") + "\n\n"
+        f"🛒 *Buy on Amazon:* {clean_aff_url}\n\n"
+        f"⚠️ Price drops are limited-time! Grab before stock ends."
+    )
+    wa_share_url = f"https://api.whatsapp.com/send?text={urllib.parse.quote(wa_text)}"
 
     headers = [
         "Timestamp",
@@ -63,6 +77,7 @@ def log_deal_to_trackers(
         "YouTube Studio Edit Link",
         "Tagging Status",
         "Ready Pinned Comment",
+        "WhatsApp 1-Click Share",
     ]
 
     new_row = [
@@ -72,11 +87,12 @@ def log_deal_to_trackers(
         deal_price,
         original_price,
         discount,
-        affiliate_url,
+        clean_aff_url,
         yt_url,
         studio_edit_url,
         status,
         pinned_comment,
+        wa_share_url,
     ]
 
     # 1. Update CSV with deduplication
@@ -124,11 +140,12 @@ def log_deal_to_trackers(
         "deal_price": deal_price,
         "original_price": original_price,
         "discount": discount,
-        "affiliate_url": affiliate_url,
+        "affiliate_url": clean_aff_url,
         "yt_url": yt_url,
         "studio_edit_url": studio_edit_url,
         "status": status,
         "pinned_comment": pinned_comment,
+        "whatsapp_share_url": wa_share_url,
     })
 
 

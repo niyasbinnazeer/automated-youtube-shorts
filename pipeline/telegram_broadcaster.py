@@ -1,0 +1,296 @@
+from __future__ import annotations
+"""High-Frequency Telegram & Omni-Channel Deals Broadcaster.
+
+Autonomously discovers top-discount Amazon India deals and broadcasts them to:
+1. Telegram Channel (via Telegram Bot API with high-res product photo & HTML card)
+2. WhatsApp Channel (generates 1-click forwardable deal cards)
+
+Features:
+- Deduplication via data/telegram_history.json (never posts the same deal twice)
+- Clean, official Amazon affiliate links (amazon.in/dp/{ASIN}?tag=dealcircuit08-21)
+- Rich formatting: Bold discount badge, strike-through MRP, star rating, feature bullets
+- Dry-run preview mode for local verification
+"""
+
+import os
+import json
+import time
+import urllib.parse
+from datetime import datetime
+from pathlib import Path
+from typing import List, Dict, Any, Optional
+import requests
+from dotenv import load_dotenv
+
+from pipeline.url_cleaner import get_clean_affiliate_url, extract_asin
+from pipeline.discover_deals import scrape_candidate_asins
+from pipeline.fetch_deal import fetch_amazon_deal
+
+load_dotenv()
+
+DATA_DIR = Path("data")
+TELEGRAM_HISTORY_FILE = DATA_DIR / "telegram_history.json"
+
+
+def load_telegram_history() -> Dict[str, Any]:
+    """Loads history of previously broadcasted ASINs."""
+    if TELEGRAM_HISTORY_FILE.exists():
+        try:
+            with open(TELEGRAM_HISTORY_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+
+def save_telegram_history(history: Dict[str, Any]) -> None:
+    """Saves updated broadcast history."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with open(TELEGRAM_HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=2, ensure_ascii=False)
+
+
+def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "") -> str:
+    """Formats an eye-catching, high-converting Telegram deal post (HTML format)."""
+    title = deal.get("title", "").strip()
+    # Strip messy suffixes from Amazon title
+    short_title = title.split("|")[0].split("(")[0].strip()
+    if len(short_title) > 90:
+        short_title = short_title[:87].rstrip() + "..."
+
+    deal_price = deal.get("deal_price", "")
+    original_price = deal.get("original_price", "")
+    discount = deal.get("discount", "")
+    rating = deal.get("rating", "")
+    asin = deal.get("asin", "")
+    clean_url = get_clean_affiliate_url(deal.get("url") or asin)
+
+    # Features
+    features_list = deal.get("features", [])
+    if isinstance(features_list, str):
+        features_list = [f.strip() for f in features_list.split(";") if f.strip()]
+    top_features = features_list[:3]
+
+    # Format discount badge
+    disc_badge = discount
+    if disc_badge and not disc_badge.upper().endswith("OFF"):
+        disc_badge += " OFF"
+
+    lines = []
+    # Catchy Header
+    header_text = f"🚨 <b>MEGA PRICE DROP — {disc_badge}!</b> 🚨" if disc_badge else "🔥 <b>HOT DEAL ALERT!</b> 🔥"
+    lines.append(header_text)
+    lines.append("")
+    lines.append(f"📦 <b>{short_title}</b>")
+    lines.append("")
+
+    # Pricing
+    price_str = f"💰 <b>Deal Price:</b> {deal_price}"
+    if original_price and original_price != deal_price:
+        price_str += f" <s>{original_price}</s>"
+    if disc_badge:
+        price_str += f" (<b>{disc_badge} SAVINGS</b>)"
+    lines.append(price_str)
+
+    if rating:
+        lines.append(f"⭐ <b>Rating:</b> {rating}")
+
+    if top_features:
+        lines.append("")
+        lines.append("⚡ <b>Highlights:</b>")
+        for feat in top_features:
+            clean_feat = feat[:70].rstrip()
+            lines.append(f"  • {clean_feat}")
+
+    lines.append("")
+    lines.append(f'🛒 <a href="{clean_url}"><b>👉 TAP HERE TO BUY ON AMAZON 👈</b></a>')
+    lines.append("")
+    lines.append("⚠️ <i>Price & stock may change at any moment. Grab fast!</i>")
+
+    channel_tag = channel_username if channel_username else "@DealCircuitDaily"
+    lines.append(f"📢 <i>Share & Join: {channel_tag} for 50+ daily steals!</i>")
+
+    return "\n".join(lines)
+
+
+def format_whatsapp_share_text(deal: Dict[str, Any]) -> str:
+    """Formats clean WhatsApp plain text with WhatsApp markdown bolding (*text*)."""
+    title = deal.get("title", "").strip().split("|")[0].split("(")[0].strip()
+    if len(title) > 80:
+        title = title[:77].rstrip() + "..."
+    deal_price = deal.get("deal_price", "")
+    original_price = deal.get("original_price", "")
+    discount = deal.get("discount", "")
+    asin = deal.get("asin", "")
+    clean_url = get_clean_affiliate_url(deal.get("url") or asin)
+
+    disc_badge = discount
+    if disc_badge and not disc_badge.upper().endswith("OFF"):
+        disc_badge += " OFF"
+
+    text = (
+        f"🔥 *DEAL ALERT: {disc_badge}!* 🔥\n\n"
+        f"📦 *{title}*\n"
+        f"💰 *Deal Price:* {deal_price}" + (f" ~{original_price}~" if original_price else "") + "\n\n"
+        f"🛒 *Buy on Amazon:* {clean_url}\n\n"
+        f"⚠️ Price drops are limited-time! Grab before stock ends."
+    )
+    return text
+
+
+def get_whatsapp_1click_url(deal: Dict[str, Any]) -> str:
+    """Returns a 1-click shareable WhatsApp API URL."""
+    text = format_whatsapp_share_text(deal)
+    encoded = urllib.parse.quote(text)
+    return f"https://api.whatsapp.com/send?text={encoded}"
+
+
+def send_telegram_deal(
+    deal: Dict[str, Any],
+    bot_token: Optional[str] = None,
+    chat_id: Optional[str] = None,
+    dry_run: bool = False,
+) -> bool:
+    """Sends deal photo + caption to Telegram Channel via official Bot API."""
+    token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
+    target_chat = chat_id or os.getenv("TELEGRAM_CHAT_ID")
+    caption = format_telegram_caption(deal, target_chat or "")
+    image_url = deal.get("image_url") or (deal.get("images", [])[0] if deal.get("images") else None)
+
+    if dry_run or not token or not target_chat:
+        print("\n" + "=" * 60)
+        print("📱 [TELEGRAM BROADCAST PREVIEW (Dry-Run)]")
+        print("=" * 60)
+        print(f"Target Channel: {target_chat or 'Not configured'}")
+        print(f"Image URL:      {image_url or 'None'}")
+        print("Caption:")
+        print(caption)
+        print("=" * 60)
+        print(f"📲 WhatsApp 1-Click Link:\n{get_whatsapp_1click_url(deal)}")
+        print("=" * 60)
+        return True
+
+    # 1. Try sending Photo with Caption
+    if image_url:
+        url = f"https://api.telegram.org/bot{token}/sendPhoto"
+        payload = {
+            "chat_id": target_chat,
+            "photo": image_url,
+            "caption": caption,
+            "parse_mode": "HTML",
+        }
+        try:
+            res = requests.post(url, json=payload, timeout=15)
+            if res.status_code == 200:
+                print(f"✓ Broadcasted to Telegram: {deal.get('title', '')[:40]}...")
+                return True
+            else:
+                print(f"sendPhoto error ({res.status_code}): {res.text}. Falling back to sendMessage...")
+        except Exception as e:
+            print(f"Telegram sendPhoto request error: {e}. Falling back...")
+
+    # 2. Fallback to sendMessage
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = {
+        "chat_id": target_chat,
+        "text": caption,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": False,
+    }
+    try:
+        res = requests.post(url, json=payload, timeout=15)
+        if res.status_code == 200:
+            print(f"✓ Broadcasted text to Telegram: {deal.get('title', '')[:40]}...")
+            return True
+        else:
+            print(f"Telegram sendMessage error: {res.status_code} - {res.text}")
+            return False
+    except Exception as e:
+        print(f"Telegram request failed: {e}")
+        return False
+
+
+def broadcast_deals_batch(
+    limit: int = 5,
+    min_discount: int = 35,
+    dry_run: bool = False,
+    bot_token: Optional[str] = None,
+    chat_id: Optional[str] = None,
+) -> int:
+    """Finds fresh tech/gadget deals, filters history, and broadcasts to Telegram.
+    
+    Returns count of deals broadcasted.
+    """
+    history = load_telegram_history()
+    print(f"\n📡 Initiating Telegram Deals Sweep (Limit: {limit}, Min Discount: {min_discount}%)...")
+    print(f"Previously broadcasted ASINs in history: {len(history)}")
+
+    raw_candidates = scrape_candidate_asins(limit=60)
+    candidates = [a for a in raw_candidates if a not in history]
+
+    print(f"Discovered {len(candidates)} new candidates not yet broadcasted.")
+
+    broadcasted_count = 0
+    for asin in candidates:
+        if broadcasted_count >= limit:
+            break
+
+        product_url = f"https://www.amazon.in/dp/{asin}"
+        try:
+            details = fetch_amazon_deal(product_url)
+        except Exception as e:
+            print(f"Skipping {asin}: fetch error ({e})")
+            continue
+
+        if not details or not details.get("deal_price"):
+            continue
+
+        disc_str = details.get("discount", "0%")
+        disc_num = 0
+        try:
+            disc_num = int("".join(filter(str.isdigit, disc_str)))
+        except ValueError:
+            pass
+
+        if disc_num < min_discount:
+            print(f"Skipping {asin}: Discount {disc_str} < {min_discount}% threshold")
+            continue
+
+        # Valid candidate!
+        success = send_telegram_deal(
+            details,
+            bot_token=bot_token,
+            chat_id=chat_id,
+            dry_run=dry_run,
+        )
+
+        if success:
+            broadcasted_count += 1
+            if not dry_run:
+                history[asin] = {
+                    "timestamp": datetime.now().isoformat(),
+                    "title": details.get("title", ""),
+                    "price": details.get("deal_price", ""),
+                    "discount": disc_str,
+                }
+                save_telegram_history(history)
+            time.sleep(2)  # Polite pacing between posts
+
+    print(f"\n✓ Telegram Sweep Completed: {broadcasted_count} deal(s) broadcasted.")
+    return broadcasted_count
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Broadcast Amazon Deals to Telegram & WhatsApp")
+    parser.add_argument("--limit", type=int, default=3, help="Max number of deals to broadcast")
+    parser.add_argument("--min-discount", type=int, default=30, help="Minimum discount percentage")
+    parser.add_argument("--dry-run", action="store_true", help="Print preview without sending")
+    args = parser.parse_args()
+
+    broadcast_deals_batch(
+        limit=args.limit,
+        min_discount=args.min_discount,
+        dry_run=args.dry_run,
+    )

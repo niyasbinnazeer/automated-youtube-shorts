@@ -1,0 +1,65 @@
+from __future__ import annotations
+"""Amazon Clean URL Shortener & Canonical Affiliate Link Engine.
+
+Converts long, bloated Amazon search/session URLs into clean, high-CTR canonical links:
+- Input:  https://www.amazon.in/boAt-BassHeads-210-Earphones/dp/B0G48KWP3C/ref=sr_1_1?crid=...&qid=...
+- Output: https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21 (Clean Amazon Canonical)
+"""
+
+import os
+import re
+from typing import Optional
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DEFAULT_AFFILIATE_TAG = os.getenv("AMAZON_ASSOCIATE_TAG", "dealcircuit08-21")
+
+
+def extract_asin(url: str) -> Optional[str]:
+    """Extracts 10-character Amazon Standard Identification Number (ASIN)."""
+    if not url:
+        return None
+    match = re.search(r"/(?:dp|gp/product|d)/([A-Z0-9]{10})", url)
+    if match:
+        return match.group(1)
+    # Check if raw string is an ASIN
+    cleaned = url.strip()
+    if re.fullmatch(r"[A-Z0-9]{10}", cleaned):
+        return cleaned
+    return None
+
+
+def get_clean_affiliate_url(
+    url_or_asin: str,
+    tag: Optional[str] = None,
+    domain: str = "amazon.in",
+) -> str:
+    """Generates a clean, bloat-free Amazon canonical affiliate short link.
+
+    Format: https://amazon.in/dp/{ASIN}?tag={tag}
+    """
+    aff_tag = tag or DEFAULT_AFFILIATE_TAG
+    asin = extract_asin(url_or_asin)
+    if not asin:
+        # Fallback to appending tag if ASIN regex failed
+        clean = url_or_asin.split("?")[0].split("ref=")[0].rstrip("/")
+        separator = "&" if "?" in clean else "?"
+        return f"{clean}{separator}tag={aff_tag}"
+
+    return f"https://{domain}/dp/{asin}?tag={aff_tag}"
+
+
+def get_display_short_url(url_or_asin: str, domain: str = "amzn.in") -> str:
+    """Creates an ultra-short display format for captions and social media."""
+    asin = extract_asin(url_or_asin)
+    if asin:
+        return f"https://{domain}/d/{asin}"
+    return url_or_asin
+
+
+if __name__ == "__main__":
+    test_url = "https://www.amazon.in/boAt-BassHeads-210-Earphones-Black/dp/B0G48KWP3C/ref=sr_1_1?crid=26P123&keywords=boat&qid=1731055&sprefix=boat%2Caps%2C243&sr=8-1"
+    print("Input: ", test_url)
+    print("Clean: ", get_clean_affiliate_url(test_url))
+    print("Short: ", get_display_short_url(test_url))
