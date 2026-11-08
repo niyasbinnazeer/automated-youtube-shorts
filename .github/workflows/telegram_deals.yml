@@ -2,9 +2,9 @@ name: Autonomous Telegram & Omni-Channel Deals Broadcaster
 
 on:
   schedule:
-    # Runs every 3 hours across Indian active shopping hours (08:00 to 23:00 IST)
-    # UTC times: 03:00, 06:00, 09:00, 12:00, 15:00, 18:00
-    - cron: '0 3,6,9,12,15,18 * * *'
+    # Runs every 30 minutes throughout peak Indian shopping hours (08:30 to 23:30 IST)
+    # UTC hours: 03:00 to 18:00
+    - cron: '*/30 3-18 * * *'
   workflow_dispatch: # Allows manual 1-click trigger anytime from GitHub Actions tab
     inputs:
       limit:
@@ -54,3 +54,4 @@ jobs:
           git config user.email "bot@dealcircuit.daily"
           git add data/telegram_history.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: record broadcasted telegram deals [skip ci]" && git push)
+

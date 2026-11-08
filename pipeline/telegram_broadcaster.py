@@ -108,7 +108,7 @@ def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "") ->
     lines.append("⚠️ <i>Price & stock may change at any moment. Grab fast!</i>")
 
     channel_tag = channel_username if channel_username else "@DealCircuitDaily"
-    lines.append(f"📢 <i>Share & Join: {channel_tag} for 50+ daily steals!</i>")
+    lines.append(f"📢 <i>Share & Join: {channel_tag} for non-stop instant price drops & lightning deals!</i>")
 
     return "\n".join(lines)
 
@@ -280,17 +280,55 @@ def broadcast_deals_batch(
     return broadcasted_count
 
 
+def stream_continuous_deals(
+    interval_seconds: int = 60,
+    min_discount: int = 30,
+    dry_run: bool = False,
+    bot_token: Optional[str] = None,
+    chat_id: Optional[str] = None,
+) -> None:
+    """Continuously monitors and streams deals non-stop to Telegram with spaced intervals."""
+    print(f"\n⚡ Starting Continuous Live Deals Stream (Interval: {interval_seconds}s, Min Discount: {min_discount}%)...")
+    print("Press Ctrl+C to stop.")
+    while True:
+        try:
+            posted = broadcast_deals_batch(
+                limit=1,
+                min_discount=min_discount,
+                dry_run=dry_run,
+                bot_token=bot_token,
+                chat_id=chat_id,
+            )
+            print(f"⏳ Resting {interval_seconds}s before discovering next deal...")
+            time.sleep(interval_seconds)
+        except KeyboardInterrupt:
+            print("\n🛑 Deals stream stopped by user.")
+            break
+        except Exception as e:
+            print(f"Stream note: {e}. Retrying in {interval_seconds}s...")
+            time.sleep(interval_seconds)
+
+
 if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="Broadcast Amazon Deals to Telegram & WhatsApp")
-    parser.add_argument("--limit", type=int, default=3, help="Max number of deals to broadcast")
+    parser.add_argument("--limit", type=int, default=3, help="Max number of deals to broadcast in batch mode")
     parser.add_argument("--min-discount", type=int, default=30, help="Minimum discount percentage")
     parser.add_argument("--dry-run", action="store_true", help="Print preview without sending")
+    parser.add_argument("--stream", action="store_true", help="Continuously stream deals non-stop every minute")
+    parser.add_argument("--interval", type=int, default=60, help="Seconds between posts in stream mode (default: 60)")
     args = parser.parse_args()
 
-    broadcast_deals_batch(
-        limit=args.limit,
-        min_discount=args.min_discount,
-        dry_run=args.dry_run,
-    )
+    if args.stream:
+        stream_continuous_deals(
+            interval_seconds=args.interval,
+            min_discount=args.min_discount,
+            dry_run=args.dry_run,
+        )
+    else:
+        broadcast_deals_batch(
+            limit=args.limit,
+            min_discount=args.min_discount,
+            dry_run=args.dry_run,
+        )

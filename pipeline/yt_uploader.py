@@ -45,7 +45,7 @@ def format_youtube_metadata(
     web_link = os.getenv("DEALS_WEBSITE_LINK", "")
 
     community_lines = [
-        "🚀 JOIN OUR VIP DEALS COMMUNITY (50+ Daily Flash Steals!):",
+        "🚀 JOIN OUR VIP DEALS COMMUNITY (Non-Stop Loot Deals & Price Drops!):",
         f"📱 Telegram: {tg_link}",
     ]
     if wa_link:
@@ -84,7 +84,7 @@ def format_youtube_metadata(
     pinned_comment = (
         f"🔥 DIRECT DEAL LINK ({discount}): {clean_aff_url}\n"
         f"⏰ Flash discount active at upload! Tap the link above before it expires.\n"
-        f"🔔 Join our Telegram for 50+ daily deals: {tg_link}"
+        f"🔔 Join our Telegram for non-stop lightning deals: {tg_link}"
     )
 
     tags = [
