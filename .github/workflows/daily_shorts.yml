@@ -37,13 +37,24 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Restore YouTube OAuth Credentials
+      - name: Restore & Verify YouTube OAuth Credentials
         run: |
           if [ -n "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" ]; then
             echo "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" > client_secrets.json
+            echo "✓ Restored client_secrets.json"
+          else
+            echo "⚠️ Warning: YOUTUBE_CLIENT_SECRETS secret is not set"
           fi
+
           if [ -n "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" ]; then
             echo "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" | base64 -d > token.pickle
+            echo "✓ Restored token.pickle"
+          else
+            echo "⚠️ Warning: YOUTUBE_TOKEN_BASE64 secret is not set"
+          fi
+
+          if [ -f token.pickle ]; then
+            python -c "import pickle; c = pickle.load(open('token.pickle', 'rb')); print('✓ Token loaded successfully. Scopes:', c.scopes)"
           fi
 
       - name: Execute Autonomous Shorts Pipeline (Public)

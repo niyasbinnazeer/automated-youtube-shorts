@@ -164,8 +164,11 @@ def execute_deal_pipeline(
                 privacy_status=privacy,
                 pinned_comment=meta.get("pinned_comment", ""),
             )
+            if not video_id:
+                raise RuntimeError("YouTube upload failed: No video ID returned by YouTube API.")
         except Exception as e:
-            print(f"YouTube upload error: {e}")
+            print(f"❌ YouTube upload error: {e}")
+            raise
     else:
         print("\n[Phase 4/4] YouTube upload skipped (--no-upload set).")
 
