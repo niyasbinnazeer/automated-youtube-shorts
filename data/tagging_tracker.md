@@ -10,3 +10,4 @@
 | 2026-11-07 23:29 | [GIVA 925 Silver 18k Gold](https://www.amazon.in/dp/B09PBR3H44?tag=dealcircuit08-21) | `B09PBR3H44` | ₹849 | Pending | N/A | **Rendered Local** |
 | 2026-11-07 23:47 | [MAIRA 925 Sterling Silver Styl](https://www.amazon.in/dp/B0DJ1714S8?tag=dealcircuit08-21) | `B0DJ1714S8` | ₹662 | Pending | N/A | **Rendered Local** |
 | 2026-11-08 00:06 | [White Metal Floral Silver Plat](https://www.amazon.in/dp/B08JZGVWVC?tag=dealcircuit08-21) | `B08JZGVWVC` | ₹95 | [Watch Short](https://youtube.com/shorts/FX0EPS-aAwI) | [Studio Edit](https://studio.youtube.com/video/FX0EPS-aAwI/edit) | **Uploaded Unlisted (Ready to Tag)** |
+| 2026-11-08 13:48 | [boAt BassHeads 210 Wired Earph](https://www.amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21) | `B0G48KWP3C` | ₹249 | [Watch Short](https://youtube.com/shorts/zofVPjXKbrc) | [Studio Edit](https://studio.youtube.com/video/zofVPjXKbrc/edit) | **Uploaded (Ready to Tag)** |
