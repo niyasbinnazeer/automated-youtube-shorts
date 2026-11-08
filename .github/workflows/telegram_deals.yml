@@ -48,12 +48,16 @@ jobs:
           [ -z "$MIN_DISC" ] && MIN_DISC="30"
           python -m pipeline.telegram_broadcaster --limit "$LIMIT" --min-discount "$MIN_DISC"
 
-      - name: Commit & Push Updated Broadcast History
+      - name: Sync Deals to Web Portal Catalog
+        run: |
+          python -m pipeline.sync_website
+
+      - name: Commit & Push Updated Broadcast History and Web Catalog
         run: |
           git config --global user.name "DealCircuit Telegram Bot"
           git config --global user.email "bot@dealcircuit.daily"
-          git add data/telegram_history.json
-          git commit -m "chore: record broadcasted telegram deals [skip ci]" || echo "No changes to commit"
+          git add data/telegram_history.json web/data/deals.json
+          git commit -m "chore: record broadcasted telegram deals & sync web catalog [skip ci]" || echo "No changes to commit"
           git pull --rebase origin main || true
           git push || echo "Push skipped, will sync next run"
 
