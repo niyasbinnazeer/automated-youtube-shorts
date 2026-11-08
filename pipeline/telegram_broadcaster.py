@@ -352,14 +352,17 @@ def broadcast_deals_batch(
 
 
 def stream_continuous_deals(
-    interval_seconds: int = 60,
+    min_interval_seconds: int = 600,  # 10 minutes
+    max_interval_seconds: int = 1200, # 20 minutes
     min_discount: int = 30,
     dry_run: bool = False,
     bot_token: Optional[str] = None,
     chat_id: Optional[str] = None,
 ) -> None:
-    """Continuously monitors and streams deals non-stop to Telegram with spaced intervals."""
-    print(f"\n⚡ Starting Continuous Live Deals Stream (Interval: {interval_seconds}s, Min Discount: {min_discount}%)...")
+    """Continuously monitors and streams deals to Telegram with mixed 10-20 minute intervals."""
+    min_m = min_interval_seconds // 60
+    max_m = max_interval_seconds // 60
+    print(f"\n⚡ Starting Continuous Deals Stream (Dynamic Mix: {min_m}–{max_m} mins, Min Discount: {min_discount}%)...")
     print("Press Ctrl+C to stop.")
     while True:
         try:
@@ -370,14 +373,17 @@ def stream_continuous_deals(
                 bot_token=bot_token,
                 chat_id=chat_id,
             )
-            print(f"⏳ Resting {interval_seconds}s before discovering next deal...")
-            time.sleep(interval_seconds)
+            # Randomized dynamic interval between 10 and 20 minutes (or custom bounds)
+            wait_sec = random.randint(min_interval_seconds, max_interval_seconds)
+            wait_min = round(wait_sec / 60, 1)
+            print(f"⏳ Dynamic Interval: Next deal scheduled in {wait_min} minutes ({wait_sec}s)...")
+            time.sleep(wait_sec)
         except KeyboardInterrupt:
             print("\n🛑 Deals stream stopped by user.")
             break
         except Exception as e:
-            print(f"Stream note: {e}. Retrying in {interval_seconds}s...")
-            time.sleep(interval_seconds)
+            print(f"Stream note: {e}. Retrying in 60s...")
+            time.sleep(60)
 
 
 if __name__ == "__main__":
@@ -387,13 +393,15 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, default=3, help="Max number of deals to broadcast in batch mode")
     parser.add_argument("--min-discount", type=int, default=30, help="Minimum discount percentage")
     parser.add_argument("--dry-run", action="store_true", help="Print preview without sending")
-    parser.add_argument("--stream", action="store_true", help="Continuously stream deals non-stop every minute")
-    parser.add_argument("--interval", type=int, default=60, help="Seconds between posts in stream mode (default: 60)")
+    parser.add_argument("--stream", action="store_true", help="Continuously stream deals non-stop with mixed 10-20 min intervals")
+    parser.add_argument("--min-interval", type=int, default=600, help="Min seconds between posts in stream mode (default: 600 = 10m)")
+    parser.add_argument("--max-interval", type=int, default=1200, help="Max seconds between posts in stream mode (default: 1200 = 20m)")
     args = parser.parse_args()
 
     if args.stream:
         stream_continuous_deals(
-            interval_seconds=args.interval,
+            min_interval_seconds=args.min_interval,
+            max_interval_seconds=args.max_interval,
             min_discount=args.min_discount,
             dry_run=args.dry_run,
         )

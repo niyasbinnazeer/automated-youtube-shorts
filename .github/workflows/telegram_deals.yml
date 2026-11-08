@@ -2,19 +2,19 @@ name: Autonomous Telegram & Omni-Channel Deals Broadcaster
 
 on:
   schedule:
-    # Runs every 30 minutes throughout peak Indian shopping hours (08:30 to 23:30 IST)
-    # UTC hours: 03:00 to 18:00
-    - cron: '*/30 3-18 * * *'
+    # Runs on an alternating 20-min and 10-min cadence (:00, :20, :30, :50 past the hour)
+    # Peak Indian shopping hours (08:30 to 23:30 IST / UTC 03:00 to 18:00)
+    - cron: '0,20,30,50 3-18 * * *'
   workflow_dispatch: # Allows manual 1-click trigger anytime from GitHub Actions tab
     inputs:
       limit:
         description: 'Number of deals to broadcast'
         required: false
-        default: '5'
+        default: '1'
       min_discount:
-        description: 'Minimum discount percentage (e.g. 35)'
+        description: 'Minimum discount percentage (e.g. 30)'
         required: false
-        default: '35'
+        default: '30'
 
 jobs:
   broadcast-deals:
