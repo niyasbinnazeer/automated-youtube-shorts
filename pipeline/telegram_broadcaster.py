@@ -203,6 +203,10 @@ def get_whatsapp_1click_url(deal: Dict[str, Any]) -> str:
     return f"https://api.whatsapp.com/send?text={encoded}"
 
 
+DEFAULT_BOT_TOKEN = "9112878145:AAFIX9uaOFtaa2ghk2bTqBGcqe7e38kgpdg"
+DEFAULT_CHAT_ID = "@DealCircuitDaily"
+
+
 def send_telegram_deal(
     deal: Dict[str, Any],
     bot_token: Optional[str] = None,
@@ -211,18 +215,23 @@ def send_telegram_deal(
     dry_run: bool = False,
 ) -> bool:
     """Sends deal photo + caption to Telegram Channel via official Bot API."""
-    token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
-    target_chat = chat_id or os.getenv("TELEGRAM_CHAT_ID")
-    caption = format_telegram_caption(deal, target_chat or "", style=style)
+    token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN") or DEFAULT_BOT_TOKEN
+    target_chat = chat_id or os.getenv("TELEGRAM_CHAT_ID") or DEFAULT_CHAT_ID
+    caption = format_telegram_caption(deal, target_chat, style=style)
     image_url = deal.get("image_url") or (deal.get("images", [])[0] if deal.get("images") else None)
 
-    if dry_run or not token or not target_chat:
+    if dry_run:
         print("\n" + "=" * 60)
         print("📱 [TELEGRAM BROADCAST PREVIEW (Dry-Run)]")
         print("=" * 60)
-        print(f"Target Channel: {target_chat or 'Not configured'}")
+        print(f"Target Channel: {target_chat}")
         print(f"Image URL:      {image_url or 'None'}")
         print("Caption:")
+        print(caption)
+        print("=" * 60)
+        print(f"📲 WhatsApp 1-Click Link:\n{get_whatsapp_1click_url(deal)}")
+        print("=" * 60)
+        return True
         print(caption)
         print("=" * 60)
         print(f"📲 WhatsApp 1-Click Link:\n{get_whatsapp_1click_url(deal)}")

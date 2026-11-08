@@ -39,13 +39,13 @@ jobs:
 
       - name: Broadcast Flash Deals to Telegram
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '9112878145:AAFIX9uaOFtaa2ghk2bTqBGcqe7e38kgpdg' }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@DealCircuitDaily' }}
           AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG || 'dealcircuit08-21' }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
         run: |
-          LIMIT="${{ github.event.inputs.limit || '5' }}"
-          MIN_DISC="${{ github.event.inputs.min_discount || '35' }}"
+          LIMIT="${{ github.event.inputs.limit || '1' }}"
+          MIN_DISC="${{ github.event.inputs.min_discount || '30' }}"
           python -m pipeline.telegram_broadcaster --limit "$LIMIT" --min-discount "$MIN_DISC"
 
       - name: Commit & Push Updated Broadcast History
