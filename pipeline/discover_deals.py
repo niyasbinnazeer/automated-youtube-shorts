@@ -26,14 +26,13 @@ load_dotenv()
 
 HISTORY_FILE = Path("data/history.json")
 
-# Primary discovery hubs for Amazon India (Tech, Audio, Smart Gadgets, Accessories)
+# Primary discovery hubs for Amazon India (Pure Tech first)
 DEAL_HUBS = [
-    "https://www.amazon.in/events/deals?department=976419031",      # Electronics Deals Hub
-    "https://www.amazon.in/gp/bestsellers/electronics",             # Electronics Bestsellers
     "https://www.amazon.in/gp/bestsellers/electronics/1388921031",  # Headphones & Audio
     "https://www.amazon.in/gp/bestsellers/electronics/1389401031",  # Smartwatches & Wearables
     "https://www.amazon.in/gp/bestsellers/computers/1375424031",    # PC & Tech Accessories
-    "https://www.amazon.in/deals?ref_=nav_cs_gb",                   # Today's Deals
+    "https://www.amazon.in/gp/bestsellers/electronics",             # Electronics Bestsellers
+    "https://www.amazon.in/events/deals?department=976419031",      # Electronics Deals Hub
 ]
 
 # Non-tech negative filters to keep channel niche-pure
@@ -119,13 +118,13 @@ def record_posted_deal(
 
 
 def scrape_candidate_asins(limit: int = 50) -> List[str]:
-    """Scrapes unique product ASINs across Amazon India deal hubs."""
+    """Scrapes unique product ASINs across Amazon India deal hubs evenly."""
     collected_asins: List[str] = []
     session = requests.Session()
+    per_hub_limit = max(10, limit // len(DEAL_HUBS))
 
     for hub_url in DEAL_HUBS:
-        if len(collected_asins) >= limit:
-            break
+        hub_count = 0
         try:
             resp = session.get(hub_url, headers=HEADERS, timeout=12)
             if resp.status_code == 200:
@@ -133,6 +132,9 @@ def scrape_candidate_asins(limit: int = 50) -> List[str]:
                 for a in matches:
                     if a not in collected_asins:
                         collected_asins.append(a)
+                        hub_count += 1
+                        if hub_count >= per_hub_limit:
+                            break
         except Exception as e:
             print(f"Discovery hub note ({hub_url}): {e}")
             continue
