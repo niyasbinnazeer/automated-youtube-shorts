@@ -173,3 +173,4 @@ def sync_website_data() -> None:
 
 if __name__ == "__main__":
     sync_website_data()
+

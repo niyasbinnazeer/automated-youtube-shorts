@@ -14,6 +14,16 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DEFAULT_AFFILIATE_TAG = os.getenv("AMAZON_ASSOCIATE_TAG", "dealcircuit08-21")
+DEFAULT_EARNKARO_ID = os.getenv("EARNKARO_USER_ID", "5775925")
+
+
+def get_earnkaro_profit_url(product_url: str, user_id: Optional[str] = None) -> str:
+    """Generates an EarnKaro tracked profit redirect for Flipkart, Myntra, Ajio, or Amazon."""
+    uid = user_id or DEFAULT_EARNKARO_ID
+    import urllib.parse
+    clean = product_url.split("?")[0] if "flipkart.com" in product_url else product_url
+    encoded = urllib.parse.quote(clean)
+    return f"https://earnkaro.com/deals?r={uid}&url={encoded}"
 
 
 def extract_asin(url: str) -> Optional[str]:
