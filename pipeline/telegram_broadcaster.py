@@ -398,9 +398,17 @@ def stream_continuous_deals(
 if __name__ == "__main__":
     import argparse
 
+    def parse_int_safe(val: Any, default: int = 1) -> int:
+        try:
+            if not val or str(val).strip() == "":
+                return default
+            return int(val)
+        except Exception:
+            return default
+
     parser = argparse.ArgumentParser(description="Broadcast Amazon Deals to Telegram & WhatsApp")
-    parser.add_argument("--limit", type=int, default=3, help="Max number of deals to broadcast in batch mode")
-    parser.add_argument("--min-discount", type=int, default=30, help="Minimum discount percentage")
+    parser.add_argument("--limit", type=lambda v: parse_int_safe(v, default=1), default=1, help="Max number of deals to broadcast in batch mode")
+    parser.add_argument("--min-discount", type=lambda v: parse_int_safe(v, default=30), default=30, help="Minimum discount percentage")
     parser.add_argument("--dry-run", action="store_true", help="Print preview without sending")
     parser.add_argument("--stream", action="store_true", help="Continuously stream deals non-stop with mixed 10-20 min intervals")
     parser.add_argument("--min-interval", type=int, default=600, help="Min seconds between posts in stream mode (default: 600 = 10m)")
