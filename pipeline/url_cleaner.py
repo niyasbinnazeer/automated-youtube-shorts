@@ -63,3 +63,4 @@ if __name__ == "__main__":
     print("Input: ", test_url)
     print("Clean: ", get_clean_affiliate_url(test_url))
     print("Short: ", get_display_short_url(test_url))
+
