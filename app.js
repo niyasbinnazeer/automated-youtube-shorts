@@ -41,9 +41,9 @@
     await loadData();
   }
 
-  // 1. Theme Management (Dark / Light)
+  // 1. Theme Management (Light by Default, Dark Optional)
   function setupTheme() {
-    const savedTheme = localStorage.getItem('dc_theme') || 'dark';
+    const savedTheme = localStorage.getItem('dc_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateThemeIcon(savedTheme);
 
@@ -57,7 +57,7 @@
   }
 
   function updateThemeIcon(theme) {
-    themeToggle.querySelector('.theme-icon').textContent = theme === 'dark' ? '🌙' : '☀️';
+    themeToggle.querySelector('.theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
   }
 
   // 2. Load Deals & Coupons from API / JSON

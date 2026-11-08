@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-08T16:17:53.116943",
+  "updated_at": "2026-11-08T17:58:02.539825",
   "stats": {
-    "total_deals": 8,
-    "avg_discount": "57%",
+    "total_deals": 11,
+    "avg_discount": "54%",
     "coupons_active": 4
   },
   "coupons": [
@@ -56,6 +56,66 @@
     }
   ],
   "deals": [
+    {
+      "asin": "B000LQUA6M",
+      "title": "Simple Kind To Skin Refreshing",
+      "category": "beauty",
+      "category_label": "Beauty & Personal",
+      "deal_price": "₹293",
+      "deal_price_num": 293,
+      "original_price": "",
+      "discount": "40% OFF",
+      "discount_num": 40,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B000LQUA6M?tag=dealcircuit08-21",
+      "badge": "Verified Deal",
+      "features": [
+        "Verified Price Drop",
+        "Limited Stock Available"
+      ],
+      "verified": true,
+      "hotness": 90
+    },
+    {
+      "asin": "B09S6M7JQJ",
+      "title": "Ghar Soaps Sandalwood & Saffron",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹299",
+      "deal_price_num": 299,
+      "original_price": "",
+      "discount": "32% OFF",
+      "discount_num": 32,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B09S6M7JQJ?tag=dealcircuit08-21",
+      "badge": "Verified Deal",
+      "features": [
+        "Verified Price Drop",
+        "Limited Stock Available"
+      ],
+      "verified": true,
+      "hotness": 90
+    },
+    {
+      "asin": "B08C2GNX2H",
+      "title": "Cadbury Dairy Milk Chocolate 20.2g",
+      "category": "grocery",
+      "category_label": "Groceries & Sweets",
+      "deal_price": "₹139",
+      "deal_price_num": 139,
+      "original_price": "",
+      "discount": "65% OFF",
+      "discount_num": 65,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B08C2GNX2H?tag=dealcircuit08-21",
+      "badge": "Loot Deal",
+      "features": [
+        "Verified Price Drop",
+        "Limited Stock Available"
+      ],
+      "verified": true,
+      "hotness": 90
+    },
     {
       "asin": "B0G48KWP3C",
       "title": "boAt BassHeads 210 in-Ear Wired Earphones with Mic",
