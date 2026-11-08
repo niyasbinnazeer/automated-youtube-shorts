@@ -161,6 +161,11 @@ def get_authenticated_service(
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:
+            if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
+                raise RuntimeError(
+                    "YouTube OAuth credentials missing or unauthenticated in CI runner. "
+                    "Ensure YOUTUBE_CLIENT_SECRETS and YOUTUBE_TOKEN_BASE64 are properly configured in GitHub Secrets."
+                )
             print("\n🔑 Launching browser for YouTube OAuth authorization...")
             print("Please select your YouTube account/channel and grant permission.")
             flow = InstalledAppFlow.from_client_secrets_file(client_secrets_file, SCOPES)
