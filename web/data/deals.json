@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-08T17:16:00.707771",
+  "updated_at": "2026-11-08T21:17:27.109881",
   "stats": {
-    "total_deals": 15,
-    "avg_discount": "56%",
+    "total_deals": 16,
+    "avg_discount": "57%",
     "coupons_active": 4
   },
   "coupons": [
@@ -56,6 +56,27 @@
     }
   ],
   "deals": [
+    {
+      "asin": "B0BBFCG66M",
+      "title": "DesiDiya® 35 Feet Long LED",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹151",
+      "deal_price_num": 151,
+      "original_price": "",
+      "discount": "85% OFF",
+      "discount_num": 85,
+      "image": "https://m.media-amazon.com/images/I/518RgX4G1mL.jpg",
+      "url": "https://amazon.in/dp/B0BBFCG66M?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95
+    },
     {
       "asin": "B0G6DVB6DG",
       "title": "Philips",
