@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-08T20:38:01.181915",
+  "updated_at": "2026-11-08T17:16:00.707771",
   "stats": {
-    "total_deals": 14,
-    "avg_discount": "57%",
+    "total_deals": 15,
+    "avg_discount": "56%",
     "coupons_active": 4
   },
   "coupons": [
@@ -56,6 +56,27 @@
     }
   ],
   "deals": [
+    {
+      "asin": "B0G6DVB6DG",
+      "title": "Philips",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹1,299",
+      "deal_price_num": 1299,
+      "original_price": "",
+      "discount": "36% OFF",
+      "discount_num": 36,
+      "image": "https://m.media-amazon.com/images/I/51kgi1PnzsL.jpg",
+      "url": "https://amazon.in/dp/B0G6DVB6DG?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 85
+    },
     {
       "asin": "B0B6Y3FNV7",
       "title": "L'Oreal Paris Hyaluron Moisture 72H",
