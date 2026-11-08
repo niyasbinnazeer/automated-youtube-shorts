@@ -15,6 +15,7 @@ Features:
 import os
 import json
 import time
+import random
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
@@ -50,60 +51,124 @@ def save_telegram_history(history: Dict[str, Any]) -> None:
         json.dump(history, f, indent=2, ensure_ascii=False)
 
 
-def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "") -> str:
-    """Formats ultra-punchy, minimalist loot post in the exact style of top deal channels (e.g. icoolzTricks)."""
+def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "", style: str = "auto") -> str:
+    """Formats deal post using dynamic template rotation (Punchy Loot, Featured Showcase, or Flash Alert)."""
     title = deal.get("title", "").strip()
     short_title = title.split("|")[0].split("(")[0].strip()
-    if len(short_title) > 75:
-        short_title = short_title[:72].rstrip() + "..."
+    if len(short_title) > 80:
+        short_title = short_title[:77].rstrip() + "..."
 
     deal_price = deal.get("deal_price", "")
     original_price = deal.get("original_price", "")
     discount = deal.get("discount", "")
+    rating = deal.get("rating", "")
     asin = deal.get("asin", "")
     clean_url = get_clean_affiliate_url(deal.get("url") or asin)
+    channel_tag = channel_username if channel_username else os.getenv("TELEGRAM_CHAT_ID", "@DealCircuitDaily")
 
-    # Prefix badge (Loot, GRAB, Flat XX% Off, etc.)
-    badge = "<b>Loot Deal</b>"
+    # Features list
+    features_list = deal.get("features", [])
+    if isinstance(features_list, str):
+        features_list = [f.strip() for f in features_list.split(";") if f.strip()]
+
+    # Format discount badge
+    disc_badge = discount
+    if disc_badge and not disc_badge.upper().endswith("OFF"):
+        disc_badge += " OFF"
+
     disc_num = 0
     try:
         disc_num = int("".join(filter(str.isdigit, discount)))
     except Exception:
         pass
 
-    if disc_num >= 60:
-        badge = f"<b>LOOT ({disc_num}% OFF)</b>"
-    elif disc_num >= 45:
-        badge = f"<b>GRAB FAST ({disc_num}% OFF)</b>"
-    elif discount:
-        clean_disc = discount if discount.upper().endswith("OFF") else f"{discount} OFF"
-        badge = f"<b>Flat {clean_disc}</b>"
+    # Dynamic Style Selector
+    chosen_style = style
+    if chosen_style == "auto":
+        # Dynamic weighted mix: 50% punchy loot drops, 35% featured emoji showcase, 15% flash alert
+        chosen_style = random.choices(["punchy", "featured", "flash"], weights=[0.50, 0.35, 0.15], k=1)[0]
 
-    # Price string
-    price_tag = f"@{deal_price}"
-    if original_price and original_price != deal_price:
-        price_tag += f" <s>{original_price}</s>"
+    # --- TEMPLATE 1: FEATURED EMOJI SHOWCASE (Rich Card) ---
+    if chosen_style == "featured":
+        header_text = f"🚨 <b>MEGA PRICE DROP — {disc_badge}!</b> 🚨" if disc_badge else "🔥 <b>HOT DEAL ALERT!</b> 🔥"
+        price_str = f"💰 <b>Deal Price:</b> {deal_price}"
+        if original_price and original_price != deal_price:
+            price_str += f" <s>{original_price}</s>"
+        if disc_badge:
+            price_str += f" (<b>{disc_badge} SAVINGS</b>)"
 
-    lines = [
-        f"{badge} : <b>{short_title}</b> {price_tag}",
-        "",
-        f"👉 {clean_url}",
-    ]
+        lines = [
+            header_text,
+            "",
+            f"📦 <b>{short_title}</b>",
+            "",
+            price_str,
+        ]
+        if rating:
+            lines.append(f"⭐ <b>Rating:</b> {rating}")
+        if features_list:
+            lines.append("")
+            lines.append("⚡ <b>Highlights:</b>")
+            for feat in features_list[:3]:
+                lines.append(f"  • {feat[:70].rstrip()}")
 
-    # Compact features / coupon highlight (like icoolzTricks: (Feature 1 • Feature 2))
-    features_list = deal.get("features", [])
-    if isinstance(features_list, str):
-        features_list = [f.strip() for f in features_list.split(";") if f.strip()]
-    if features_list:
-        compact_feat = " • ".join(features_list[:2])
-        if len(compact_feat) > 80:
-            compact_feat = compact_feat[:77] + "..."
         lines.extend([
             "",
-            f"({compact_feat})",
+            f'🛒 <a href="{clean_url}"><b>👉 TAP HERE TO BUY ON AMAZON 👈</b></a>',
+            "",
+            "⚠️ <i>Price & stock may change at any moment. Grab fast!</i>",
+            f"📢 <i>Share & Join: {channel_tag} for non-stop instant price drops & lightning deals!</i>",
         ])
+        return "\n".join(lines)
 
-    return "\n".join(lines)
+    # --- TEMPLATE 2: FLASH ALERT DROP ---
+    elif chosen_style == "flash":
+        price_str = f"<b>{deal_price}</b>"
+        if original_price and original_price != deal_price:
+            price_str += f" (MRP: <s>{original_price}</s>)"
+        if disc_badge:
+            price_str += f" — <b>{disc_badge}</b>"
+
+        lines = [
+            f"⚡ <b>FLASH SALE ALERT</b> : <b>{short_title}</b>",
+            "",
+            f"💰 Offer Price: {price_str}",
+            "",
+            f"🛒 Link: {clean_url}",
+        ]
+        if features_list:
+            lines.append(f"\n({features_list[0][:75]})")
+        lines.append("\n⚠️ <i>Limited-time deal! Grab before it sells out.</i>")
+        return "\n".join(lines)
+
+    # --- TEMPLATE 3: PUNCHY MINIMALIST LOOT (icoolzTricks style) ---
+    else:
+        badge = "<b>Loot Deal</b>"
+        if disc_num >= 60:
+            badge = f"<b>LOOT ({disc_num}% OFF)</b>"
+        elif disc_num >= 45:
+            badge = f"<b>GRAB FAST ({disc_num}% OFF)</b>"
+        elif disc_badge:
+            badge = f"<b>Flat {disc_badge}</b>"
+
+        price_tag = f"@{deal_price}"
+        if original_price and original_price != deal_price:
+            price_tag += f" <s>{original_price}</s>"
+
+        lines = [
+            f"{badge} : <b>{short_title}</b> {price_tag}",
+            "",
+            f"👉 {clean_url}",
+        ]
+        if features_list:
+            compact_feat = " • ".join(features_list[:2])
+            if len(compact_feat) > 80:
+                compact_feat = compact_feat[:77] + "..."
+            lines.extend([
+                "",
+                f"({compact_feat})",
+            ])
+        return "\n".join(lines)
 
 
 def format_whatsapp_share_text(deal: Dict[str, Any]) -> str:
