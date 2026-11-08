@@ -30,7 +30,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-          cache: 'pip'
 
       - name: Install Python Requirements
         run: |
@@ -50,8 +49,10 @@ jobs:
 
       - name: Commit & Push Updated Broadcast History
         run: |
-          git config user.name "DealCircuit Telegram Bot"
-          git config user.email "bot@dealcircuit.daily"
+          git config --global user.name "DealCircuit Telegram Bot"
+          git config --global user.email "bot@dealcircuit.daily"
           git add data/telegram_history.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: record broadcasted telegram deals [skip ci]" && git push)
+          git commit -m "chore: record broadcasted telegram deals [skip ci]" || echo "No changes to commit"
+          git pull --rebase origin main || true
+          git push || echo "Push skipped, will sync next run"
 
