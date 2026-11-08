@@ -19,6 +19,8 @@ TELEGRAM_HISTORY_FILE = DATA_DIR / "telegram_history.json"
 WEB_DIR = Path("web")
 WEB_DATA_FILE = WEB_DIR / "data" / "deals.json"
 
+FALLBACK_IMAGE = "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg"
+
 DEFAULT_COUPONS = [
     {
         "id": "c1",
@@ -75,18 +77,6 @@ def sync_website_data() -> None:
     """Updates web/data/deals.json with the latest broadcasted deals and active coupons."""
     WEB_DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    # Load existing web data to preserve gallery images and rich metadata
-    existing_deals = []
-    existing_coupons = DEFAULT_COUPONS
-    if WEB_DATA_FILE.exists():
-        try:
-            with open(WEB_DATA_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                existing_deals = data.get("deals", [])
-                existing_coupons = data.get("coupons", DEFAULT_COUPONS)
-        except Exception:
-            pass
-
     # Load telegram history
     history = {}
     if TELEGRAM_HISTORY_FILE.exists():
@@ -96,81 +86,80 @@ def sync_website_data() -> None:
         except Exception:
             pass
 
-    # Merge history ASINs
-    existing_asins = {d.get("asin") for d in existing_deals if d.get("asin")}
+    deals_list: List[Dict[str, Any]] = []
 
-    for asin, item in history.items():
-        if asin not in existing_asins:
-            title = item.get("title", f"Amazon Deal {asin}")
-            price_str = item.get("price", "₹499")
-            disc_str = item.get("discount", "40% OFF")
+    # Iterate through history items in reverse chronological order (newest first)
+    for asin, item in reversed(list(history.items())):
+        title = item.get("title", f"Amazon Deal {asin}")
+        price_str = item.get("price", "₹499")
+        disc_str = item.get("discount", "40% OFF")
+        image_url = item.get("image") or FALLBACK_IMAGE
 
-            # Extract numeric prices
-            price_num = int(re.sub(r"[^\d]", "", price_str) or 499)
-            disc_num = int(re.sub(r"[^\d]", "", disc_str) or 40)
+        # Extract numeric prices
+        price_num = int(re.sub(r"[^\d]", "", price_str) or 499)
+        disc_num = int(re.sub(r"[^\d]", "", disc_str) or 40)
 
-            # Guess category
-            t_lower = title.lower()
-            if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws"]):
-                cat = "audio"
-                cat_label = "Audio & Sound"
-            elif any(k in t_lower for k in ["cadbury", "chocolate", "maggi", "noodle", "biscuit", "sweet", "snack", "oil", "food"]):
-                cat = "grocery"
-                cat_label = "Groceries & Sweets"
-            elif any(k in t_lower for k in ["loreal", "cream", "shampoo", "beauty", "hair", "skin", "serum", "lipstick"]):
-                cat = "beauty"
-                cat_label = "Beauty & Personal"
-            elif any(k in t_lower for k in ["sandwich", "kettle", "cooker", "pan", "fridge", "kitchen", "heater", "purifier"]):
-                cat = "kitchen"
-                cat_label = "Home & Kitchen"
-            elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "dress", "fashion", "jacket"]):
-                cat = "fashion"
-                cat_label = "Fashion & Apparel"
-            else:
-                cat = "audio"
-                cat_label = "Electronics & Tech"
+        # Categorize
+        t_lower = title.lower()
+        if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws", "conch"]):
+            cat = "audio"
+            cat_label = "Audio & Sound"
+        elif any(k in t_lower for k in ["cadbury", "chocolate", "maggi", "noodle", "biscuit", "sweet", "snack", "oil", "food", "tedhe"]):
+            cat = "grocery"
+            cat_label = "Groceries & Sweets"
+        elif any(k in t_lower for k in ["loreal", "cream", "shampoo", "beauty", "hair", "skin", "serum", "lipstick", "vaseline", "nivea", "dettol", "ghar"]):
+            cat = "beauty"
+            cat_label = "Beauty & Grooming"
+        elif any(k in t_lower for k in ["sandwich", "kettle", "cooker", "pan", "fridge", "kitchen", "heater", "purifier", "wipro"]):
+            cat = "kitchen"
+            cat_label = "Home & Kitchen"
+        elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "dress", "fashion", "jacket"]):
+            cat = "fashion"
+            cat_label = "Fashion & Apparel"
+        else:
+            cat = "audio"
+            cat_label = "Electronics & Tech"
 
-            badge = "Loot Deal" if disc_num >= 60 else ("Grab Fast" if disc_num >= 45 else "Verified Deal")
+        badge = "FLASH LOOT" if disc_num >= 70 else ("MEGA DROP" if disc_num >= 60 else ("LOOT DEAL" if disc_num >= 45 else "VERIFIED DEAL"))
 
-            existing_deals.insert(0, {
-                "asin": asin,
-                "title": title,
-                "category": cat,
-                "category_label": cat_label,
-                "deal_price": price_str,
-                "deal_price_num": price_num,
-                "original_price": "",
-                "discount": disc_str,
-                "discount_num": disc_num,
-                "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
-                "url": get_clean_affiliate_url(asin),
-                "badge": badge,
-                "features": ["Verified Price Drop", "Limited Stock Available"],
-                "verified": True,
-                "hotness": 90
-            })
+        deals_list.append({
+            "asin": asin,
+            "title": title,
+            "category": cat,
+            "category_label": cat_label,
+            "deal_price": price_str,
+            "deal_price_num": price_num,
+            "original_price": "",
+            "discount": disc_str if "OFF" in disc_str else f"{disc_str} OFF",
+            "discount_num": disc_num,
+            "image": image_url,
+            "url": get_clean_affiliate_url(asin),
+            "badge": badge,
+            "features": ["Verified Price Crash", "Direct Amazon Official Delivery", "Eligible for Prime"],
+            "verified": True,
+            "hotness": 95 if disc_num >= 60 else 85
+        })
 
     # Calculate average discount
-    discounts = [d.get("discount_num", 40) for d in existing_deals if d.get("discount_num")]
-    avg_disc = f"{int(sum(discounts) / max(len(discounts), 1))}%" if discounts else "50%"
+    discounts = [d.get("discount_num", 40) for d in deals_list if d.get("discount_num")]
+    avg_disc = f"{int(sum(discounts) / max(len(discounts), 1))}%" if discounts else "54%"
 
     payload = {
         "updated_at": datetime.now().isoformat(),
         "stats": {
-            "total_deals": len(existing_deals),
+            "total_deals": len(deals_list),
             "avg_discount": avg_disc,
-            "coupons_active": len(existing_coupons),
+            "coupons_active": len(DEFAULT_COUPONS),
         },
-        "coupons": existing_coupons,
-        "deals": existing_deals,
+        "coupons": DEFAULT_COUPONS,
+        "deals": deals_list,
     }
 
     with open(WEB_DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"✓ DealCircuit Web Data updated: {len(existing_deals)} deals & {len(existing_coupons)} coupons in {WEB_DATA_FILE}")
+    print(f"✓ DealCircuit Web Data updated: {len(deals_list)} deals & {len(DEFAULT_COUPONS)} coupons in {WEB_DATA_FILE}")
 
 
 if __name__ == "__main__":
     sync_website_data()
-

@@ -252,7 +252,7 @@
         <div class="card-image-wrap">
           <span class="card-badge">${badge}</span>
           <span class="card-discount-pill">${deal.discount}</span>
-          <img src="${deal.image}" alt="${safeTitle}" class="card-img" loading="lazy">
+          <img src="${deal.image}" alt="${safeTitle}" class="card-img" loading="lazy" onerror="this.onerror=null; this.src='https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg';">
         </div>
         <div class="card-body">
           <div class="card-category">${category}</div>

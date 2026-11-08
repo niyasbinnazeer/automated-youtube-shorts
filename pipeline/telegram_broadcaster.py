@@ -352,6 +352,7 @@ def broadcast_deals_batch(
                     "title": details.get("title", ""),
                     "price": details.get("deal_price", ""),
                     "discount": disc_str,
+                    "image": details.get("images", [])[0] if details.get("images") else "",
                 }
                 save_telegram_history(history)
             time.sleep(2)  # Polite pacing between posts

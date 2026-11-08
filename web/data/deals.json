@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-08T17:58:02.539825",
+  "updated_at": "2026-11-08T20:38:01.181915",
   "stats": {
-    "total_deals": 11,
-    "avg_discount": "54%",
+    "total_deals": 14,
+    "avg_discount": "57%",
     "coupons_active": 4
   },
   "coupons": [
@@ -57,44 +57,151 @@
   ],
   "deals": [
     {
+      "asin": "B0B6Y3FNV7",
+      "title": "L'Oreal Paris Hyaluron Moisture 72H",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹175",
+      "deal_price_num": 175,
+      "original_price": "",
+      "discount": "49% OFF",
+      "discount_num": 49,
+      "image": "https://m.media-amazon.com/images/I/31i9VQAxpvL.jpg",
+      "url": "https://amazon.in/dp/B0B6Y3FNV7?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 85
+    },
+    {
+      "asin": "B01LNA2MQK",
+      "title": "Dettol Liquid Handwash Refill",
+      "category": "beauty",
+      "category_label": "Beauty & Grooming",
+      "deal_price": "₹218",
+      "deal_price_num": 218,
+      "original_price": "",
+      "discount": "65% OFF",
+      "discount_num": 65,
+      "image": "https://m.media-amazon.com/images/I/41UIlXu+B+L.jpg",
+      "url": "https://amazon.in/dp/B01LNA2MQK?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95
+    },
+    {
+      "asin": "B07VKM2HR5",
+      "title": "NIVEA Nourishing Body Milk 600ml",
+      "category": "beauty",
+      "category_label": "Beauty & Grooming",
+      "deal_price": "₹399",
+      "deal_price_num": 399,
+      "original_price": "",
+      "discount": "45% OFF",
+      "discount_num": 45,
+      "image": "https://m.media-amazon.com/images/I/31g-kdcdSeL.jpg",
+      "url": "https://amazon.in/dp/B07VKM2HR5?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 85
+    },
+    {
+      "asin": "B08C5GFQYF",
+      "title": "Bingo! Tedhe Medhe Masala Tadka",
+      "category": "grocery",
+      "category_label": "Groceries & Sweets",
+      "deal_price": "₹45",
+      "deal_price_num": 45,
+      "original_price": "",
+      "discount": "65% OFF",
+      "discount_num": 65,
+      "image": "https://m.media-amazon.com/images/I/516JrXZAywL.jpg",
+      "url": "https://amazon.in/dp/B08C5GFQYF?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95
+    },
+    {
+      "asin": "B08M4QF7V9",
+      "title": "Vaseline Deep Moisture Body Lotion",
+      "category": "beauty",
+      "category_label": "Beauty & Grooming",
+      "deal_price": "₹180",
+      "deal_price_num": 180,
+      "original_price": "",
+      "discount": "66% OFF",
+      "discount_num": 66,
+      "image": "https://m.media-amazon.com/images/I/313rb3sdywL.jpg",
+      "url": "https://amazon.in/dp/B08M4QF7V9?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95
+    },
+    {
       "asin": "B000LQUA6M",
       "title": "Simple Kind To Skin Refreshing",
       "category": "beauty",
-      "category_label": "Beauty & Personal",
+      "category_label": "Beauty & Grooming",
       "deal_price": "₹293",
       "deal_price_num": 293,
       "original_price": "",
       "discount": "40% OFF",
       "discount_num": 40,
-      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "image": "https://m.media-amazon.com/images/I/41TtKwD6neL.jpg",
       "url": "https://amazon.in/dp/B000LQUA6M?tag=dealcircuit08-21",
-      "badge": "Verified Deal",
+      "badge": "VERIFIED DEAL",
       "features": [
-        "Verified Price Drop",
-        "Limited Stock Available"
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 90
+      "hotness": 85
     },
     {
       "asin": "B09S6M7JQJ",
       "title": "Ghar Soaps Sandalwood & Saffron",
-      "category": "audio",
-      "category_label": "Electronics & Tech",
+      "category": "beauty",
+      "category_label": "Beauty & Grooming",
       "deal_price": "₹299",
       "deal_price_num": 299,
       "original_price": "",
       "discount": "32% OFF",
       "discount_num": 32,
-      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "image": "https://m.media-amazon.com/images/I/41bRGCwCowL.jpg",
       "url": "https://amazon.in/dp/B09S6M7JQJ?tag=dealcircuit08-21",
-      "badge": "Verified Deal",
+      "badge": "VERIFIED DEAL",
       "features": [
-        "Verified Price Drop",
-        "Limited Stock Available"
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 90
+      "hotness": 85
     },
     {
       "asin": "B08C2GNX2H",
@@ -106,183 +213,142 @@
       "original_price": "",
       "discount": "65% OFF",
       "discount_num": 65,
-      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "image": "https://m.media-amazon.com/images/I/41Inoo8iCfL.jpg",
       "url": "https://amazon.in/dp/B08C2GNX2H?tag=dealcircuit08-21",
-      "badge": "Loot Deal",
+      "badge": "MEGA DROP",
       "features": [
-        "Verified Price Drop",
-        "Limited Stock Available"
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 90
-    },
-    {
-      "asin": "B0G48KWP3C",
-      "title": "boAt BassHeads 210 in-Ear Wired Earphones with Mic",
-      "category": "audio",
-      "category_label": "Audio & Sound",
-      "deal_price": "₹249",
-      "deal_price_num": 249,
-      "original_price": "₹599",
-      "discount": "58% OFF",
-      "discount_num": 58,
-      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21",
-      "badge": "Loot Deal",
-      "features": [
-        "10mm Dynamic Drivers",
-        "Super Extra Bass",
-        "In-Line Mic for Clear Calls"
-      ],
-      "verified": true,
-      "hotness": 94
-    },
-    {
-      "asin": "B08LPB2958",
-      "title": "Cadbury Dairy Milk Chocolate Family Pack",
-      "category": "grocery",
-      "category_label": "Groceries & Sweets",
-      "deal_price": "₹20",
-      "deal_price_num": 20,
-      "original_price": "₹90",
-      "discount": "78% OFF",
-      "discount_num": 78,
-      "image": "https://m.media-amazon.com/images/I/61f4V8a8iPL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B08LPB2958?tag=dealcircuit08-21",
-      "badge": "Flash Loot",
-      "features": [
-        "Rich Creamy Cocoa",
-        "100% Vegetarian",
-        "Best Price Drop"
-      ],
-      "verified": true,
-      "hotness": 98
-    },
-    {
-      "asin": "B0F7Y54PJX",
-      "title": "boAt Rockerz 113 Wireless Neckband, 40H Playtime",
-      "category": "audio",
-      "category_label": "Audio & Sound",
-      "deal_price": "₹699",
-      "deal_price_num": 699,
-      "original_price": "₹2,490",
-      "discount": "72% OFF",
-      "discount_num": 72,
-      "image": "https://m.media-amazon.com/images/I/61kWB+eSEmL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B0F7Y54PJX?tag=dealcircuit08-21",
-      "badge": "Mega Drop",
-      "features": [
-        "40 Hours Massive Battery",
-        "ENx Tech Calls",
-        "Fast Charge (10m = 10h)"
-      ],
-      "verified": true,
-      "hotness": 91
-    },
-    {
-      "asin": "B0DDHM6D3L",
-      "title": "Portronics Conch Theta C Type-C Wired Earphones",
-      "category": "audio",
-      "category_label": "Audio & Sound",
-      "deal_price": "₹299",
-      "deal_price_num": 299,
-      "original_price": "₹799",
-      "discount": "63% OFF",
-      "discount_num": 63,
-      "image": "https://m.media-amazon.com/images/I/61Z1YV6V3EL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B0DDHM6D3L?tag=dealcircuit08-21",
-      "badge": "Under ₹499",
-      "features": [
-        "Direct Type-C Digital Audio",
-        "DAC Chipset Built-In",
-        "Metal Alloy Build"
-      ],
-      "verified": true,
-      "hotness": 87
+      "hotness": 95
     },
     {
       "asin": "B006QHB88O",
-      "title": "L'Oréal Paris Excellence Crème Permanent Hair Colour",
+      "title": "L'Oréal Paris Permanent Hair Colour",
       "category": "beauty",
-      "category_label": "Beauty & Personal",
+      "category_label": "Beauty & Grooming",
       "deal_price": "₹454",
       "deal_price_num": 454,
-      "original_price": "₹770",
+      "original_price": "",
       "discount": "41% OFF",
       "discount_num": 41,
-      "image": "https://m.media-amazon.com/images/I/61v4Y0d2ZlL._SL1500_.jpg",
+      "image": "https://m.media-amazon.com/images/I/41sWNYBfflL.jpg",
       "url": "https://amazon.in/dp/B006QHB88O?tag=dealcircuit08-21",
-      "badge": "Best Seller",
+      "badge": "VERIFIED DEAL",
       "features": [
-        "Triple Care Colour",
-        "100% Grey Coverage",
-        "Pro-Keratin Infused"
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
       ],
       "verified": true,
       "hotness": 85
     },
     {
       "asin": "B0192UNUGO",
-      "title": "MAGGI 2-Minute Instant Noodles Multipack (12 x 70g)",
+      "title": "MAGGI 2-Minute Instant Noodles 70g/75g",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
-      "deal_price": "₹168",
-      "deal_price_num": 168,
-      "original_price": "₹240",
-      "discount": "30% OFF",
-      "discount_num": 30,
-      "image": "https://m.media-amazon.com/images/I/81xUe5-N8BL._SL1500_.jpg",
+      "deal_price": "₹198",
+      "deal_price_num": 198,
+      "original_price": "",
+      "discount": "65% OFF",
+      "discount_num": 65,
+      "image": "https://m.media-amazon.com/images/I/51teVHv4gKL.jpg",
       "url": "https://amazon.in/dp/B0192UNUGO?tag=dealcircuit08-21",
-      "badge": "Daily Steal",
+      "badge": "MEGA DROP",
       "features": [
-        "Favourite Masala Taste",
-        "Quick 2-Minute Snack",
-        "Fortified with Iron"
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 88
+      "hotness": 95
     },
     {
-      "asin": "B09V7XL6G8",
-      "title": "Wipro Elato Sandwich Maker 1000W Ceramic Grill",
-      "category": "kitchen",
-      "category_label": "Home & Kitchen",
-      "deal_price": "₹1,499",
-      "deal_price_num": 1499,
-      "original_price": "₹2,999",
-      "discount": "50% OFF",
-      "discount_num": 50,
-      "image": "https://m.media-amazon.com/images/I/61p-L3vM5SL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B09V7XL6G8?tag=dealcircuit08-21",
-      "badge": "Loot Deal",
+      "asin": "B08LPB2958",
+      "title": "Cadbury Dairy Milk Chocolate 12",
+      "category": "grocery",
+      "category_label": "Groceries & Sweets",
+      "deal_price": "₹20",
+      "deal_price_num": 20,
+      "original_price": "",
+      "discount": "78% OFF",
+      "discount_num": 78,
+      "image": "https://m.media-amazon.com/images/I/41rir03E+dL.jpg",
+      "url": "https://amazon.in/dp/B08LPB2958?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
       "features": [
-        "Non-Stick Ceramic Plates",
-        "Automatic Temp Cut-Off",
-        "2-Year Warranty"
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 92
+      "hotness": 95
     },
     {
-      "asin": "B08N5WRWNW",
-      "title": "Jack & Jones Men's Slim Fit Cotton Casual Shirt",
-      "category": "fashion",
-      "category_label": "Fashion & Lifestyle",
-      "deal_price": "₹749",
-      "deal_price_num": 749,
-      "original_price": "₹2,499",
-      "discount": "70% OFF",
-      "discount_num": 70,
-      "image": "https://m.media-amazon.com/images/I/71u9sX7Lp6L._UL1500_.jpg",
-      "url": "https://amazon.in/dp/B08N5WRWNW?tag=dealcircuit08-21",
-      "badge": "Fashion Steal",
+      "asin": "B0G48KWP3C",
+      "title": "boAt BassHeads 210 Wired Earphones",
+      "category": "audio",
+      "category_label": "Audio & Sound",
+      "deal_price": "₹249",
+      "deal_price_num": 249,
+      "original_price": "",
+      "discount": "58% OFF",
+      "discount_num": 58,
+      "image": "https://m.media-amazon.com/images/I/31c9i3JAuKL.jpg",
+      "url": "https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
       "features": [
-        "100% Breathable Cotton",
-        "Tailored Slim Fit",
-        "Machine Washable"
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 89
+      "hotness": 85
+    },
+    {
+      "asin": "B0F7Y54PJX",
+      "title": "boAt Rockerz 113, 40 Hours",
+      "category": "audio",
+      "category_label": "Audio & Sound",
+      "deal_price": "₹699",
+      "deal_price_num": 699,
+      "original_price": "",
+      "discount": "72% OFF",
+      "discount_num": 72,
+      "image": "https://m.media-amazon.com/images/I/41YX5pqCzNL.jpg",
+      "url": "https://amazon.in/dp/B0F7Y54PJX?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95
+    },
+    {
+      "asin": "B0DDHM6D3L",
+      "title": "Portronics Conch Theta C in",
+      "category": "audio",
+      "category_label": "Audio & Sound",
+      "deal_price": "₹299",
+      "deal_price_num": 299,
+      "original_price": "",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://m.media-amazon.com/images/I/31jwfIOURoL.jpg",
+      "url": "https://amazon.in/dp/B0DDHM6D3L?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95
     }
   ]
 }
