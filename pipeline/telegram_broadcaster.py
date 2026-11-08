@@ -207,12 +207,13 @@ def send_telegram_deal(
     deal: Dict[str, Any],
     bot_token: Optional[str] = None,
     chat_id: Optional[str] = None,
+    style: str = "auto",
     dry_run: bool = False,
 ) -> bool:
     """Sends deal photo + caption to Telegram Channel via official Bot API."""
     token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
     target_chat = chat_id or os.getenv("TELEGRAM_CHAT_ID")
-    caption = format_telegram_caption(deal, target_chat or "")
+    caption = format_telegram_caption(deal, target_chat or "", style=style)
     image_url = deal.get("image_url") or (deal.get("images", [])[0] if deal.get("images") else None)
 
     if dry_run or not token or not target_chat:
@@ -238,7 +239,7 @@ def send_telegram_deal(
             "parse_mode": "HTML",
         }
         try:
-            res = requests.post(url, json=payload, timeout=15)
+            res = requests.post(url, json=payload, timeout=25)
             if res.status_code == 200:
                 print(f"✓ Broadcasted to Telegram: {deal.get('title', '')[:40]}...")
                 return True
@@ -256,7 +257,7 @@ def send_telegram_deal(
         "disable_web_page_preview": False,
     }
     try:
-        res = requests.post(url, json=payload, timeout=15)
+        res = requests.post(url, json=payload, timeout=25)
         if res.status_code == 200:
             print(f"✓ Broadcasted text to Telegram: {deal.get('title', '')[:40]}...")
             return True
