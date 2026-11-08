@@ -129,7 +129,7 @@ class TestPipelineArchitecture(unittest.TestCase):
         caption = format_telegram_caption(mock_deal, channel_username="@DealCircuitDaily")
         self.assertIn("68% OFF", caption)
         self.assertIn("https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21", caption)
-        self.assertIn("@DealCircuitDaily", caption)
+        self.assertIn("boAt BassHeads 210", caption)
 
         wa_text = format_whatsapp_share_text(mock_deal)
         self.assertIn("*boAt BassHeads 210", wa_text)

@@ -26,14 +26,29 @@ load_dotenv()
 
 HISTORY_FILE = Path("data/history.json")
 
-# Primary discovery hubs for Amazon India (Pure Tech first)
-DEAL_HUBS = [
+# Pure Tech discovery hubs for YouTube Shorts
+TECH_DEAL_HUBS = [
     "https://www.amazon.in/gp/bestsellers/electronics/1388921031",  # Headphones & Audio
     "https://www.amazon.in/gp/bestsellers/electronics/1389401031",  # Smartwatches & Wearables
     "https://www.amazon.in/gp/bestsellers/computers/1375424031",    # PC & Tech Accessories
     "https://www.amazon.in/gp/bestsellers/electronics",             # Electronics Bestsellers
     "https://www.amazon.in/events/deals?department=976419031",      # Electronics Deals Hub
 ]
+
+# Omni-Category Hubs for Telegram Channel (Every Category: Grocery, Beauty, Kitchen, Fashion, Gadgets)
+OMNI_DEAL_HUBS = [
+    "https://www.amazon.in/gp/bestsellers/grocery/",        # Sweets, Snacks, Dry Fruits, Essentials
+    "https://www.amazon.in/gp/bestsellers/beauty/",         # Skincare, Cosmetics, Grooming
+    "https://www.amazon.in/gp/bestsellers/kitchen/",        # Kitchen Appliances, Cookware
+    "https://www.amazon.in/gp/bestsellers/hpc/",            # Health, Personal Care, Household
+    "https://www.amazon.in/gp/bestsellers/electronics/",    # Audio, Wearables, Gadgets
+    "https://www.amazon.in/gp/bestsellers/apparel/",        # Fashion, Kurtas, Clothing
+    "https://www.amazon.in/gp/bestsellers/home-garden/",    # Home Essentials, Furniture
+    "https://www.amazon.in/gp/bestsellers/shoes/",          # Footwear, Sneakers
+    "https://www.amazon.in/gp/bestsellers/computers/",      # Tech Accessories, Storage
+]
+
+DEAL_HUBS = TECH_DEAL_HUBS
 
 # Non-tech negative filters to keep channel niche-pure
 EXCLUDED_KEYWORDS = [
@@ -117,13 +132,14 @@ def record_posted_deal(
     print(f"✓ Recorded ASIN {asin} in {history_path}")
 
 
-def scrape_candidate_asins(limit: int = 50) -> List[str]:
+def scrape_candidate_asins(limit: int = 50, hubs: Optional[List[str]] = None) -> List[str]:
     """Scrapes unique product ASINs across Amazon India deal hubs evenly."""
     collected_asins: List[str] = []
     session = requests.Session()
-    per_hub_limit = max(10, limit // len(DEAL_HUBS))
+    target_hubs = hubs or OMNI_DEAL_HUBS
+    per_hub_limit = max(10, limit // len(target_hubs))
 
-    for hub_url in DEAL_HUBS:
+    for hub_url in target_hubs:
         hub_count = 0
         try:
             resp = session.get(hub_url, headers=HEADERS, timeout=12)

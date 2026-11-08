@@ -23,7 +23,7 @@ import requests
 from dotenv import load_dotenv
 
 from pipeline.url_cleaner import get_clean_affiliate_url, extract_asin
-from pipeline.discover_deals import scrape_candidate_asins
+from pipeline.discover_deals import scrape_candidate_asins, OMNI_DEAL_HUBS
 from pipeline.fetch_deal import fetch_amazon_deal
 
 load_dotenv()
@@ -51,64 +51,57 @@ def save_telegram_history(history: Dict[str, Any]) -> None:
 
 
 def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "") -> str:
-    """Formats an eye-catching, high-converting Telegram deal post (HTML format)."""
+    """Formats ultra-punchy, minimalist loot post in the exact style of top deal channels (e.g. icoolzTricks)."""
     title = deal.get("title", "").strip()
-    # Strip messy suffixes from Amazon title
     short_title = title.split("|")[0].split("(")[0].strip()
-    if len(short_title) > 90:
-        short_title = short_title[:87].rstrip() + "..."
+    if len(short_title) > 75:
+        short_title = short_title[:72].rstrip() + "..."
 
     deal_price = deal.get("deal_price", "")
     original_price = deal.get("original_price", "")
     discount = deal.get("discount", "")
-    rating = deal.get("rating", "")
     asin = deal.get("asin", "")
     clean_url = get_clean_affiliate_url(deal.get("url") or asin)
 
-    # Features
+    # Prefix badge (Loot, GRAB, Flat XX% Off, etc.)
+    badge = "<b>Loot Deal</b>"
+    disc_num = 0
+    try:
+        disc_num = int("".join(filter(str.isdigit, discount)))
+    except Exception:
+        pass
+
+    if disc_num >= 60:
+        badge = f"<b>LOOT ({disc_num}% OFF)</b>"
+    elif disc_num >= 45:
+        badge = f"<b>GRAB FAST ({disc_num}% OFF)</b>"
+    elif discount:
+        clean_disc = discount if discount.upper().endswith("OFF") else f"{discount} OFF"
+        badge = f"<b>Flat {clean_disc}</b>"
+
+    # Price string
+    price_tag = f"@{deal_price}"
+    if original_price and original_price != deal_price:
+        price_tag += f" <s>{original_price}</s>"
+
+    lines = [
+        f"{badge} : <b>{short_title}</b> {price_tag}",
+        "",
+        f"👉 {clean_url}",
+    ]
+
+    # Compact features / coupon highlight (like icoolzTricks: (Feature 1 • Feature 2))
     features_list = deal.get("features", [])
     if isinstance(features_list, str):
         features_list = [f.strip() for f in features_list.split(";") if f.strip()]
-    top_features = features_list[:3]
-
-    # Format discount badge
-    disc_badge = discount
-    if disc_badge and not disc_badge.upper().endswith("OFF"):
-        disc_badge += " OFF"
-
-    lines = []
-    # Catchy Header
-    header_text = f"🚨 <b>MEGA PRICE DROP — {disc_badge}!</b> 🚨" if disc_badge else "🔥 <b>HOT DEAL ALERT!</b> 🔥"
-    lines.append(header_text)
-    lines.append("")
-    lines.append(f"📦 <b>{short_title}</b>")
-    lines.append("")
-
-    # Pricing
-    price_str = f"💰 <b>Deal Price:</b> {deal_price}"
-    if original_price and original_price != deal_price:
-        price_str += f" <s>{original_price}</s>"
-    if disc_badge:
-        price_str += f" (<b>{disc_badge} SAVINGS</b>)"
-    lines.append(price_str)
-
-    if rating:
-        lines.append(f"⭐ <b>Rating:</b> {rating}")
-
-    if top_features:
-        lines.append("")
-        lines.append("⚡ <b>Highlights:</b>")
-        for feat in top_features:
-            clean_feat = feat[:70].rstrip()
-            lines.append(f"  • {clean_feat}")
-
-    lines.append("")
-    lines.append(f'🛒 <a href="{clean_url}"><b>👉 TAP HERE TO BUY ON AMAZON 👈</b></a>')
-    lines.append("")
-    lines.append("⚠️ <i>Price & stock may change at any moment. Grab fast!</i>")
-
-    channel_tag = channel_username if channel_username else "@DealCircuitDaily"
-    lines.append(f"📢 <i>Share & Join: {channel_tag} for non-stop instant price drops & lightning deals!</i>")
+    if features_list:
+        compact_feat = " • ".join(features_list[:2])
+        if len(compact_feat) > 80:
+            compact_feat = compact_feat[:77] + "..."
+        lines.extend([
+            "",
+            f"({compact_feat})",
+        ])
 
     return "\n".join(lines)
 
@@ -225,10 +218,10 @@ def broadcast_deals_batch(
     print(f"\n📡 Initiating Telegram Deals Sweep (Limit: {limit}, Min Discount: {min_discount}%)...")
     print(f"Previously broadcasted ASINs in history: {len(history)}")
 
-    raw_candidates = scrape_candidate_asins(limit=60)
+    raw_candidates = scrape_candidate_asins(limit=120, hubs=OMNI_DEAL_HUBS)
     candidates = [a for a in raw_candidates if a not in history]
 
-    print(f"Discovered {len(candidates)} new candidates not yet broadcasted.")
+    print(f"Discovered {len(candidates)} new candidates across ALL departments not yet broadcasted.")
 
     broadcasted_count = 0
     for asin in candidates:
@@ -251,6 +244,18 @@ def broadcast_deals_batch(
             disc_num = int("".join(filter(str.isdigit, disc_str)))
         except ValueError:
             pass
+
+        # Calculate discount from MRP & Deal Price if not explicitly shown on page
+        orig_price = details.get("original_price", "")
+        deal_price = details.get("deal_price", "")
+        if disc_num == 0 and orig_price and deal_price:
+            import re
+            orig_val = float(re.sub(r"[^\d.]", "", orig_price) or 0)
+            deal_val = float(re.sub(r"[^\d.]", "", deal_price) or 0)
+            if orig_val > deal_val and orig_val > 0:
+                disc_num = int(round((1.0 - (deal_val / orig_val)) * 100))
+                disc_str = f"{disc_num}% OFF"
+                details["discount"] = disc_str
 
         if disc_num < min_discount:
             print(f"Skipping {asin}: Discount {disc_str} < {min_discount}% threshold")
