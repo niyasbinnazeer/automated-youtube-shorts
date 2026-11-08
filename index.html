@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealCircuit | India's #1 Live Deals, Price Drops & Exclusive Coupons</title>
+  <meta name="description" content="Discover handpicked Amazon India loot deals, 70%+ price crashes, and verified coupon codes updated 24/7. Never pay full price again!">
+  
+  <!-- OpenGraph / Social Share Meta -->
+  <meta property="og:title" content="DealCircuit | 24/7 Amazon India Loot Deals & Coupons">
+  <meta property="og:description" content="Instant price crashes, flash electronics steals, groceries, fashion, and exclusive promo codes.">
+  <meta property="og:type" content="website">
+  
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. LIVE BREAKING DEALS TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-label">
+      <span class="live-dot"></span> LIVE LOOT:
+    </div>
+    <div class="ticker-content" id="ticker-content">
+      <span>🔥 Cadbury Dairy Milk @ ₹20 (78% OFF)</span>
+      <span>⚡ boAt Rockerz 113 @ ₹699 (72% OFF)</span>
+      <span>🎟️ IFB1000: Flat ₹1,000 Off Inverter Refrigerators</span>
+      <span>💥 Portronics Type-C Earphones @ ₹299 (63% OFF)</span>
+      <span>👗 Jack & Jones Slim Shirt @ ₹749 (70% OFF)</span>
+    </div>
+    <div class="ticker-cta">
+      <a href="https://t.me/DealCircuitDaily" target="_blank" class="ticker-pill telegram-pill">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        Join Telegram (24/7 Loot)
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. NAVBAR & BRAND HEADER -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="brand">
+        <a href="/" class="brand-logo">
+          <div class="logo-icon">⚡</div>
+          <div class="logo-text">
+            <span class="logo-name">DEAL<span class="highlight">CIRCUIT</span></span>
+            <span class="logo-badge">INDIA</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Quick Social Channels Hub -->
+      <div class="community-hub">
+        <a href="https://t.me/DealCircuitDaily" target="_blank" class="btn-channel btn-telegram" title="Join Telegram Channel">
+          <span class="channel-icon">📱</span>
+          <span class="channel-text">Telegram <b>@DealCircuitDaily</b></span>
+        </a>
+        <a href="https://youtube.com/@DealCircuitDaily" target="_blank" class="btn-channel btn-youtube" title="Subscribe on YouTube">
+          <span class="channel-icon">🎬</span>
+          <span class="channel-text">YouTube <b>Shorts</b></span>
+        </a>
+      </div>
+
+      <!-- Theme Switcher -->
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. HERO & SEARCH SECTION -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-badge">⚡ VERIFIED AMAZON INDIA PRICE DROPS & PROMO CODES</div>
+      <h1 class="hero-title">
+        Never Pay Full Price Again. <br>
+        <span class="gradient-text">Top Price Crashes & Verified Coupons</span>
+      </h1>
+      <p class="hero-subtitle">
+        Autonomous deal crawler scanning 10,000+ Amazon items every hour. 30% to 80% genuine discounts only.
+      </p>
+
+      <!-- Live Search Bar -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="deal-search" placeholder="Search gadgets, earphones, chocolates, shampoos, kurtas..." autocomplete="off">
+        <button class="search-clear" id="search-clear" style="display: none;">✕</button>
+        <span class="search-hint">Press <kbd>/</kbd> to search</span>
+      </div>
+
+      <!-- Live Stats Counters -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-number" id="stat-deals">48</span>
+          <span class="stat-label">Active Flash Deals</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat-discount">58%</span>
+          <span class="stat-label">Average Savings</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat-coupons">12</span>
+          <span class="stat-label">Exclusive Coupons</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Verified Links</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE ADSENSE SLOT: TOP LEADERBOARD (Non-intrusive) -->
+  <div class="ad-slot ad-leaderboard container" id="ad-slot-header">
+    <div class="ad-placeholder">
+      <span class="ad-tag">SPONSORED ADVERTISEMENT</span>
+      <div class="ad-mock-content">⚡ Responsive Google AdSense Banner (728x90 / 320x50 Auto-Fit)</div>
+    </div>
+  </div>
+
+  <!-- 4. CONTROLS: VIEW TABS & DEPARTMENT FILTERS -->
+  <main class="main-content container">
+    
+    <!-- Primary View Switcher: Deals vs Coupons -->
+    <div class="view-tabs">
+      <button class="view-tab active" data-view="deals">
+        <span class="tab-emoji">🔥</span> All Flash Deals (<span id="count-deals">0</span>)
+      </button>
+      <button class="view-tab" data-view="coupons">
+        <span class="tab-emoji">🎟️</span> Exclusive Coupons & Codes (<span id="count-coupons">0</span>)
+      </button>
+      <button class="view-tab" data-view="loot">
+        <span class="tab-emoji">🚨</span> Mega Loot (60%+ Off)
+      </button>
+      <button class="view-tab" data-view="under499">
+        <span class="tab-emoji">🪙</span> Steals Under ₹499
+      </button>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="category-strip">
+      <button class="cat-pill active" data-category="all">🌟 All</button>
+      <button class="cat-pill" data-category="audio">🎧 Audio & Sound</button>
+      <button class="cat-pill" data-category="grocery">🍫 Grocery & Sweets</button>
+      <button class="cat-pill" data-category="beauty">💄 Beauty & Grooming</button>
+      <button class="cat-pill" data-category="kitchen">🍳 Home & Kitchen</button>
+      <button class="cat-pill" data-category="fashion">👕 Fashion & Apparel</button>
+    </div>
+
+    <!-- Sorting & Result Summary Strip -->
+    <div class="toolbar">
+      <div class="toolbar-info" id="toolbar-info">
+        Showing <b id="visible-count">0</b> verified offers
+      </div>
+      <div class="toolbar-sort">
+        <label for="sort-select">Sort by:</label>
+        <select id="sort-select">
+          <option value="discount-desc">Highest Discount %</option>
+          <option value="price-asc">Lowest Price (₹)</option>
+          <option value="price-desc">Highest Price (₹)</option>
+          <option value="hotness-desc">Most Popular 🔥</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 5. DEALS & COUPONS CONTAINER GRID -->
+    <div class="deals-grid" id="deals-grid">
+      <!-- Injected dynamically by app.js -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+      <div class="empty-icon">🔍</div>
+      <h3>No deals match your search criteria</h3>
+      <p>Try clearing your search query or switching categories.</p>
+      <button class="btn-primary" id="btn-reset-filters">Reset All Filters</button>
+    </div>
+
+  </main>
+
+  <!-- 6. WHY DEALCIRCUIT & FAQ -->
+  <section class="info-section container">
+    <div class="info-card">
+      <h3>⚡ How DealCircuit Finds Hidden Steals</h3>
+      <p>Our autonomous AI engine continuously sweeps Amazon India bestsellers, flash deal hubs, and price-drop alerts. We filter out inflated MRPs, ensure verified ratings, and automatically append our affiliate tracking tags for 1-click checkout.</p>
+    </div>
+    <div class="info-card">
+      <h3>🎟️ How to Use Promo Codes & Coupons</h3>
+      <p>Click the <b>"Copy Code & Open Deal"</b> button on any coupon card. The discount code is automatically copied to your clipboard, and the product page opens in a new tab where you can paste it during checkout.</p>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <div class="logo-icon">⚡</div>
+          <div class="logo-text">
+            <span class="logo-name">DEALCIRCUIT</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Autonomous deal intelligence platform. We curate verified discounts, flash sales, and coupons across Amazon India.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Community Channels</h4>
+        <ul>
+          <li><a href="https://t.me/DealCircuitDaily" target="_blank">📱 Telegram Channel (24/7 Loot)</a></li>
+          <li><a href="https://youtube.com/@DealCircuitDaily" target="_blank">🎬 YouTube Shorts Channel</a></li>
+          <li><a href="https://whatsapp.com" target="_blank">💬 WhatsApp Broadcast Channel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-disclosure">
+        <h4>Affiliate & Legal Disclosure</h4>
+        <p>
+          DealCircuit is a participant in the Amazon Associates Programme, an affiliate advertising programme designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. Product prices and availability are accurate as of the date/time indicated and are subject to change.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>© 2026 DealCircuit Daily. All rights reserved. Built for speed & maximum savings.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✓</span>
+    <span class="toast-message" id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
