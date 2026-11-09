@@ -177,7 +177,7 @@ def discover_top_deal(
     print(f"   History DB: {history_path.resolve()}")
     print("=" * 65)
 
-    candidates = scrape_candidate_asins(limit=max_candidates * 2)
+    candidates = scrape_candidate_asins(limit=max_candidates * 2, hubs=TECH_DEAL_HUBS)
     print(f"✓ Discovered {len(candidates)} candidate product ASINs.")
 
     for asin in candidates:
