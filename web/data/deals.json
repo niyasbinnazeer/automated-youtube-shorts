@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-09T13:38:42.832568",
+  "updated_at": "2026-11-09T15:21:12.046454",
   "stats": {
-    "total_deals": 26,
-    "active_deals": 26,
+    "total_deals": 31,
+    "active_deals": 31,
     "expired_deals": 0,
-    "avg_discount": "59%",
+    "avg_discount": "61%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,8 +59,129 @@
   ],
   "deals": [
     {
+      "asin": "FL_1794217867",
+      "title": "boAt Airdopes 131 Wireless Earbuds (60H Playtime)",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Audio & Sound",
+      "deal_price": "₹899",
+      "deal_price_num": 899,
+      "original_price": "",
+      "discount": "70% OFF",
+      "discount_num": 70,
+      "image": "https://rukminim2.flixcart.com/image/612/612/xif0q/headphone/z/b/m/-original-imagzrgxjh3hz7gu.jpeg",
+      "url": "https://fktr.in/1oyb3Ge",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T15:21:07.925985"
+    },
+    {
+      "asin": "B0H1WY1D37",
+      "title": "iQOO Z11 Lite 44W 5G",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹19,497",
+      "deal_price_num": 19497,
+      "original_price": "",
+      "discount": "43% OFF",
+      "discount_num": 43,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0H1WY1D37?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-09T14:47:54.381878"
+    },
+    {
+      "asin": "B082BHK4D7",
+      "title": "Desidiya® 12 Star String Light",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹299",
+      "deal_price_num": 299,
+      "original_price": "",
+      "discount": "85% OFF",
+      "discount_num": 85,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B082BHK4D7?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T14:20:05.220075"
+    },
+    {
+      "asin": "B0BSRX7P6F",
+      "title": "JIALTO Wall Hooks for Hanging",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹150",
+      "deal_price_num": 150,
+      "original_price": "",
+      "discount": "85% OFF",
+      "discount_num": 85,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0BSRX7P6F?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T14:03:54.740084"
+    },
+    {
+      "asin": "B09HM2SRTH",
+      "title": "Mehrang Stretchable Saree Shapewear Petticoat",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹260",
+      "deal_price_num": 260,
+      "original_price": "",
+      "discount": "85% OFF",
+      "discount_num": 85,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B09HM2SRTH?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T13:50:25.902887"
+    },
+    {
       "asin": "B0821PN8L4",
       "title": "Amazon Brand - Presto! Garbage",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹299",
@@ -72,9 +193,9 @@
       "url": "https://amazon.in/dp/B0821PN8L4?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -84,6 +205,7 @@
     {
       "asin": "B0CV7J49TQ",
       "title": "Amazon Brand - Presto! Active",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹449",
@@ -95,9 +217,9 @@
       "url": "https://amazon.in/dp/B0CV7J49TQ?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -107,6 +229,7 @@
     {
       "asin": "B0F38C7391",
       "title": "KOTTY Women's Wide-Leg Trouser|Palazzo Pants|High",
+      "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Kitchen",
       "deal_price": "₹280",
@@ -118,9 +241,9 @@
       "url": "https://amazon.in/dp/B0F38C7391?tag=dealcircuit08-21",
       "badge": "FLASH LOOT",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -130,6 +253,7 @@
     {
       "asin": "B0DJ7VFKRN",
       "title": "Desidiya ® Plastic 10 Meter",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹99",
@@ -141,9 +265,9 @@
       "url": "https://amazon.in/dp/B0DJ7VFKRN?tag=dealcircuit08-21",
       "badge": "FLASH LOOT",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -153,6 +277,7 @@
     {
       "asin": "B0G2B2QVLL",
       "title": "Redmi 15C 5G Prime Edition",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹17,999",
@@ -164,9 +289,9 @@
       "url": "https://amazon.in/dp/B0G2B2QVLL?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -176,6 +301,7 @@
     {
       "asin": "B0D8PQQQ6G",
       "title": "DALUCI Self Adhesive Wall Hooks",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹167",
@@ -187,9 +313,9 @@
       "url": "https://amazon.in/dp/B0D8PQQQ6G?tag=dealcircuit08-21",
       "badge": "FLASH LOOT",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -199,6 +325,7 @@
     {
       "asin": "B0BBFCG66M",
       "title": "DesiDiya® 35 Feet Long LED",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹99",
@@ -210,9 +337,9 @@
       "url": "https://amazon.in/dp/B0BBFCG66M?tag=dealcircuit08-21",
       "badge": "FLASH LOOT",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -222,6 +349,7 @@
     {
       "asin": "B08M4T5FJG",
       "title": "Vaseline Deep Moisture Body Lotion",
+      "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Grooming",
       "deal_price": "₹359",
@@ -233,9 +361,9 @@
       "url": "https://amazon.in/dp/B08M4T5FJG?tag=dealcircuit08-21",
       "badge": "LOOT DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -245,6 +373,7 @@
     {
       "asin": "B07533TMV9",
       "title": "Sprite Soft Drink PET Bottle",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹150",
@@ -256,9 +385,9 @@
       "url": "https://amazon.in/dp/B07533TMV9?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -268,6 +397,7 @@
     {
       "asin": "B07BFNG2XM",
       "title": "Thums Up 750ml PET",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹473",
@@ -279,9 +409,9 @@
       "url": "https://amazon.in/dp/B07BFNG2XM?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -291,6 +421,7 @@
     {
       "asin": "B09G33GLP8",
       "title": "Fiama Gel Bar Mega Celebration",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹391",
@@ -302,9 +433,9 @@
       "url": "https://amazon.in/dp/B09G33GLP8?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -314,6 +445,7 @@
     {
       "asin": "B08FW1GJ4F",
       "title": "L'Oreal Paris Extraordinary Oil Hair",
+      "store": "Amazon India",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
       "deal_price": "₹380",
@@ -325,9 +457,9 @@
       "url": "https://amazon.in/dp/B08FW1GJ4F?tag=dealcircuit08-21",
       "badge": "LOOT DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -337,6 +469,7 @@
     {
       "asin": "B0B6Y3FNV7",
       "title": "L'Oreal Paris Hyaluron Moisture 72H",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Tech",
       "deal_price": "₹175",
@@ -348,9 +481,9 @@
       "url": "https://amazon.in/dp/B0B6Y3FNV7?tag=dealcircuit08-21",
       "badge": "LOOT DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -360,6 +493,7 @@
     {
       "asin": "B01LNA2MQK",
       "title": "Dettol Liquid Handwash Refill",
+      "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Grooming",
       "deal_price": "₹218",
@@ -371,9 +505,9 @@
       "url": "https://amazon.in/dp/B01LNA2MQK?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -383,6 +517,7 @@
     {
       "asin": "B07VKM2HR5",
       "title": "NIVEA Nourishing Body Milk 600ml",
+      "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Grooming",
       "deal_price": "₹399",
@@ -394,9 +529,9 @@
       "url": "https://amazon.in/dp/B07VKM2HR5?tag=dealcircuit08-21",
       "badge": "LOOT DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -406,6 +541,7 @@
     {
       "asin": "B08C5GFQYF",
       "title": "Bingo! Tedhe Medhe Masala Tadka",
+      "store": "Amazon India",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
       "deal_price": "₹45",
@@ -417,9 +553,9 @@
       "url": "https://amazon.in/dp/B08C5GFQYF?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -429,6 +565,7 @@
     {
       "asin": "B08M4QF7V9",
       "title": "Vaseline Deep Moisture Body Lotion",
+      "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Grooming",
       "deal_price": "₹180",
@@ -440,9 +577,9 @@
       "url": "https://amazon.in/dp/B08M4QF7V9?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -452,6 +589,7 @@
     {
       "asin": "B000LQUA6M",
       "title": "Simple Kind To Skin Refreshing",
+      "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Grooming",
       "deal_price": "₹293",
@@ -463,9 +601,9 @@
       "url": "https://amazon.in/dp/B000LQUA6M?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -475,6 +613,7 @@
     {
       "asin": "B09S6M7JQJ",
       "title": "Ghar Soaps Sandalwood & Saffron",
+      "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Grooming",
       "deal_price": "₹299",
@@ -486,9 +625,9 @@
       "url": "https://amazon.in/dp/B09S6M7JQJ?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -498,6 +637,7 @@
     {
       "asin": "B08C2GNX2H",
       "title": "Cadbury Dairy Milk Chocolate 20.2g",
+      "store": "Amazon India",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
       "deal_price": "₹139",
@@ -509,9 +649,9 @@
       "url": "https://amazon.in/dp/B08C2GNX2H?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -521,6 +661,7 @@
     {
       "asin": "B006QHB88O",
       "title": "L'Oréal Paris Permanent Hair Colour",
+      "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Grooming",
       "deal_price": "₹454",
@@ -532,9 +673,9 @@
       "url": "https://amazon.in/dp/B006QHB88O?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -544,6 +685,7 @@
     {
       "asin": "B0192UNUGO",
       "title": "MAGGI 2-Minute Instant Noodles 70g/75g",
+      "store": "Amazon India",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
       "deal_price": "₹198",
@@ -555,9 +697,9 @@
       "url": "https://amazon.in/dp/B0192UNUGO?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -567,6 +709,7 @@
     {
       "asin": "B08LPB2958",
       "title": "Cadbury Dairy Milk Chocolate 12",
+      "store": "Amazon India",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
       "deal_price": "₹20",
@@ -578,9 +721,9 @@
       "url": "https://amazon.in/dp/B08LPB2958?tag=dealcircuit08-21",
       "badge": "FLASH LOOT",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -590,6 +733,7 @@
     {
       "asin": "B0G48KWP3C",
       "title": "boAt BassHeads 210 Wired Earphones",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Audio & Sound",
       "deal_price": "₹249",
@@ -601,9 +745,9 @@
       "url": "https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21",
       "badge": "LOOT DEAL",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 85,
@@ -613,6 +757,7 @@
     {
       "asin": "B0F7Y54PJX",
       "title": "boAt Rockerz 113, 40 Hours",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Audio & Sound",
       "deal_price": "₹699",
@@ -624,9 +769,9 @@
       "url": "https://amazon.in/dp/B0F7Y54PJX?tag=dealcircuit08-21",
       "badge": "FLASH LOOT",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
@@ -636,6 +781,7 @@
     {
       "asin": "B0DDHM6D3L",
       "title": "Portronics Conch Theta C in",
+      "store": "Amazon India",
       "category": "audio",
       "category_label": "Audio & Sound",
       "deal_price": "₹299",
@@ -647,9 +793,9 @@
       "url": "https://amazon.in/dp/B0DDHM6D3L?tag=dealcircuit08-21",
       "badge": "MEGA DROP",
       "features": [
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
+        "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
