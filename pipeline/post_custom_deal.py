@@ -153,7 +153,7 @@ def post_multistore_deal(
         if git_sync:
             try:
                 subprocess.run(["git", "add", "data/telegram_history.json", "web/data/deals.json", "web/sitemap.xml"], check=True)
-                subprocess.run(["git", "commit", "-m", f"feat(deal): add {store} deal '{title[:30]}' [skip ci]"], check=True)
+                subprocess.run(["git", "commit", "-m", f"feat(deal): add {store} deal '{title[:30]}'"], check=True)
                 subprocess.run(["git", "push", "origin", "main"], check=True)
                 print("✓ Pushed to GitHub -> Cloudflare building live update for dealcircuit.in!")
             except Exception as e:
