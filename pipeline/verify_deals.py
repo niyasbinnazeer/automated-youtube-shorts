@@ -130,6 +130,12 @@ def verify_catalog_deals(max_checks: int = 10, expire_after_hours: int = 48) -> 
     with open(WEB_DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
+    try:
+        from pipeline.sync_website import generate_sitemap
+        generate_sitemap(deals)
+    except Exception:
+        pass
+
     print(f"✓ Deal verification completed: {checked_count} checked, {expired_count} marked expired, {data['stats']['active_deals']} active.")
     return data
 

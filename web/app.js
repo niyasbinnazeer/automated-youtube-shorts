@@ -560,4 +560,67 @@
     ];
   }
 
+  // ========================================================
+  // LEGAL & POLICY MODAL LOGIC (AdSense & Amazon Compliance)
+  // ========================================================
+  const legalModal = document.getElementById('legal-modal');
+  const btnCloseModal = document.getElementById('btn-close-modal');
+  const btnModalDone = document.getElementById('btn-modal-done');
+  const legalTabBtns = document.querySelectorAll('.legal-tab-btn');
+  const legalTabContents = document.querySelectorAll('.legal-tab-content');
+  const legalTriggers = document.querySelectorAll('.legal-trigger');
+
+  function openLegalModal(policyKey) {
+    if (!legalModal) return;
+    switchLegalTab(policyKey || 'privacy');
+    legalModal.classList.add('open');
+    legalModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLegalModal() {
+    if (!legalModal) return;
+    legalModal.classList.remove('open');
+    legalModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function switchLegalTab(tabId) {
+    legalTabBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    legalTabContents.forEach(content => {
+      content.classList.toggle('active', content.id === `tab-${tabId}`);
+    });
+  }
+
+  legalTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const policy = trigger.dataset.policy;
+      openLegalModal(policy);
+    });
+  });
+
+  legalTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchLegalTab(btn.dataset.tab);
+    });
+  });
+
+  if (btnCloseModal) btnCloseModal.addEventListener('click', closeLegalModal);
+  if (btnModalDone) btnModalDone.addEventListener('click', closeLegalModal);
+
+  if (legalModal) {
+    legalModal.addEventListener('click', (e) => {
+      if (e.target === legalModal) closeLegalModal();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && legalModal && legalModal.classList.contains('open')) {
+      closeLegalModal();
+    }
+  });
+
 })();

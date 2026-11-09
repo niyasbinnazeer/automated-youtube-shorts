@@ -193,7 +193,64 @@ def sync_website_data() -> None:
     with open(WEB_DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
+    # Generate Google-compliant sitemap.xml
+    generate_sitemap(deals_list)
+
     print(f"✓ DealCircuit Web Data updated: {len(deals_list)} deals ({len(active_discounts)} active) & {len(DEFAULT_COUPONS)} coupons in {WEB_DATA_FILE}")
+
+
+def generate_sitemap(deals: List[Dict[str, Any]]) -> None:
+    """Generates a dynamic, Google/Bing search-compliant sitemap.xml."""
+    today = datetime.now().strftime("%Y-%m-%d")
+    sitemap_file = WEB_DIR / "sitemap.xml"
+
+    categories = ["audio", "beauty", "grocery", "kitchen", "fashion"]
+
+    xml_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '  <url>',
+        '    <loc>https://dealcircuit.in/</loc>',
+        f'    <lastmod>{today}</lastmod>',
+        '    <changefreq>hourly</changefreq>',
+        '    <priority>1.0</priority>',
+        '  </url>',
+        '  <url>',
+        '    <loc>https://dealcircuit.in/#deals</loc>',
+        f'    <lastmod>{today}</lastmod>',
+        '    <changefreq>hourly</changefreq>',
+        '    <priority>0.9</priority>',
+        '  </url>',
+        '  <url>',
+        '    <loc>https://dealcircuit.in/#coupons</loc>',
+        f'    <lastmod>{today}</lastmod>',
+        '    <changefreq>daily</changefreq>',
+        '    <priority>0.9</priority>',
+        '  </url>',
+        '  <url>',
+        '    <loc>https://dealcircuit.in/#compare</loc>',
+        f'    <lastmod>{today}</lastmod>',
+        '    <changefreq>weekly</changefreq>',
+        '    <priority>0.8</priority>',
+        '  </url>',
+    ]
+
+    for cat in categories:
+        xml_lines.extend([
+            '  <url>',
+            f'    <loc>https://dealcircuit.in/?category={cat}</loc>',
+            f'    <lastmod>{today}</lastmod>',
+            '    <changefreq>hourly</changefreq>',
+            '    <priority>0.8</priority>',
+            '  </url>',
+        ])
+
+    xml_lines.append('</urlset>')
+
+    with open(sitemap_file, "w", encoding="utf-8") as f:
+        f.write("\n".join(xml_lines) + "\n")
+
+    print(f"✓ Sitemap generated: {sitemap_file}")
 
 
 if __name__ == "__main__":

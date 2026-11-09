@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-09T12:05:30.144312",
+  "updated_at": "2026-11-09T13:03:54.968324",
   "stats": {
-    "total_deals": 19,
-    "active_deals": 19,
+    "total_deals": 23,
+    "active_deals": 23,
     "expired_deals": 0,
-    "avg_discount": "57%",
+    "avg_discount": "59%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,102 @@
   ],
   "deals": [
     {
+      "asin": "B0DJ7VFKRN",
+      "title": "Desidiya ® Plastic 10 Meter",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹99",
+      "deal_price_num": 99,
+      "original_price": "",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0DJ7VFKRN?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T13:01:27.600919",
+      "verified_at": "2026-11-09T13:03:54.968324"
+    },
+    {
+      "asin": "B0G2B2QVLL",
+      "title": "Redmi 15C 5G Prime Edition",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹17,999",
+      "deal_price_num": 17999,
+      "original_price": "",
+      "discount": "44% OFF",
+      "discount_num": 44,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0G2B2QVLL?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-09T12:45:46.125663",
+      "verified_at": "2026-11-09T13:03:54.968324"
+    },
+    {
+      "asin": "B0D8PQQQ6G",
+      "title": "DALUCI Self Adhesive Wall Hooks",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹167",
+      "deal_price_num": 167,
+      "original_price": "",
+      "discount": "76% OFF",
+      "discount_num": 76,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0D8PQQQ6G?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T12:30:24.921312",
+      "verified_at": "2026-11-09T13:03:54.968324"
+    },
+    {
+      "asin": "B0BBFCG66M",
+      "title": "DesiDiya® 35 Feet Long LED",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹99",
+      "deal_price_num": 99,
+      "original_price": "",
+      "discount": "90% OFF",
+      "discount_num": 90,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0BBFCG66M?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T12:14:19.088943",
+      "verified_at": "2026-11-09T13:03:54.968324"
+    },
+    {
       "asin": "B08M4T5FJG",
       "title": "Vaseline Deep Moisture Body Lotion",
       "category": "beauty",
@@ -80,7 +176,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-09T11:59:34.107806",
-      "verified_at": "2026-11-09T12:05:30.144312"
+      "verified_at": "2026-11-09T13:03:54.968324"
     },
     {
       "asin": "B07533TMV9",
@@ -103,15 +199,14 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-09T11:41:31.785320",
-      "verified_at": "2026-11-09T12:05:30.144312"
+      "posted_at": "2026-11-09T11:41:31.785320"
     },
     {
       "asin": "B07BFNG2XM",
       "title": "Thums Up 750ml PET",
       "category": "audio",
       "category_label": "Electronics & Tech",
-      "deal_price": "₹35",
+      "deal_price": "₹473",
       "deal_price_num": 473,
       "original_price": "",
       "discount": "65% OFF",
@@ -127,8 +222,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-09T11:25:14.792044",
-      "verified_at": "2026-11-09T12:05:30.144312"
+      "posted_at": "2026-11-09T11:25:14.792044"
     },
     {
       "asin": "B09G33GLP8",
@@ -151,15 +245,14 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-09T02:01:09.306073",
-      "verified_at": "2026-11-09T12:05:30.144312"
+      "posted_at": "2026-11-09T02:01:09.306073"
     },
     {
       "asin": "B08FW1GJ4F",
       "title": "L'Oreal Paris Extraordinary Oil Hair",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
-      "deal_price": "₹430",
+      "deal_price": "₹380",
       "deal_price_num": 380,
       "original_price": "",
       "discount": "48% OFF",
@@ -175,8 +268,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-08T20:51:24.203196",
-      "verified_at": "2026-11-09T12:05:30.144312"
+      "posted_at": "2026-11-08T20:51:24.203196"
     },
     {
       "asin": "B0B6Y3FNV7",

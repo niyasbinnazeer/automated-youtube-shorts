@@ -42,16 +42,15 @@ def format_youtube_metadata(
 
     tg_link = os.getenv("TELEGRAM_CHANNEL_LINK", "https://t.me/DealCircuitDaily")
     wa_link = os.getenv("WHATSAPP_CHANNEL_LINK", "")
-    web_link = os.getenv("DEALS_WEBSITE_LINK", "")
+    web_link = os.getenv("DEALS_WEBSITE_LINK", "https://dealcircuit.in")
 
     community_lines = [
         "🚀 JOIN OUR VIP DEALS COMMUNITY (Non-Stop Loot Deals & Price Drops!):",
-        f"📱 Telegram: {tg_link}",
+        f"🌐 Website (All 20+ Live Deals): {web_link}",
+        f"📱 Telegram VIP: {tg_link}",
     ]
     if wa_link:
         community_lines.append(f"💬 WhatsApp Channel: {wa_link}")
-    if web_link:
-        community_lines.append(f"🌐 Deals Website: {web_link}")
     community_lines.append("")
 
     desc_lines = []
@@ -83,8 +82,9 @@ def format_youtube_metadata(
 
     pinned_comment = (
         f"🔥 DIRECT DEAL LINK ({discount}): {clean_aff_url}\n"
-        f"⏰ Flash discount active at upload! Tap the link above before it expires.\n"
-        f"🔔 Join our Telegram for non-stop lightning deals: {tg_link}"
+        f"🌐 All 20+ Live Deals & Verified Coupons: {web_link}\n"
+        f"⏰ Flash discount active at upload! Tap above before price changes.\n"
+        f"🔔 Join our Telegram for non-stop lightning drops: {tg_link}"
     )
 
     tags = [

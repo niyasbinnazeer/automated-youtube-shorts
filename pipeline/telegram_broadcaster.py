@@ -117,7 +117,7 @@ def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "", st
             f'🛒 <a href="{clean_url}"><b>👉 TAP HERE TO BUY ON AMAZON 👈</b></a>',
             "",
             "⚠️ <i>Price & stock may change at any moment. Grab fast!</i>",
-            f"📢 <i>Share & Join: {channel_tag} for non-stop instant price drops & lightning deals!</i>",
+            f"📢 <i>Share & Join: {channel_tag} | 🌐 <a href=\"https://dealcircuit.in\">dealcircuit.in</a></i>",
         ])
         return "\n".join(lines)
 
