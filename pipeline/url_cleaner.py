@@ -18,7 +18,16 @@ DEFAULT_EARNKARO_ID = os.getenv("EARNKARO_USER_ID", "5775925")
 
 
 def get_earnkaro_profit_url(product_url: str, user_id: Optional[str] = None) -> str:
-    """Generates an EarnKaro tracked profit redirect for Flipkart, Myntra, Ajio, or Amazon."""
+    """Generates an official EarnKaro profit shortlink (fktr.in, myntr.it, ajiio.in) via API."""
+    try:
+        from pipeline.earnkaro_converter import convert_url_to_earnkaro
+        converted = convert_url_to_earnkaro(product_url)
+        if converted and converted != product_url:
+            return converted
+    except Exception:
+        pass
+
+    # Fallback to web redirect
     uid = user_id or DEFAULT_EARNKARO_ID
     import urllib.parse
     clean = product_url.split("?")[0] if "flipkart.com" in product_url else product_url

@@ -60,6 +60,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+          EARNKARO_API_TOKEN: ${{ secrets.EARNKARO_API_TOKEN }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
           DEFAULT_CTA_MODE: description
           DEALS_WEBSITE_LINK: "https://dealcircuit.in"
