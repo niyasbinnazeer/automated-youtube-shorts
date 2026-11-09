@@ -76,3 +76,4 @@ if __name__ == "__main__":
     else:
         print("ℹ️ EARNKARO_API_TOKEN is not configured yet in .env.")
         print("Set EARNKARO_API_TOKEN=your_token_here to activate multi-store affiliate conversion!")
+
