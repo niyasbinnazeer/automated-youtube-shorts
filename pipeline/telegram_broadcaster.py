@@ -450,6 +450,68 @@ def stream_continuous_deals(
             time.sleep(60)
 
 
+def broadcast_daily_roundup(top_n: int = 5, bot_token: Optional[str] = None, chat_id: Optional[str] = None) -> bool:
+    """Publishes a high-engagement curated roundup of the top verified price crashes."""
+    history = load_telegram_history()
+    if not history:
+        print("No deals in history for roundup.")
+        return False
+
+    # Pick top active deals with steepest discount
+    active_deals = [d for d in history.values() if not d.get("expired")]
+    sorted_deals = sorted(active_deals, key=lambda x: x.get("discount_num", 0), reverse=True)[:top_n]
+
+    token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
+    chat = chat_id or os.getenv("TELEGRAM_CHAT_ID", "@DealCircuitDaily")
+    if not token or not chat:
+        print("Telegram credentials not configured.")
+        return False
+
+    date_str = datetime.now().strftime("%d %B %Y")
+    lines = [
+        f"🔥 <b>TOP {len(sorted_deals)} FLASH LOOT DROPS ({date_str})</b>",
+        "<i>Handpicked verified price crashes up to 90% OFF across Amazon & Flipkart!</i>\n"
+    ]
+
+    for i, d in enumerate(sorted_deals, 1):
+        store_name = d.get("store", "Amazon")
+        price = d.get("deal_price") or d.get("price") or ""
+        disc = d.get("discount") or ""
+        orig = d.get("original_price") or ""
+        deal_url = d.get("url") or f"https://dealcircuit.in"
+        lines.append(
+            f"{i}️⃣ <b>{d.get('title', '')[:45]}...</b>\n"
+            f"   💰 <b>{price}</b> <s>{orig}</s> (<b>{disc}</b>)\n"
+            f"   🔗 <a href='{deal_url}'>Grab Deal on {store_name} ➔</a>\n"
+        )
+
+    lines.extend([
+        "⚡ <b>Explore All 30+ Live Verified Deals & Coupons:</b>",
+        "🌐 <a href='https://dealcircuit.in'>https://dealcircuit.in</a>\n",
+        "🔔 <i>Turn on post notifications so you never miss a flash deal before stock runs out!</i>"
+    ])
+
+    text = "\n".join(lines)
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = {
+        "chat_id": chat,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": False
+    }
+
+    try:
+        r = requests.post(url, json=payload, timeout=12)
+        if r.status_code == 200:
+            print("✓ Successfully broadcasted Daily Roundup to Telegram!")
+            return True
+        else:
+            print(f"Roundup broadcast failed: {r.status_code} {r.text}")
+    except Exception as e:
+        print(f"Roundup exception: {e}")
+    return False
+
+
 if __name__ == "__main__":
     import argparse
 
@@ -466,11 +528,14 @@ if __name__ == "__main__":
     parser.add_argument("--min-discount", type=lambda v: parse_int_safe(v, default=30), default=30, help="Minimum discount percentage")
     parser.add_argument("--dry-run", action="store_true", help="Print preview without sending")
     parser.add_argument("--stream", action="store_true", help="Continuously stream deals non-stop with mixed 10-20 min intervals")
+    parser.add_argument("--roundup", action="store_true", help="Broadcast Top 5 Flash Loot Roundup to Telegram")
     parser.add_argument("--min-interval", type=int, default=600, help="Min seconds between posts in stream mode (default: 600 = 10m)")
     parser.add_argument("--max-interval", type=int, default=1200, help="Max seconds between posts in stream mode (default: 1200 = 20m)")
     args = parser.parse_args()
 
-    if args.stream:
+    if args.roundup:
+        broadcast_daily_roundup(top_n=5)
+    elif args.stream:
         stream_continuous_deals(
             min_interval_seconds=args.min_interval,
             max_interval_seconds=args.max_interval,

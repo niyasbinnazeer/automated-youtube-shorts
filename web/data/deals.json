@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-09T16:19:14.346627",
+  "updated_at": "2026-11-09T16:27:57.470924",
   "stats": {
-    "total_deals": 31,
-    "active_deals": 31,
+    "total_deals": 34,
+    "active_deals": 34,
     "expired_deals": 0,
-    "avg_discount": "61%",
+    "avg_discount": "62%",
     "coupons_active": 4
   },
   "coupons": [
@@ -58,6 +58,78 @@
     }
   ],
   "deals": [
+    {
+      "asin": "AJ_LEVIS_SLIM_JEANS",
+      "title": "Levi's Men 511 Slim Fit Mid-Rise Clean Jeans",
+      "store": "Ajio",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹499",
+      "deal_price_num": 499,
+      "original_price": "₹3,999",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://assets.ajio.com/medias/sys_master/root/20230624/L2tK/649666f2a9b42d15c9d300ad/-473Wx593H-465493091-blue-MODEL.jpg",
+      "url": "https://ajiio.in/PLe84iG",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Ajio Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T16:27:57.470389"
+    },
+    {
+      "asin": "MY_PUMA_SMASH",
+      "title": "Puma Unisex White Smashic Casual Sneakers",
+      "store": "Myntra",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹499",
+      "deal_price_num": 499,
+      "original_price": "₹4,499",
+      "discount": "64% OFF",
+      "discount_num": 64,
+      "image": "https://assets.myntassets.com/h_1440,q_90,w_1080/v1/assets/images/19223788/2022/8/22/0c00dbf3-8ca1-49b4-b0a3-bf2e8ec517221661159846067-Puma-Unisex-White-Sneakers-8821661159845778-1.jpg",
+      "url": "https://myntr.it/4OTqTIy",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Myntra Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T16:27:57.470420"
+    },
+    {
+      "asin": "FK_NOISE_ICON_BUZZ",
+      "title": "Noise ColorFit Icon Buzz Smartwatch with Bluetooth Calling (1.69\" Display)",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹499",
+      "deal_price_num": 499,
+      "original_price": "₹4,999",
+      "discount": "74% OFF",
+      "discount_num": 74,
+      "image": "https://rukminim2.flixcart.com/image/612/612/l4n2oi80/smartwatch/q/v/x/-original-imagfhhz4dzz3hzc.jpeg",
+      "url": "https://fktr.in/3DS5ca9",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T16:27:57.470440"
+    },
     {
       "asin": "FL_1794217867",
       "title": "boAt Airdopes 131 Wireless Earbuds (60H Playtime)",
