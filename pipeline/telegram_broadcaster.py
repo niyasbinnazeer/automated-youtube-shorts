@@ -278,6 +278,36 @@ def send_telegram_deal(
         return False
 
 
+def is_duplicate_deal(details: Dict[str, Any], history: Dict[str, Any]) -> bool:
+    """Checks if a deal is an ASIN repeat or a product/title variant duplicate within history."""
+    asin = details.get("asin", "")
+    if asin in history:
+        return True
+
+    new_title = details.get("title", "").lower()
+    new_clean = re.sub(r"[^a-z0-9 ]", " ", new_title)
+    new_words = [w for w in new_clean.split() if len(w) > 2][:6]
+
+    for prev_asin, item in history.items():
+        prev_title = item.get("title", "").lower()
+        prev_clean = re.sub(r"[^a-z0-9 ]", " ", prev_title)
+        prev_words = [w for w in prev_clean.split() if len(w) > 2][:6]
+
+        # Exact normalized prefix match (e.g. 200ml vs 400ml packs)
+        if len(new_clean[:35].strip()) > 15 and new_clean[:35].strip() == prev_clean[:35].strip():
+            print(f"Skipping variant duplicate: '{new_title[:35]}' matches previously posted '{prev_title[:35]}'")
+            return True
+
+        # Word overlap check (e.g., Vaseline Deep Moisture Body Lotion with different ASINs)
+        if len(new_words) >= 4 and len(prev_words) >= 4:
+            overlap = set(new_words).intersection(set(prev_words))
+            if len(overlap) / max(len(new_words), len(prev_words)) >= 0.75:
+                print(f"Skipping product duplicate ({len(overlap)} matching words): '{new_title[:40]}'")
+                return True
+
+    return False
+
+
 def broadcast_deals_batch(
     limit: int = 5,
     min_discount: int = 35,
@@ -311,6 +341,9 @@ def broadcast_deals_batch(
             continue
 
         if not details or not details.get("deal_price"):
+            continue
+
+        if is_duplicate_deal(details, history):
             continue
 
         disc_str = details.get("discount", "0%")
