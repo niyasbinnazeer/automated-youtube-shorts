@@ -136,3 +136,4 @@ def verify_catalog_deals(max_checks: int = 10, expire_after_hours: int = 48) -> 
 
 if __name__ == "__main__":
     verify_catalog_deals(max_checks=5)
+

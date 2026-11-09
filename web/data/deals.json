@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-09T11:45:49.263727",
+  "updated_at": "2026-11-09T12:05:30.144312",
   "stats": {
-    "total_deals": 17,
-    "avg_discount": "56%",
-    "coupons_active": 4,
-    "active_deals": 17,
-    "expired_deals": 0
+    "total_deals": 19,
+    "active_deals": 19,
+    "expired_deals": 0,
+    "avg_discount": "57%",
+    "coupons_active": 4
   },
   "coupons": [
     {
@@ -59,6 +59,54 @@
   ],
   "deals": [
     {
+      "asin": "B08M4T5FJG",
+      "title": "Vaseline Deep Moisture Body Lotion",
+      "category": "beauty",
+      "category_label": "Beauty & Grooming",
+      "deal_price": "₹359",
+      "deal_price_num": 359,
+      "original_price": "",
+      "discount": "58% OFF",
+      "discount_num": 58,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B08M4T5FJG?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-09T11:59:34.107806",
+      "verified_at": "2026-11-09T12:05:30.144312"
+    },
+    {
+      "asin": "B07533TMV9",
+      "title": "Sprite Soft Drink PET Bottle",
+      "category": "audio",
+      "category_label": "Electronics & Tech",
+      "deal_price": "₹150",
+      "deal_price_num": 150,
+      "original_price": "",
+      "discount": "65% OFF",
+      "discount_num": 65,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B07533TMV9?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T11:41:31.785320",
+      "verified_at": "2026-11-09T12:05:30.144312"
+    },
+    {
       "asin": "B07BFNG2XM",
       "title": "Thums Up 750ml PET",
       "category": "audio",
@@ -78,7 +126,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "verified_at": "2026-11-09T11:45:49.263727"
+      "expired": false,
+      "posted_at": "2026-11-09T11:25:14.792044",
+      "verified_at": "2026-11-09T12:05:30.144312"
     },
     {
       "asin": "B09G33GLP8",
@@ -100,7 +150,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "verified_at": "2026-11-09T11:45:49.263727"
+      "expired": false,
+      "posted_at": "2026-11-09T02:01:09.306073",
+      "verified_at": "2026-11-09T12:05:30.144312"
     },
     {
       "asin": "B08FW1GJ4F",
@@ -122,14 +174,16 @@
       ],
       "verified": true,
       "hotness": 85,
-      "verified_at": "2026-11-09T11:45:49.263727"
+      "expired": false,
+      "posted_at": "2026-11-08T20:51:24.203196",
+      "verified_at": "2026-11-09T12:05:30.144312"
     },
     {
       "asin": "B0B6Y3FNV7",
       "title": "L'Oreal Paris Hyaluron Moisture 72H",
       "category": "audio",
       "category_label": "Electronics & Tech",
-      "deal_price": "₹231",
+      "deal_price": "₹175",
       "deal_price_num": 175,
       "original_price": "",
       "discount": "49% OFF",
@@ -144,7 +198,8 @@
       ],
       "verified": true,
       "hotness": 85,
-      "verified_at": "2026-11-09T11:45:49.263727"
+      "expired": false,
+      "posted_at": "2026-11-08T20:32:02.628139"
     },
     {
       "asin": "B01LNA2MQK",
@@ -166,7 +221,8 @@
       ],
       "verified": true,
       "hotness": 95,
-      "verified_at": "2026-11-09T11:45:49.263727"
+      "expired": false,
+      "posted_at": "2026-11-08T19:46:07.921368"
     },
     {
       "asin": "B07VKM2HR5",
@@ -187,7 +243,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-08T19:33:39.252719"
     },
     {
       "asin": "B08C5GFQYF",
@@ -208,7 +266,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-08T19:20:08.912919"
     },
     {
       "asin": "B08M4QF7V9",
@@ -229,7 +289,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-08T17:58:26.591296"
     },
     {
       "asin": "B000LQUA6M",
@@ -250,7 +312,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-08T17:46:57.648873"
     },
     {
       "asin": "B09S6M7JQJ",
@@ -271,7 +335,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-08T17:14:29.262741"
     },
     {
       "asin": "B08C2GNX2H",
@@ -292,7 +358,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-08T16:46:25.011659"
     },
     {
       "asin": "B006QHB88O",
@@ -313,7 +381,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-08T10:30:23.831921"
     },
     {
       "asin": "B0192UNUGO",
@@ -334,7 +404,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-08T15:52:36.938824"
     },
     {
       "asin": "B08LPB2958",
@@ -355,7 +427,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-08T14:43:26.255931"
     },
     {
       "asin": "B0G48KWP3C",
@@ -376,7 +450,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-08T14:32:09.106371"
     },
     {
       "asin": "B0F7Y54PJX",
@@ -397,7 +473,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-08T14:27:01.304921"
     },
     {
       "asin": "B0DDHM6D3L",
@@ -418,7 +496,9 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-08T14:26:55.443359"
     }
   ]
 }

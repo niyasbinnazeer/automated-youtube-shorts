@@ -13,6 +13,7 @@
   let currentCategory = 'all';
   let searchQuery = '';
   let sortBy = 'discount-desc';
+  let hideExpired = false;
   let wishlist = JSON.parse(localStorage.getItem('dc_wishlist') || '[]');
 
   // DOM Elements
@@ -21,6 +22,7 @@
   const searchInput = document.getElementById('deal-search');
   const searchClear = document.getElementById('search-clear');
   const sortSelect = document.getElementById('sort-select');
+  const chkHideExpired = document.getElementById('chk-hide-expired');
   const visibleCount = document.getElementById('visible-count');
   const countDeals = document.getElementById('count-deals');
   const tabDealsCount = document.getElementById('tab-deals-count');
@@ -186,6 +188,14 @@
       });
     }
 
+    // Hide Expired Deals Toggle
+    if (chkHideExpired) {
+      chkHideExpired.addEventListener('change', (e) => {
+        hideExpired = e.target.checked;
+        render();
+      });
+    }
+
     // Reset Filters
     if (btnReset) {
       btnReset.addEventListener('click', () => {
@@ -266,6 +276,11 @@
         d.title.toLowerCase().includes(searchQuery) ||
         (d.features && d.features.some((f) => f.toLowerCase().includes(searchQuery))) ||
         (d.asin && d.asin.toLowerCase().includes(searchQuery));
+
+      // Hide Expired Filter
+      if (hideExpired && d.expired) {
+        return false;
+      }
 
       return matchesCategory && matchesView && matchesSearch;
     });

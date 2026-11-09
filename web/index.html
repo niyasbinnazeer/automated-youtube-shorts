@@ -449,14 +449,20 @@
         <div class="toolbar-info">
           Showing <b id="visible-count">17</b> verified live offers
         </div>
-        <div class="toolbar-sort">
-          <label for="sort-select">Sort by:</label>
-          <select id="sort-select">
-            <option value="discount-desc">Highest Discount %</option>
-            <option value="price-asc">Lowest Price (₹)</option>
-            <option value="price-desc">Highest Price (₹)</option>
-            <option value="hotness-desc">Most Popular 🔥</option>
-          </select>
+        <div class="toolbar-controls">
+          <label class="toggle-hide-expired" title="Hide expired or out of stock deals">
+            <input type="checkbox" id="chk-hide-expired">
+            <span class="toggle-text">Active Only</span>
+          </label>
+          <div class="toolbar-sort">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select">
+              <option value="discount-desc">Highest Discount %</option>
+              <option value="price-asc">Lowest Price (₹)</option>
+              <option value="price-desc">Highest Price (₹)</option>
+              <option value="hotness-desc">Most Popular 🔥</option>
+            </select>
+          </div>
         </div>
       </div>
 

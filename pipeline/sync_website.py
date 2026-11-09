@@ -77,6 +77,23 @@ def sync_website_data() -> None:
     """Updates web/data/deals.json with the latest broadcasted deals and active coupons."""
     WEB_DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
 
+    # Preserve existing expiry status if already verified
+    existing_meta: Dict[str, Dict[str, Any]] = {}
+    if WEB_DATA_FILE.exists():
+        try:
+            with open(WEB_DATA_FILE, "r", encoding="utf-8") as f:
+                old_data = json.load(f)
+                for d in old_data.get("deals", []):
+                    if d.get("asin"):
+                        existing_meta[d["asin"]] = {
+                            "expired": d.get("expired", False),
+                            "expired_reason": d.get("expired_reason", ""),
+                            "expired_at": d.get("expired_at", ""),
+                            "verified_at": d.get("verified_at", ""),
+                        }
+        except Exception:
+            pass
+
     # Load telegram history
     history = {}
     if TELEGRAM_HISTORY_FILE.exists():
@@ -122,7 +139,12 @@ def sync_website_data() -> None:
 
         badge = "FLASH LOOT" if disc_num >= 70 else ("MEGA DROP" if disc_num >= 60 else ("LOOT DEAL" if disc_num >= 45 else "VERIFIED DEAL"))
 
-        deals_list.append({
+        # Restore expiry status if verified
+        asin_meta = existing_meta.get(asin, {})
+        is_expired = asin_meta.get("expired", False)
+        expired_reason = asin_meta.get("expired_reason", "")
+
+        deal_entry = {
             "asin": asin,
             "title": title,
             "category": cat,
@@ -137,17 +159,30 @@ def sync_website_data() -> None:
             "badge": badge,
             "features": ["Verified Price Crash", "Direct Amazon Official Delivery", "Eligible for Prime"],
             "verified": True,
-            "hotness": 95 if disc_num >= 60 else 85
-        })
+            "hotness": 95 if disc_num >= 60 else 85,
+            "expired": is_expired,
+            "posted_at": item.get("timestamp", datetime.now().isoformat()),
+        }
+        if is_expired:
+            deal_entry["expired_reason"] = expired_reason
+            if asin_meta.get("expired_at"):
+                deal_entry["expired_at"] = asin_meta["expired_at"]
 
-    # Calculate average discount
-    discounts = [d.get("discount_num", 40) for d in deals_list if d.get("discount_num")]
-    avg_disc = f"{int(sum(discounts) / max(len(discounts), 1))}%" if discounts else "54%"
+        deals_list.append(deal_entry)
+
+    # Sort deals so ACTIVE deals come first, EXPIRED deals pushed to the bottom
+    deals_list.sort(key=lambda d: 1 if d.get("expired") else 0)
+
+    # Calculate average discount for active deals
+    active_discounts = [d.get("discount_num", 40) for d in deals_list if not d.get("expired")]
+    avg_disc = f"{int(sum(active_discounts) / max(len(active_discounts), 1))}%" if active_discounts else "54%"
 
     payload = {
         "updated_at": datetime.now().isoformat(),
         "stats": {
             "total_deals": len(deals_list),
+            "active_deals": len(active_discounts),
+            "expired_deals": len(deals_list) - len(active_discounts),
             "avg_discount": avg_disc,
             "coupons_active": len(DEFAULT_COUPONS),
         },
@@ -158,7 +193,7 @@ def sync_website_data() -> None:
     with open(WEB_DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"✓ DealCircuit Web Data updated: {len(deals_list)} deals & {len(DEFAULT_COUPONS)} coupons in {WEB_DATA_FILE}")
+    print(f"✓ DealCircuit Web Data updated: {len(deals_list)} deals ({len(active_discounts)} active) & {len(DEFAULT_COUPONS)} coupons in {WEB_DATA_FILE}")
 
 
 if __name__ == "__main__":
