@@ -88,6 +88,17 @@ def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "", st
         # Dynamic weighted mix: 50% punchy loot drops, 35% featured emoji showcase, 15% flash alert
         chosen_style = random.choices(["punchy", "featured", "flash"], weights=[0.50, 0.35, 0.15], k=1)[0]
 
+    # Detect store label for dynamic CTA button
+    clean_lower = clean_url.lower()
+    if "fktr.in" in clean_lower or "flipkart" in clean_lower:
+        store_btn = "FLIPKART"
+    elif "myntr.it" in clean_lower or "myntra" in clean_lower:
+        store_btn = "MYNTRA"
+    elif "ajiio.in" in clean_lower or "ajio" in clean_lower:
+        store_btn = "AJIO"
+    else:
+        store_btn = "AMAZON"
+
     # --- TEMPLATE 1: FEATURED EMOJI SHOWCASE (Rich Card) ---
     if chosen_style == "featured":
         header_text = f"🚨 <b>MEGA PRICE DROP — {disc_badge}!</b> 🚨" if disc_badge else "🔥 <b>HOT DEAL ALERT!</b> 🔥"
@@ -114,7 +125,7 @@ def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "", st
 
         lines.extend([
             "",
-            f'🛒 <a href="{clean_url}"><b>👉 TAP HERE TO BUY ON AMAZON 👈</b></a>',
+            f'🛒 <a href="{clean_url}"><b>👉 TAP HERE TO BUY ON {store_btn} 👈</b></a>',
             "",
             "⚠️ <i>Price & stock may change at any moment. Grab fast!</i>",
             f"📢 <i>Share & Join: {channel_tag} | 🌐 <a href=\"https://dealcircuit.in\">dealcircuit.in</a></i>",
@@ -186,12 +197,22 @@ def format_whatsapp_share_text(deal: Dict[str, Any]) -> str:
     if disc_badge and not disc_badge.upper().endswith("OFF"):
         disc_badge += " OFF"
 
+    clean_lower = clean_url.lower()
+    if "fktr.in" in clean_lower or "flipkart" in clean_lower:
+        store_name = "Flipkart"
+    elif "myntr.it" in clean_lower or "myntra" in clean_lower:
+        store_name = "Myntra"
+    elif "ajiio.in" in clean_lower or "ajio" in clean_lower:
+        store_name = "Ajio"
+    else:
+        store_name = "Amazon"
+
     text = (
         f"🔥 *DEAL ALERT: {disc_badge}!* 🔥\n\n"
         f"📦 *{title}*\n"
         f"💰 *Deal Price:* {deal_price}" + (f" ~{original_price}~" if original_price else "") + "\n\n"
-        f"🛒 *Buy on Amazon:* {clean_url}\n\n"
-        f"⚠️ Price drops are limited-time! Grab before stock ends."
+        f"🛒 *Buy on {store_name}:* {clean_url}\n\n"
+        f"🌐 *Browse 25+ more live loot drops:* https://dealcircuit.in"
     )
     return text
 

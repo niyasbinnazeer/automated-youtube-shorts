@@ -144,20 +144,24 @@ def sync_website_data() -> None:
         is_expired = asin_meta.get("expired", False)
         expired_reason = asin_meta.get("expired_reason", "")
 
+        store = item.get("store", "Amazon India")
+        aff_url = item.get("url") or get_clean_affiliate_url(asin)
+
         deal_entry = {
             "asin": asin,
             "title": title,
+            "store": store,
             "category": cat,
             "category_label": cat_label,
             "deal_price": price_str,
             "deal_price_num": price_num,
-            "original_price": "",
+            "original_price": item.get("original_price", ""),
             "discount": disc_str if "OFF" in disc_str else f"{disc_str} OFF",
             "discount_num": disc_num,
             "image": image_url,
-            "url": get_clean_affiliate_url(asin),
+            "url": aff_url,
             "badge": badge,
-            "features": ["Verified Price Crash", "Direct Amazon Official Delivery", "Eligible for Prime"],
+            "features": [f"Verified {store} Authentic Item", "Verified Price Crash", "Fast Doorstep Delivery"],
             "verified": True,
             "hotness": 95 if disc_num >= 60 else 85,
             "expired": is_expired,

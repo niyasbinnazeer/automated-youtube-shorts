@@ -58,6 +58,13 @@ def get_clean_affiliate_url(
 
     Format: https://amazon.in/dp/{ASIN}?tag={tag}
     """
+    if not url_or_asin:
+        return ""
+
+    # Preserve EarnKaro affiliate links as-is
+    if any(k in url_or_asin for k in ["fktr.in", "myntr.it", "ajiio.in", "earnkaro.com"]):
+        return url_or_asin
+
     aff_tag = tag or DEFAULT_AFFILIATE_TAG
     asin = extract_asin(url_or_asin)
     if not asin:

@@ -329,7 +329,7 @@
     attachCardActionHandlers();
   }
 
-  // 6. Template: Deal Card (ShopEase Design with Expiry Handling)
+  // 6. Template: Deal Card (ShopEase Design with Expiry & Multi-Store Handling)
   function renderDealCard(deal) {
     const isExpired = Boolean(deal.expired);
     const safeTitle = escapeHtml(deal.title);
@@ -337,11 +337,22 @@
     const isSaved = wishlist.includes(deal.asin);
     const rating = (4.5 + ((parseInt(deal.asin.slice(-1), 36) || 0) % 5) * 0.1).toFixed(1);
 
+    // Multi-Store Detection (Amazon, Flipkart, Myntra, Ajio)
+    let storeName = deal.store;
+    if (!storeName || storeName === 'Amazon India') {
+      const u = (deal.url || '').toLowerCase();
+      if (u.includes('flipkart') || u.includes('fktr.in')) storeName = 'Flipkart';
+      else if (u.includes('myntra') || u.includes('myntr.it')) storeName = 'Myntra';
+      else if (u.includes('ajio') || u.includes('ajiio.in')) storeName = 'Ajio';
+      else storeName = 'Amazon';
+    }
+    const storeSlug = storeName.toLowerCase().replace(/[^a-z]/g, '');
+
     const waText = encodeURIComponent(
-      `🔥 *HOT DEAL (${deal.discount}):* ${deal.title}\n` +
+      `🔥 *HOT ${storeName.toUpperCase()} DEAL (${deal.discount}):* ${deal.title}\n` +
       `💰 *Price:* ${deal.deal_price}\n` +
-      `🛒 *Buy on Amazon:* ${deal.url}\n\n` +
-      `⚡ *Browse 20+ more live loot drops:* https://dealcircuit.in`
+      `🛒 *Buy on ${storeName}:* ${deal.url}\n\n` +
+      `⚡ *Browse live loot drops:* https://dealcircuit.in`
     );
     const waUrl = `https://api.whatsapp.com/send?text=${waText}`;
 
@@ -353,26 +364,29 @@
       ? `<a href="https://t.me/DealCircuitDaily" target="_blank" rel="noopener noreferrer" class="btn-grab btn-expired" title="Deal expired. Join Telegram for next drop">
            Missed it? Join Telegram 🔔
          </a>`
-      : `<a href="${deal.url}" target="_blank" rel="noopener noreferrer" class="btn-grab">
-           Grab Deal
+      : `<a href="${deal.url}" target="_blank" rel="noopener noreferrer" class="btn-grab btn-store-${storeSlug}">
+           Buy on ${storeName}
            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
          </a>`;
 
     const expiredNote = isExpired
-      ? `<div class="card-expired-note">⚠️ Price restored or out of stock on Amazon</div>`
+      ? `<div class="card-expired-note">⚠️ Price restored or out of stock on ${storeName}</div>`
       : '';
 
     return `
       <article class="deal-card ${isExpired ? 'expired-deal' : ''}" data-asin="${deal.asin}">
         <div class="card-img-wrap">
           ${discountBadge}
+          <span class="store-badge-float store-badge-${storeSlug}">${storeName}</span>
           <button class="btn-wishlist ${isSaved ? 'active' : ''}" data-asin="${deal.asin}" title="${isSaved ? 'Remove from Saved' : 'Save Deal'}">
             ${isSaved ? '❤️' : '♡'}
           </button>
           <img src="${deal.image}" alt="${safeTitle}" class="card-img" loading="lazy" onerror="this.onerror=null; this.src='https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg';">
         </div>
         <div class="card-content">
-          <span class="card-category">${category}</span>
+          <div class="card-meta-row">
+            <span class="card-category">${category}</span>
+          </div>
           <h3 class="card-title" title="${safeTitle}">${safeTitle}</h3>
           
           <div class="card-rating">

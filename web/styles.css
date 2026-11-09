@@ -2320,3 +2320,72 @@ img {
 .btn-modal-done:hover {
   opacity: 0.9;
 }
+
+/* ========================================================
+   MULTI-STORE BADGES & BUTTONS (Amazon, Flipkart, Myntra, Ajio)
+   ======================================================== */
+.store-badge-float {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.store-badge-amazon {
+  background: #FFF8E7;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.store-badge-flipkart {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.store-badge-myntra {
+  background: #FDF2F8;
+  color: #BE185D;
+  border: 1px solid #FBCFE8;
+}
+
+.store-badge-ajio {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+
+/* Store-specific Button Accents */
+.btn-grab.btn-store-flipkart {
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+.btn-grab.btn-store-flipkart:hover {
+  background: linear-gradient(135deg, #1D4ED8, #1E40AF);
+}
+
+.btn-grab.btn-store-myntra {
+  background: linear-gradient(135deg, #EC4899, #DB2777);
+}
+
+.btn-grab.btn-store-myntra:hover {
+  background: linear-gradient(135deg, #DB2777, #BE185D);
+}
+
+.btn-grab.btn-store-ajio {
+  background: linear-gradient(135deg, #475569, #334155);
+}
+
+.btn-grab.btn-store-ajio:hover {
+  background: linear-gradient(135deg, #334155, #1E293B);
+}
