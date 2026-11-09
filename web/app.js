@@ -50,7 +50,6 @@
   const sortSelect = document.getElementById('sort-select');
   const chkHideExpired = document.getElementById('chk-hide-expired');
   const visibleCount = document.getElementById('visible-count');
-  const countDeals = document.getElementById('count-deals');
   const tabDealsCount = document.getElementById('tab-deals-count');
   const countCoupons = document.getElementById('count-coupons');
   const wishlistCount = document.getElementById('wishlist-count');
@@ -120,7 +119,6 @@
       allCoupons = Array.isArray(data.coupons) ? data.coupons : [];
 
       // Update Header Counters
-      if (countDeals) countDeals.textContent = allDeals.length;
       if (tabDealsCount) tabDealsCount.textContent = allDeals.length;
       if (countCoupons) countCoupons.textContent = allCoupons.length;
     } catch (e) {

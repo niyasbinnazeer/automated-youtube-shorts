@@ -2426,15 +2426,11 @@ img {
 }
 
 .store-pill.active {
-  background: var(--text-main);
-  color: var(--bg-main);
-  border-color: var(--text-main);
-}
-
-[data-theme="dark"] .store-pill.active {
-  background: var(--brand-primary);
-  color: #FFFFFF;
-  border-color: var(--brand-primary);
+  background: var(--brand-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--brand-primary) !important;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.28);
 }
 
 /* ========================================================

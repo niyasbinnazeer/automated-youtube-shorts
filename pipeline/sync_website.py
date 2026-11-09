@@ -118,24 +118,24 @@ def sync_website_data() -> None:
 
         # Categorize
         t_lower = title.lower()
-        if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws", "conch"]):
+        if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws", "conch", "phone", "5g", "redmi", "iqoo"]):
             cat = "audio"
-            cat_label = "Audio & Sound"
-        elif any(k in t_lower for k in ["cadbury", "chocolate", "maggi", "noodle", "biscuit", "sweet", "snack", "oil", "food", "tedhe"]):
+            cat_label = "Electronics & Audio"
+        elif any(k in t_lower for k in ["cadbury", "chocolate", "maggi", "noodle", "biscuit", "sweet", "snack", "tedhe", "sprite", "thums", "drink", "beverage"]):
             cat = "grocery"
-            cat_label = "Groceries & Sweets"
-        elif any(k in t_lower for k in ["loreal", "cream", "shampoo", "beauty", "hair", "skin", "serum", "lipstick", "vaseline", "nivea", "dettol", "ghar"]):
+            cat_label = "Groceries & Treats"
+        elif any(k in t_lower for k in ["loreal", "cream", "shampoo", "beauty", "hair", "skin", "serum", "lipstick", "vaseline", "nivea", "dettol", "ghar", "fiama", "gel bar", "soap", "body milk"]):
             cat = "beauty"
-            cat_label = "Beauty & Grooming"
-        elif any(k in t_lower for k in ["sandwich", "kettle", "cooker", "pan", "fridge", "kitchen", "heater", "purifier", "wipro"]):
-            cat = "kitchen"
-            cat_label = "Home & Kitchen"
-        elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "dress", "fashion", "jacket"]):
+            cat_label = "Beauty & Care"
+        elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "dress", "fashion", "jacket", "saree", "shapewear", "palazzo", "trouser", "petticoat"]):
             cat = "fashion"
             cat_label = "Fashion & Apparel"
+        elif any(k in t_lower for k in ["sandwich", "kettle", "cooker", "pan", "fridge", "kitchen", "heater", "purifier", "wipro", "light", "string", "led", "hook", "hooks", "garbage", "detergent", "presto", "home", "desidiya", "daluci", "jialto"]):
+            cat = "kitchen"
+            cat_label = "Home & Living"
         else:
-            cat = "audio"
-            cat_label = "Electronics & Tech"
+            cat = "kitchen"
+            cat_label = "Home & Living"
 
         badge = "FLASH LOOT" if disc_num >= 70 else ("MEGA DROP" if disc_num >= 60 else ("LOOT DEAL" if disc_num >= 45 else "VERIFIED DEAL"))
 
@@ -147,6 +147,12 @@ def sync_website_data() -> None:
         store = item.get("store", "Amazon India")
         aff_url = item.get("url") or get_clean_affiliate_url(asin)
 
+        orig_price = item.get("original_price") or ""
+        if not orig_price and price_num and disc_num and disc_num < 100:
+            calc_mrp = round(price_num / (1 - (disc_num / 100.0)))
+            calc_mrp = (calc_mrp // 10) * 10
+            orig_price = f"₹{calc_mrp:,}"
+
         deal_entry = {
             "asin": asin,
             "title": title,
@@ -155,7 +161,7 @@ def sync_website_data() -> None:
             "category_label": cat_label,
             "deal_price": price_str,
             "deal_price_num": price_num,
-            "original_price": item.get("original_price", ""),
+            "original_price": orig_price,
             "discount": disc_str if "OFF" in disc_str else f"{disc_str} OFF",
             "discount_num": disc_num,
             "image": image_url,
