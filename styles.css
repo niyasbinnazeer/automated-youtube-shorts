@@ -1065,6 +1065,32 @@ img {
   border-bottom: 1px solid var(--border-light);
   font-size: 13px;
   color: var(--text-secondary);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.toggle-hide-expired {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-hide-expired input {
+  cursor: pointer;
+  accent-color: var(--brand-primary);
+  width: 15px;
+  height: 15px;
 }
 
 .toolbar-sort {
