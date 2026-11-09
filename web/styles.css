@@ -1279,6 +1279,47 @@ img {
   border-color: var(--brand-whatsapp);
 }
 
+/* Expired / Out of Stock Deal Styling */
+.deal-card.expired-deal {
+  opacity: 0.82;
+  border-color: var(--border-light);
+  background: var(--bg-surface-alt);
+}
+
+.deal-card.expired-deal:hover {
+  opacity: 1;
+}
+
+.deal-card.expired-deal .card-discount-tag {
+  background: #64748B;
+  color: #FFFFFF;
+}
+
+.deal-card.expired-deal .card-img {
+  filter: grayscale(35%);
+}
+
+.card-expired-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-red);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-grab.btn-expired {
+  background: #334155;
+  color: #F8FAFC;
+  font-size: 12px;
+}
+
+.btn-grab.btn-expired:hover {
+  background: var(--brand-telegram);
+  color: #FFFFFF;
+}
+
 /* Coupon Card Template */
 .coupon-card {
   background: var(--bg-card);
