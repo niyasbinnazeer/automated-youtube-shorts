@@ -270,8 +270,12 @@
       return matchesCategory && matchesView && matchesSearch;
     });
 
-    // Sorting
+    // Sorting (Active deals first, Expired pushed to bottom)
     filtered.sort((a, b) => {
+      const aExp = a.expired ? 1 : 0;
+      const bExp = b.expired ? 1 : 0;
+      if (aExp !== bExp) return aExp - bExp;
+
       if (sortBy === 'discount-desc') return (b.discount_num || 0) - (a.discount_num || 0);
       if (sortBy === 'price-asc') return (a.deal_price_num || 0) - (b.deal_price_num || 0);
       if (sortBy === 'price-desc') return (b.deal_price_num || 0) - (a.deal_price_num || 0);
@@ -310,8 +314,9 @@
     attachCardActionHandlers();
   }
 
-  // 6. Template: Deal Card (ShopEase Design)
+  // 6. Template: Deal Card (ShopEase Design with Expiry Handling)
   function renderDealCard(deal) {
+    const isExpired = Boolean(deal.expired);
     const safeTitle = escapeHtml(deal.title);
     const category = deal.category_label || 'Flash Deal';
     const isSaved = wishlist.includes(deal.asin);
@@ -320,10 +325,27 @@
     const waText = encodeURIComponent(`🔥 *HOT DEAL (${deal.discount}):* ${deal.title}\n💰 *Price:* ${deal.deal_price}\n🛒 *Buy:* ${deal.url}`);
     const waUrl = `https://api.whatsapp.com/send?text=${waText}`;
 
+    const discountBadge = isExpired
+      ? `<span class="card-discount-tag" style="background: #64748B;">⏰ EXPIRED</span>`
+      : `<span class="card-discount-tag">${deal.discount}</span>`;
+
+    const ctaButton = isExpired
+      ? `<a href="https://t.me/DealCircuitDaily" target="_blank" rel="noopener noreferrer" class="btn-grab btn-expired" title="Deal expired. Join Telegram for next drop">
+           Missed it? Join Telegram 🔔
+         </a>`
+      : `<a href="${deal.url}" target="_blank" rel="noopener noreferrer" class="btn-grab">
+           Grab Deal
+           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+         </a>`;
+
+    const expiredNote = isExpired
+      ? `<div class="card-expired-note">⚠️ Price restored or out of stock on Amazon</div>`
+      : '';
+
     return `
-      <article class="deal-card" data-asin="${deal.asin}">
+      <article class="deal-card ${isExpired ? 'expired-deal' : ''}" data-asin="${deal.asin}">
         <div class="card-img-wrap">
-          <span class="card-discount-tag">${deal.discount}</span>
+          ${discountBadge}
           <button class="btn-wishlist ${isSaved ? 'active' : ''}" data-asin="${deal.asin}" title="${isSaved ? 'Remove from Saved' : 'Save Deal'}">
             ${isSaved ? '❤️' : '♡'}
           </button>
@@ -343,11 +365,10 @@
             ${deal.original_price ? `<span class="mrp-price">${deal.original_price}</span>` : ''}
           </div>
 
+          ${expiredNote}
+
           <div class="card-actions">
-            <a href="${deal.url}" target="_blank" rel="noopener noreferrer" class="btn-grab">
-              Grab Deal
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-            </a>
+            ${ctaButton}
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-share-wa" title="Share on WhatsApp">
               💬
             </a>

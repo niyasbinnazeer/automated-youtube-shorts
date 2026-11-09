@@ -1,9 +1,11 @@
 {
-  "updated_at": "2026-11-09T11:33:25.209770",
+  "updated_at": "2026-11-09T11:45:49.263727",
   "stats": {
     "total_deals": 17,
     "avg_discount": "56%",
-    "coupons_active": 4
+    "coupons_active": 4,
+    "active_deals": 17,
+    "expired_deals": 0
   },
   "coupons": [
     {
@@ -61,7 +63,7 @@
       "title": "Thums Up 750ml PET",
       "category": "audio",
       "category_label": "Electronics & Tech",
-      "deal_price": "₹473",
+      "deal_price": "₹35",
       "deal_price_num": 473,
       "original_price": "",
       "discount": "65% OFF",
@@ -75,7 +77,8 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "verified_at": "2026-11-09T11:45:49.263727"
     },
     {
       "asin": "B09G33GLP8",
@@ -96,14 +99,15 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "verified_at": "2026-11-09T11:45:49.263727"
     },
     {
       "asin": "B08FW1GJ4F",
       "title": "L'Oreal Paris Extraordinary Oil Hair",
       "category": "grocery",
       "category_label": "Groceries & Sweets",
-      "deal_price": "₹380",
+      "deal_price": "₹430",
       "deal_price_num": 380,
       "original_price": "",
       "discount": "48% OFF",
@@ -117,14 +121,15 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "verified_at": "2026-11-09T11:45:49.263727"
     },
     {
       "asin": "B0B6Y3FNV7",
       "title": "L'Oreal Paris Hyaluron Moisture 72H",
       "category": "audio",
       "category_label": "Electronics & Tech",
-      "deal_price": "₹175",
+      "deal_price": "₹231",
       "deal_price_num": 175,
       "original_price": "",
       "discount": "49% OFF",
@@ -138,7 +143,8 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 85
+      "hotness": 85,
+      "verified_at": "2026-11-09T11:45:49.263727"
     },
     {
       "asin": "B01LNA2MQK",
@@ -159,7 +165,8 @@
         "Eligible for Prime"
       ],
       "verified": true,
-      "hotness": 95
+      "hotness": 95,
+      "verified_at": "2026-11-09T11:45:49.263727"
     },
     {
       "asin": "B07VKM2HR5",
