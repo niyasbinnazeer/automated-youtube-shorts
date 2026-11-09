@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-09T13:03:54.968324",
+  "updated_at": "2026-11-09T07:56:37.796046",
   "stats": {
-    "total_deals": 23,
-    "active_deals": 23,
+    "total_deals": 24,
+    "active_deals": 24,
     "expired_deals": 0,
-    "avg_discount": "59%",
+    "avg_discount": "60%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,30 @@
   ],
   "deals": [
     {
+      "asin": "B0F38C7391",
+      "title": "KOTTY Women's Wide-Leg Trouser|Palazzo Pants|High",
+      "category": "kitchen",
+      "category_label": "Home & Kitchen",
+      "deal_price": "₹280",
+      "deal_price_num": 280,
+      "original_price": "",
+      "discount": "86% OFF",
+      "discount_num": 86,
+      "image": "https://m.media-amazon.com/images/I/31aHocGI-2L.jpg",
+      "url": "https://amazon.in/dp/B0F38C7391?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-09T07:56:35.565206",
+      "verified_at": "2026-11-09T07:56:37.796046"
+    },
+    {
       "asin": "B0DJ7VFKRN",
       "title": "Desidiya ® Plastic 10 Meter",
       "category": "audio",
@@ -80,7 +104,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-09T13:01:27.600919",
-      "verified_at": "2026-11-09T13:03:54.968324"
+      "verified_at": "2026-11-09T07:56:37.796046"
     },
     {
       "asin": "B0G2B2QVLL",
@@ -104,7 +128,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-09T12:45:46.125663",
-      "verified_at": "2026-11-09T13:03:54.968324"
+      "verified_at": "2026-11-09T07:56:37.796046"
     },
     {
       "asin": "B0D8PQQQ6G",
@@ -128,7 +152,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-09T12:30:24.921312",
-      "verified_at": "2026-11-09T13:03:54.968324"
+      "verified_at": "2026-11-09T07:56:37.796046"
     },
     {
       "asin": "B0BBFCG66M",
@@ -152,7 +176,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-09T12:14:19.088943",
-      "verified_at": "2026-11-09T13:03:54.968324"
+      "verified_at": "2026-11-09T07:56:37.796046"
     },
     {
       "asin": "B08M4T5FJG",
@@ -175,8 +199,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-09T11:59:34.107806",
-      "verified_at": "2026-11-09T13:03:54.968324"
+      "posted_at": "2026-11-09T11:59:34.107806"
     },
     {
       "asin": "B07533TMV9",
