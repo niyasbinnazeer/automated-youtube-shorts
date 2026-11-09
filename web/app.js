@@ -337,7 +337,12 @@
     const isSaved = wishlist.includes(deal.asin);
     const rating = (4.5 + ((parseInt(deal.asin.slice(-1), 36) || 0) % 5) * 0.1).toFixed(1);
 
-    const waText = encodeURIComponent(`🔥 *HOT DEAL (${deal.discount}):* ${deal.title}\n💰 *Price:* ${deal.deal_price}\n🛒 *Buy:* ${deal.url}`);
+    const waText = encodeURIComponent(
+      `🔥 *HOT DEAL (${deal.discount}):* ${deal.title}\n` +
+      `💰 *Price:* ${deal.deal_price}\n` +
+      `🛒 *Buy on Amazon:* ${deal.url}\n\n` +
+      `⚡ *Browse 20+ more live loot drops:* https://dealcircuit.in`
+    );
     const waUrl = `https://api.whatsapp.com/send?text=${waText}`;
 
     const discountBadge = isExpired
