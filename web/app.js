@@ -1,6 +1,6 @@
 /**
  * DealCircuit Frontend Application Engine
- * High-speed, responsive, AdSense-ready
+ * ShopEase Design System Adaptation — High-Speed, Responsive, Live Sync
  */
 
 (function () {
@@ -13,6 +13,7 @@
   let currentCategory = 'all';
   let searchQuery = '';
   let sortBy = 'discount-desc';
+  let wishlist = JSON.parse(localStorage.getItem('dc_wishlist') || '[]');
 
   // DOM Elements
   const dealsGrid = document.getElementById('deals-grid');
@@ -21,16 +22,15 @@
   const searchClear = document.getElementById('search-clear');
   const sortSelect = document.getElementById('sort-select');
   const visibleCount = document.getElementById('visible-count');
-  const toolbarInfo = document.getElementById('toolbar-info');
   const countDeals = document.getElementById('count-deals');
+  const tabDealsCount = document.getElementById('tab-deals-count');
   const countCoupons = document.getElementById('count-coupons');
-  const statDeals = document.getElementById('stat-deals');
-  const statDiscount = document.getElementById('stat-discount');
-  const statCoupons = document.getElementById('stat-coupons');
+  const wishlistCount = document.getElementById('wishlist-count');
   const themeToggle = document.getElementById('theme-toggle');
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toast-message');
   const btnReset = document.getElementById('btn-reset-filters');
+  const btnWishlist = document.getElementById('btn-wishlist');
 
   // Initialize
   document.addEventListener('DOMContentLoaded', init);
@@ -38,6 +38,7 @@
   async function init() {
     setupTheme();
     setupEventListeners();
+    updateWishlistBadge();
     await loadData();
   }
 
@@ -47,36 +48,36 @@
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateThemeIcon(savedTheme);
 
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('dc_theme', next);
-      updateThemeIcon(next);
-    });
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('dc_theme', next);
+        updateThemeIcon(next);
+      });
+    }
   }
 
   function updateThemeIcon(theme) {
-    themeToggle.querySelector('.theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+    if (!themeToggle) return;
+    const icon = themeToggle.querySelector('.theme-icon');
+    if (icon) icon.textContent = theme === 'light' ? '🌙' : '☀️';
   }
 
   // 2. Load Deals & Coupons from API / JSON
   async function loadData() {
     try {
-      const res = await fetch('data/deals.json');
+      const res = await fetch('data/deals.json?t=' + Date.now());
       if (!res.ok) throw new Error('Failed to load deals.json');
       const data = await res.json();
       allDeals = data.deals || [];
       allCoupons = data.coupons || [];
 
-      // Update Header Stats
-      countDeals.textContent = allDeals.length;
-      countCoupons.textContent = allCoupons.length;
-      if (statDeals) statDeals.textContent = allDeals.length;
-      if (statCoupons) statCoupons.textContent = allCoupons.length;
-      if (data.stats && data.stats.avg_discount && statDiscount) {
-        statDiscount.textContent = data.stats.avg_discount;
-      }
+      // Update Header Counters
+      if (countDeals) countDeals.textContent = allDeals.length;
+      if (tabDealsCount) tabDealsCount.textContent = allDeals.length;
+      if (countCoupons) countCoupons.textContent = allCoupons.length;
     } catch (e) {
       console.warn('Could not load data/deals.json, using fallback:', e);
       allDeals = getFallbackDeals();
@@ -88,67 +89,145 @@
   // 3. Event Listeners
   function setupEventListeners() {
     // Search Input with Debounce
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      searchClear.style.display = searchQuery ? 'block' : 'none';
-      render();
-    });
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        if (searchClear) searchClear.style.display = searchQuery ? 'block' : 'none';
+        render();
+      });
+    }
 
-    searchClear.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
-      searchClear.style.display = 'none';
-      render();
-      searchInput.focus();
-    });
+    if (searchClear) {
+      searchClear.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        searchQuery = '';
+        searchClear.style.display = 'none';
+        render();
+      });
+    }
 
     // Keyboard shortcut: '/' to focus search
     window.addEventListener('keydown', (e) => {
       if (e.key === '/' && document.activeElement !== searchInput) {
         e.preventDefault();
-        searchInput.focus();
+        if (searchInput) searchInput.focus();
       }
+    });
+
+    // Circular Category Pills
+    document.querySelectorAll('.category-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const targetView = card.getAttribute('data-view-target');
+        const targetCat = card.getAttribute('data-category');
+
+        document.querySelectorAll('.category-card').forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+
+        if (targetView) {
+          currentView = targetView;
+          currentCategory = 'all';
+          updateViewTabsUI(targetView);
+        } else if (targetCat) {
+          currentCategory = targetCat;
+          currentView = 'deals';
+          updateViewTabsUI('deals');
+        }
+
+        render();
+
+        // Smooth scroll to recommended deals
+        const recSection = document.getElementById('recommended');
+        if (recSection) {
+          recSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
     });
 
     // View Tabs (Deals vs Coupons vs Loot vs Under 499)
     document.querySelectorAll('.view-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('.view-tab').forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
+        updateViewTabsUI(tab.getAttribute('data-view'));
         currentView = tab.getAttribute('data-view');
         render();
       });
     });
 
-    // Category Pills
-    document.querySelectorAll('.cat-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.cat-pill').forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-        currentCategory = pill.getAttribute('data-category');
-        render();
+    // Subnav Links Filtering
+    document.querySelectorAll('.subnav-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const cat = link.getAttribute('data-filter');
+        const viewTarget = link.getAttribute('data-view-target');
+
+        document.querySelectorAll('.subnav-link').forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+
+        if (viewTarget) {
+          currentView = viewTarget;
+          updateViewTabsUI(viewTarget);
+          render();
+        } else if (cat) {
+          currentCategory = cat;
+          currentView = 'deals';
+          updateViewTabsUI('deals');
+          syncCategoryCardsUI(cat);
+          render();
+        }
       });
     });
 
     // Sort Dropdown
-    sortSelect.addEventListener('change', (e) => {
-      sortBy = e.target.value;
-      render();
-    });
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        render();
+      });
+    }
 
     // Reset Filters
     if (btnReset) {
       btnReset.addEventListener('click', () => {
-        searchInput.value = '';
+        if (searchInput) searchInput.value = '';
         searchQuery = '';
-        searchClear.style.display = 'none';
+        if (searchClear) searchClear.style.display = 'none';
         currentCategory = 'all';
         currentView = 'deals';
-        document.querySelectorAll('.cat-pill').forEach((p) => p.classList.toggle('active', p.getAttribute('data-category') === 'all'));
-        document.querySelectorAll('.view-tab').forEach((t) => t.classList.toggle('active', t.getAttribute('data-view') === 'deals'));
+        updateViewTabsUI('deals');
+        syncCategoryCardsUI('all');
         render();
       });
     }
+
+    // Wishlist Header Button Toggle
+    if (btnWishlist) {
+      btnWishlist.addEventListener('click', () => {
+        if (currentView === 'wishlist') {
+          currentView = 'deals';
+          updateViewTabsUI('deals');
+        } else {
+          currentView = 'wishlist';
+          document.querySelectorAll('.view-tab').forEach((t) => t.classList.remove('active'));
+          showToast(`Showing ${wishlist.length} saved deals`);
+        }
+        render();
+        const recSection = document.getElementById('recommended');
+        if (recSection) recSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  }
+
+  function updateViewTabsUI(viewName) {
+    document.querySelectorAll('.view-tab').forEach((t) => {
+      t.classList.toggle('active', t.getAttribute('data-view') === viewName);
+    });
+  }
+
+  function syncCategoryCardsUI(catName) {
+    document.querySelectorAll('.category-card').forEach((c) => {
+      c.classList.toggle('active', c.getAttribute('data-category') === catName);
+    });
   }
 
   // 4. Filtering and Sorting Pipeline
@@ -174,9 +253,11 @@
       // View Filter
       let matchesView = true;
       if (currentView === 'loot') {
-        matchesView = d.discount_num >= 60;
+        matchesView = (d.discount_num || 0) >= 60;
       } else if (currentView === 'under499') {
-        matchesView = d.deal_price_num <= 499;
+        matchesView = (d.deal_price_num || 999) <= 499;
+      } else if (currentView === 'wishlist') {
+        matchesView = wishlist.includes(d.asin);
       }
 
       // Search filter
@@ -204,15 +285,15 @@
   // 5. Main Render Function
   function render() {
     const { type, items } = filterAndSortData();
-    visibleCount.textContent = items.length;
+    if (visibleCount) visibleCount.textContent = items.length;
 
     if (items.length === 0) {
       dealsGrid.innerHTML = '';
-      emptyState.style.display = 'block';
+      if (emptyState) emptyState.style.display = 'block';
       return;
     }
 
-    emptyState.style.display = 'none';
+    if (emptyState) emptyState.style.display = 'none';
     let html = '';
 
     if (type === 'coupons') {
@@ -220,13 +301,8 @@
         html += renderCouponCard(c);
       });
     } else {
-      items.forEach((d, index) => {
+      items.forEach((d) => {
         html += renderDealCard(d);
-
-        // Inject Native Google Ad Card after every 6th deal (non-intrusive)
-        if ((index + 1) % 6 === 0) {
-          html += renderInFeedAdSlot();
-        }
       });
     }
 
@@ -234,49 +310,47 @@
     attachCardActionHandlers();
   }
 
-  // 6. Template: Deal Card
+  // 6. Template: Deal Card (ShopEase Design)
   function renderDealCard(deal) {
     const safeTitle = escapeHtml(deal.title);
-    const category = deal.category_label || 'Deal';
-    const badge = deal.badge || 'Verified';
-    const featuresList = (deal.features || [])
-      .slice(0, 2)
-      .map((f) => `<li>${escapeHtml(f)}</li>`)
-      .join('');
+    const category = deal.category_label || 'Flash Deal';
+    const isSaved = wishlist.includes(deal.asin);
+    const rating = (4.5 + ((parseInt(deal.asin.slice(-1), 36) || 0) % 5) * 0.1).toFixed(1);
 
     const waText = encodeURIComponent(`🔥 *HOT DEAL (${deal.discount}):* ${deal.title}\n💰 *Price:* ${deal.deal_price}\n🛒 *Buy:* ${deal.url}`);
     const waUrl = `https://api.whatsapp.com/send?text=${waText}`;
 
     return `
       <article class="deal-card" data-asin="${deal.asin}">
-        <div class="card-image-wrap">
-          <span class="card-badge">${badge}</span>
-          <span class="card-discount-pill">${deal.discount}</span>
+        <div class="card-img-wrap">
+          <span class="card-discount-tag">${deal.discount}</span>
+          <button class="btn-wishlist ${isSaved ? 'active' : ''}" data-asin="${deal.asin}" title="${isSaved ? 'Remove from Saved' : 'Save Deal'}">
+            ${isSaved ? '❤️' : '♡'}
+          </button>
           <img src="${deal.image}" alt="${safeTitle}" class="card-img" loading="lazy" onerror="this.onerror=null; this.src='https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg';">
         </div>
-        <div class="card-body">
-          <div class="card-category">${category}</div>
+        <div class="card-content">
+          <span class="card-category">${category}</span>
           <h3 class="card-title" title="${safeTitle}">${safeTitle}</h3>
           
-          <div class="card-price-row">
-            <span class="card-deal-price">${deal.deal_price}</span>
-            ${deal.original_price ? `<span class="card-mrp">${deal.original_price}</span>` : ''}
+          <div class="card-rating">
+            <span>★★★★★</span>
+            <span class="rating-score">(${rating})</span>
           </div>
 
-          <ul class="card-features">
-            ${featuresList}
-          </ul>
+          <div class="card-price-row">
+            <span class="deal-price">${deal.deal_price}</span>
+            ${deal.original_price ? `<span class="mrp-price">${deal.original_price}</span>` : ''}
+          </div>
 
           <div class="card-actions">
-            <a href="${deal.url}" target="_blank" rel="noopener sponsored" class="btn-buy">
-              🛒 GRAB DEAL
+            <a href="${deal.url}" target="_blank" rel="noopener noreferrer" class="btn-grab">
+              Grab Deal
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
             </a>
-            <a href="${waUrl}" target="_blank" rel="noopener" class="btn-icon-action" title="Share on WhatsApp">
-              📲
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-share-wa" title="Share on WhatsApp">
+              💬
             </a>
-            <button class="btn-icon-action btn-copy-link" data-url="${deal.url}" title="Copy Direct Link">
-              🔗
-            </button>
           </div>
         </div>
       </article>
@@ -285,123 +359,155 @@
 
   // 7. Template: Coupon Card
   function renderCouponCard(coupon) {
-    return `
-      <article class="coupon-card" data-code="${coupon.code}">
-        <div class="coupon-header">
-          <span class="coupon-store">🏷️ ${coupon.store}</span>
-          <span class="coupon-discount">${coupon.discount}</span>
-        </div>
-        <h3 class="coupon-title">${escapeHtml(coupon.title)}</h3>
-        <p class="coupon-desc">${escapeHtml(coupon.description)}</p>
+    const safeTitle = escapeHtml(coupon.title);
+    const safeDesc = escapeHtml(coupon.description);
 
-        <div class="coupon-box">
+    return `
+      <article class="coupon-card" data-id="${coupon.id}">
+        <span class="coupon-badge">${coupon.discount}</span>
+        <h3 class="coupon-title">${safeTitle}</h3>
+        <p class="coupon-desc">${safeDesc}</p>
+        
+        <div class="coupon-code-box">
           <span class="coupon-code">${coupon.code}</span>
           <button class="btn-copy-code" data-code="${coupon.code}" data-url="${coupon.url}">
-            ✂️ COPY & ACTIVATE
+            Copy Code
           </button>
+        </div>
+
+        <div class="card-actions">
+          <a href="${coupon.url}" target="_blank" rel="noopener noreferrer" class="btn-grab btn-copy-and-open" data-code="${coupon.code}" data-url="${coupon.url}">
+            Apply on Amazon ➔
+          </a>
         </div>
       </article>
     `;
   }
 
-  // 8. Template: Native In-Feed Ad Slot
-  function renderInFeedAdSlot() {
-    return `
-      <div class="ad-card-item">
-        <span class="ad-tag">SPONSORED ADVERTISEMENT</span>
-        <div class="ad-mock-content">
-          <p style="font-weight: 700; margin-bottom: 6px;">⚡ Featured Sponsor / Google Ad</p>
-          <p style="font-size: 12px; color: var(--text-muted);">Responsive native card slot automatically monetized via Google AdSense.</p>
-        </div>
-      </div>
-    `;
-  }
-
-  // 9. Card Action Handlers (Clipboard Copy, Toast)
+  // 8. Event Delegation for Cards (Wishlist + Coupon Copy)
   function attachCardActionHandlers() {
-    // Copy Deal Link
-    document.querySelectorAll('.btn-copy-link').forEach((btn) => {
+    // Wishlist Toggles
+    document.querySelectorAll('.btn-wishlist').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const url = btn.getAttribute('data-url');
-        copyToClipboard(url, 'Link copied to clipboard!');
+        e.stopPropagation();
+        const asin = btn.getAttribute('data-asin');
+        toggleWishlist(asin, btn);
       });
     });
 
-    // Copy Coupon Code & Open Store Link
-    document.querySelectorAll('.btn-copy-code').forEach((btn) => {
+    // Copy Coupon Code
+    document.querySelectorAll('.btn-copy-code, .btn-copy-and-open').forEach((btn) => {
       btn.addEventListener('click', (e) => {
-        e.preventDefault();
         const code = btn.getAttribute('data-code');
         const url = btn.getAttribute('data-url');
-
-        copyToClipboard(code, `Coupon Code "${code}" Copied!`);
-        btn.textContent = '✓ COPIED!';
-        btn.classList.add('copied');
-
-        // Open Amazon in new tab with the affiliate tag attached
-        setTimeout(() => {
-          window.open(url, '_blank', 'noopener,sponsored');
-        }, 400);
-
-        setTimeout(() => {
-          btn.textContent = '✂️ COPY & ACTIVATE';
-          btn.classList.remove('copied');
-        }, 3000);
+        if (code) {
+          copyToClipboard(code);
+          showToast(`Coupon code "${code}" copied! Opening Amazon...`);
+          if (btn.classList.contains('btn-copy-and-open') && url) {
+            setTimeout(() => {
+              window.open(url, '_blank');
+            }, 600);
+          }
+        }
       });
     });
   }
 
-  // 10. Toast Notification
-  function copyToClipboard(text, message) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text);
+  // Wishlist Logic
+  function toggleWishlist(asin, btn) {
+    if (wishlist.includes(asin)) {
+      wishlist = wishlist.filter((id) => id !== asin);
+      btn.classList.remove('active');
+      btn.textContent = '♡';
+      showToast('Removed from Saved Deals');
     } else {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+      wishlist.push(asin);
+      btn.classList.add('active');
+      btn.textContent = '❤️';
+      showToast('Added to Saved Deals! ❤️');
     }
-    showToast(message);
+    localStorage.setItem('dc_wishlist', JSON.stringify(wishlist));
+    updateWishlistBadge();
+    if (currentView === 'wishlist') render();
   }
 
+  function updateWishlistBadge() {
+    if (wishlistCount) wishlistCount.textContent = wishlist.length;
+  }
+
+  // Copy to Clipboard Helper
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const input = document.createElement('textarea');
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+  }
+
+  // Toast Notification
+  let toastTimer = null;
   function showToast(message) {
+    if (!toast || !toastMsg) return;
     toastMsg.textContent = message;
     toast.classList.add('show');
-    setTimeout(() => {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
       toast.classList.remove('show');
-    }, 2500);
+    }, 2800);
   }
 
+  // Utility: HTML Escaping
   function escapeHtml(str) {
-    return (str || '')
+    if (!str) return '';
+    return str
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
   }
 
-  // Fallbacks in case deals.json fails to load
+  // Fallbacks in case deals.json is temporarily unreachable
   function getFallbackDeals() {
     return [
       {
-        asin: 'B0G48KWP3C',
-        title: 'boAt BassHeads 210 in-Ear Wired Earphones with Mic',
+        asin: 'B0F7Y54PJX',
+        title: 'boAt Rockerz 113 Wireless Neckband, 40H Playtime',
         category: 'audio',
         category_label: 'Audio & Sound',
-        deal_price: '₹249',
-        deal_price_num: 249,
-        original_price: '₹599',
-        discount: '58% OFF',
-        discount_num: 58,
-        image: 'https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg',
-        url: 'https://amazon.in/dp/B0G48KWP3C?tag=dealcircuit08-21',
-        badge: 'Loot Deal',
-        features: ['10mm Dynamic Drivers', 'Super Extra Bass'],
-        hotness: 94,
+        deal_price: '₹699',
+        deal_price_num: 699,
+        original_price: '₹2,490',
+        discount: '72% OFF',
+        discount_num: 72,
+        image: 'https://m.media-amazon.com/images/I/41YX5pqCzNL.jpg',
+        url: 'https://amazon.in/dp/B0F7Y54PJX?tag=dealcircuit08-21',
+        hotness: 98
       },
+      {
+        asin: 'B08LPB2958',
+        title: 'Cadbury Dairy Milk Chocolate Multipack',
+        category: 'grocery',
+        category_label: 'Groceries & Sweets',
+        deal_price: '₹20',
+        deal_price_num: 20,
+        original_price: '₹90',
+        discount: '78% OFF',
+        discount_num: 78,
+        image: 'https://m.media-amazon.com/images/I/41rir03E+dL.jpg',
+        url: 'https://amazon.in/dp/B08LPB2958?tag=dealcircuit08-21',
+        hotness: 99
+      }
     ];
   }
 
@@ -410,14 +516,12 @@
       {
         id: 'c1',
         code: 'IFB1000',
-        store: 'Amazon India',
         title: 'Flat ₹1,000 Off on IFB Inverter Refrigerators',
-        description: 'Apply coupon code at checkout for extra ₹1,000 discount.',
-        category: 'kitchen',
+        description: 'Apply coupon code at checkout for extra ₹1,000 instant discount on 4-Star & 5-Star models.',
         discount: '₹1,000 OFF',
-        url: 'https://amazon.in/dp/B04EPNWNV?tag=dealcircuit08-21',
-      },
+        url: 'https://amazon.in/dp/B04EPNWNV?tag=dealcircuit08-21'
+      }
     ];
   }
-})();
 
+})();
