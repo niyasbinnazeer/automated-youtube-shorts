@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-09T16:27:57.470924",
+  "updated_at": "2026-11-09T16:36:48.781282",
   "stats": {
     "total_deals": 34,
     "active_deals": 34,
@@ -64,8 +64,8 @@
       "store": "Ajio",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹499",
-      "deal_price_num": 499,
+      "deal_price": "₹1,449",
+      "deal_price_num": 1449,
       "original_price": "₹3,999",
       "discount": "63% OFF",
       "discount_num": 63,
@@ -80,7 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-09T16:27:57.470389"
+      "posted_at": "2026-11-09T16:36:48.781013"
     },
     {
       "asin": "MY_PUMA_SMASH",
@@ -88,8 +88,8 @@
       "store": "Myntra",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹499",
-      "deal_price_num": 499,
+      "deal_price": "₹1,599",
+      "deal_price_num": 1599,
       "original_price": "₹4,499",
       "discount": "64% OFF",
       "discount_num": 64,
@@ -104,7 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-09T16:27:57.470420"
+      "posted_at": "2026-11-09T16:36:48.781029"
     },
     {
       "asin": "FK_NOISE_ICON_BUZZ",
@@ -112,8 +112,8 @@
       "store": "Flipkart",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹499",
-      "deal_price_num": 499,
+      "deal_price": "₹1,299",
+      "deal_price_num": 1299,
       "original_price": "₹4,999",
       "discount": "74% OFF",
       "discount_num": 74,
@@ -128,7 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-09T16:27:57.470440"
+      "posted_at": "2026-11-09T16:36:48.781038"
     },
     {
       "asin": "FL_1794217867",

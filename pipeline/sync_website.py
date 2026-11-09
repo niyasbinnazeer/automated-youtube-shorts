@@ -107,8 +107,8 @@ def sync_website_data() -> None:
 
     # Iterate through history items in reverse chronological order (newest first)
     for asin, item in reversed(list(history.items())):
-        title = item.get("title", f"Amazon Deal {asin}")
-        price_str = item.get("price", "₹499")
+        title = item.get("title", f"Deal {asin}")
+        price_str = item.get("deal_price") or item.get("price") or "₹499"
         disc_str = item.get("discount", "40% OFF")
         image_url = item.get("image") or FALLBACK_IMAGE
 

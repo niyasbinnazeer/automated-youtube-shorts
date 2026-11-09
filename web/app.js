@@ -31,7 +31,7 @@
   let currentCategory = 'all';
   let currentStore = 'all'; // 'all' | 'amazon' | 'flipkart' | 'myntra' | 'ajio'
   let searchQuery = '';
-  let sortBy = 'discount-desc';
+  let sortBy = 'newest';
   let hideExpired = false;
   let wishlist = [];
   try {
@@ -382,6 +382,11 @@
       const bExp = b.expired ? 1 : 0;
       if (aExp !== bExp) return aExp - bExp;
 
+      if (sortBy === 'newest') {
+        const timeA = new Date(a.posted_at || 0).getTime();
+        const timeB = new Date(b.posted_at || 0).getTime();
+        return timeB - timeA;
+      }
       if (sortBy === 'discount-desc') return (b.discount_num || 0) - (a.discount_num || 0);
       if (sortBy === 'price-asc') return (a.deal_price_num || 0) - (b.deal_price_num || 0);
       if (sortBy === 'price-desc') return (b.deal_price_num || 0) - (a.deal_price_num || 0);
