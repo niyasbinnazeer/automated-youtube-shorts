@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-09T01:04:41.525991",
+  "updated_at": "2026-11-09T11:33:25.209770",
   "stats": {
     "total_deals": 17,
-    "avg_discount": "59%",
+    "avg_discount": "56%",
     "coupons_active": 4
   },
   "coupons": [
@@ -57,18 +57,18 @@
   ],
   "deals": [
     {
-      "asin": "B0D8PQQQ6G",
-      "title": "DALUCI Self Adhesive Wall Hooks",
+      "asin": "B07BFNG2XM",
+      "title": "Thums Up 750ml PET",
       "category": "audio",
       "category_label": "Electronics & Tech",
-      "deal_price": "₹151",
-      "deal_price_num": 151,
+      "deal_price": "₹473",
+      "deal_price_num": 473,
       "original_price": "",
-      "discount": "78% OFF",
-      "discount_num": 78,
-      "image": "https://m.media-amazon.com/images/I/41nZIWuGTUL.jpg",
-      "url": "https://amazon.in/dp/B0D8PQQQ6G?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
+      "discount": "65% OFF",
+      "discount_num": 65,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B07BFNG2XM?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
       "features": [
         "Verified Price Crash",
         "Direct Amazon Official Delivery",
@@ -78,39 +78,39 @@
       "hotness": 95
     },
     {
-      "asin": "B0BBFCG66M",
-      "title": "DesiDiya® 35 Feet Long LED",
+      "asin": "B09G33GLP8",
+      "title": "Fiama Gel Bar Mega Celebration",
       "category": "audio",
       "category_label": "Electronics & Tech",
-      "deal_price": "₹151",
-      "deal_price_num": 151,
+      "deal_price": "₹391",
+      "deal_price_num": 391,
       "original_price": "",
-      "discount": "85% OFF",
-      "discount_num": 85,
-      "image": "https://m.media-amazon.com/images/I/518RgX4G1mL.jpg",
-      "url": "https://amazon.in/dp/B0BBFCG66M?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Price Crash",
-        "Direct Amazon Official Delivery",
-        "Eligible for Prime"
-      ],
-      "verified": true,
-      "hotness": 95
-    },
-    {
-      "asin": "B0G6DVB6DG",
-      "title": "Philips",
-      "category": "audio",
-      "category_label": "Electronics & Tech",
-      "deal_price": "₹1,299",
-      "deal_price_num": 1299,
-      "original_price": "",
-      "discount": "36% OFF",
-      "discount_num": 36,
-      "image": "https://m.media-amazon.com/images/I/51kgi1PnzsL.jpg",
-      "url": "https://amazon.in/dp/B0G6DVB6DG?tag=dealcircuit08-21",
+      "discount": "43% OFF",
+      "discount_num": 43,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B09G33GLP8?tag=dealcircuit08-21",
       "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Price Crash",
+        "Direct Amazon Official Delivery",
+        "Eligible for Prime"
+      ],
+      "verified": true,
+      "hotness": 85
+    },
+    {
+      "asin": "B08FW1GJ4F",
+      "title": "L'Oreal Paris Extraordinary Oil Hair",
+      "category": "grocery",
+      "category_label": "Groceries & Sweets",
+      "deal_price": "₹380",
+      "deal_price_num": 380,
+      "original_price": "",
+      "discount": "48% OFF",
+      "discount_num": 48,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B08FW1GJ4F?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
       "features": [
         "Verified Price Crash",
         "Direct Amazon Official Delivery",

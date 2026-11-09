@@ -3,231 +3,672 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DealCircuit | India's #1 Live Deals, Price Drops & Exclusive Coupons</title>
-  <meta name="description" content="Discover handpicked Amazon India loot deals, 70%+ price crashes, and verified coupon codes updated 24/7. Never pay full price again!">
+  <title>DealCircuit | Shop Smarter, Save Bigger — India's #1 Live Deals & Verified Coupons</title>
+  <meta name="description" content="Discover top products, handpicked Amazon India loot drops, 70%+ price crashes, and verified promo codes updated 24/7. Never pay full price again!">
   
   <!-- OpenGraph / Social Share Meta -->
   <meta property="og:title" content="DealCircuit | 24/7 Amazon India Loot Deals & Coupons">
   <meta property="og:description" content="Instant price crashes, flash electronics steals, groceries, fashion, and exclusive promo codes.">
   <meta property="og:type" content="website">
   
-  <!-- Google Fonts: Inter & Montserrat -->
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- 1. LIVE BREAKING DEALS TICKER -->
-  <div class="ticker-bar">
-    <div class="ticker-label">
-      <span class="live-dot"></span> LIVE LOOT:
-    </div>
-    <div class="ticker-content" id="ticker-content">
-      <span>🔥 Cadbury Dairy Milk @ ₹20 (78% OFF)</span>
-      <span>⚡ boAt Rockerz 113 @ ₹699 (72% OFF)</span>
-      <span>🎟️ IFB1000: Flat ₹1,000 Off Inverter Refrigerators</span>
-      <span>💥 Portronics Type-C Earphones @ ₹299 (63% OFF)</span>
-      <span>👗 Jack & Jones Slim Shirt @ ₹749 (70% OFF)</span>
-    </div>
-    <div class="ticker-cta">
-      <a href="https://t.me/DealCircuitDaily" target="_blank" class="ticker-pill telegram-pill">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-        Join Telegram (24/7 Loot)
-      </a>
+  <!-- ========================================================
+       1. TOP NOTIFICATION & TICKER BAR
+       ======================================================== -->
+  <div class="top-banner">
+    <div class="container top-banner-container">
+      <div class="banner-ticker">
+        <span class="live-pulse"></span>
+        <span class="ticker-label">FLASH LOOT:</span>
+        <div class="ticker-marquee" id="ticker-marquee">
+          <span>🔥 Cadbury Dairy Milk @ ₹20 (78% OFF)</span>
+          <span>⚡ boAt Rockerz 113 @ ₹699 (72% OFF)</span>
+          <span>🎟️ Code IFB1000: Flat ₹1,000 Off Inverter Refrigerators</span>
+          <span>💥 Portronics Type-C Earphones @ ₹299 (63% OFF)</span>
+          <span>🧴 Nivea Nourishing Body Milk 600ml @ ₹399 (45% OFF)</span>
+        </div>
+      </div>
+      <div class="banner-actions">
+        <a href="https://t.me/DealCircuitDaily" target="_blank" class="banner-link">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+          Join VIP Telegram (24/7 Loot)
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- 2. NAVBAR & BRAND HEADER -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <div class="brand">
-        <a href="./" class="brand-logo">
-          <div class="logo-icon">⚡</div>
-          <div class="logo-text">
-            <span class="logo-name">DEAL<span class="highlight">CIRCUIT</span></span>
-            <span class="logo-badge">INDIA</span>
+  <!-- ========================================================
+       2. PRIMARY HEADER (ShopEase Style)
+       Logo | Search Bar | Account/VIP | Wishlist | Cart/Deals
+       ======================================================== -->
+  <header class="header">
+    <div class="container header-container">
+      
+      <!-- Brand Logo -->
+      <a href="./" class="brand-logo">
+        <div class="logo-bag">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="logo-spark">⚡</span>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Deal<span class="highlight">Circuit</span></span>
+        </div>
+      </a>
+
+      <!-- Large Centered Search Bar -->
+      <div class="header-search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="deal-search" placeholder="Search for products, brands, deals or coupons..." autocomplete="off">
+        <button class="search-clear" id="search-clear" style="display: none;" title="Clear search">✕</button>
+      </div>
+
+      <!-- Header Right Utilities -->
+      <div class="header-actions">
+        <!-- Community Hub -->
+        <a href="https://t.me/DealCircuitDaily" target="_blank" class="header-action-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="action-label">VIP Club</span>
+        </a>
+
+        <!-- Wishlist / Saved -->
+        <button class="header-action-btn" id="btn-wishlist" title="Saved Deals">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="action-label">Saved</span>
+          <span class="badge-count" id="wishlist-count">0</span>
+        </button>
+
+        <!-- Live Deals Counter / Cart Style -->
+        <button class="header-action-btn" id="btn-deals-count" title="Active Deals">
+          <div class="cart-icon-wrap">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="badge-count badge-accent" id="count-deals">17</span>
           </div>
-        </a>
+          <span class="action-label">Deals</span>
+        </button>
+
+        <!-- Theme Switcher -->
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme">
+          <span class="theme-icon">🌙</span>
+        </button>
       </div>
 
-      <!-- Quick Social Channels Hub -->
-      <div class="community-hub">
-        <a href="https://t.me/DealCircuitDaily" target="_blank" class="btn-channel btn-telegram" title="Join Telegram Channel">
-          <span class="channel-icon">📱</span>
-          <span class="channel-text">Telegram <b>@DealCircuitDaily</b></span>
-        </a>
-        <a href="https://youtube.com/@DealCircuitDaily" target="_blank" class="btn-channel btn-youtube" title="Subscribe on YouTube">
-          <span class="channel-icon">🎬</span>
-          <span class="channel-text">YouTube <b>Shorts</b></span>
-        </a>
-      </div>
-
-      <!-- Theme Switcher -->
-      <button class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode">
-        <span class="theme-icon">🌙</span>
-      </button>
     </div>
   </header>
 
-  <!-- 3. HERO & SEARCH SECTION -->
-  <section class="hero-section">
+  <!-- ========================================================
+       3. SECONDARY NAVIGATION BAR
+       ======================================================== -->
+  <nav class="subnav">
+    <div class="container subnav-container">
+      <ul class="subnav-links">
+        <li><a href="#" class="subnav-link active" data-filter="all">Home</a></li>
+        <li><a href="#recommended" class="subnav-link" data-filter="all">All Deals</a></li>
+        <li><a href="#categories" class="subnav-link">Categories</a></li>
+        <li><a href="#featured-bundles" class="subnav-link">Bundles</a></li>
+        <li><a href="#compare" class="subnav-link">Compare</a></li>
+        <li><a href="#coupons-section" class="subnav-link" data-view-target="coupons">Coupons</a></li>
+        <li><a href="#vip-banner" class="subnav-link">VIP Loyalty</a></li>
+        <li><a href="https://t.me/DealCircuitDaily" target="_blank" class="subnav-link highlight-link">Telegram Alerts ⚡</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       4. HERO SECTION (ShopEase Style Asymmetric Curve + Shopper)
+       ======================================================== -->
+  <section class="hero">
     <div class="container hero-container">
-      <div class="hero-badge">⚡ VERIFIED AMAZON INDIA PRICE DROPS & PROMO CODES</div>
-      <h1 class="hero-title">
-        Never Pay Full Price Again. <br>
-        <span class="gradient-text">Top Price Crashes & Verified Coupons</span>
-      </h1>
-      <p class="hero-subtitle">
-        Autonomous deal crawler scanning 10,000+ Amazon items every hour. 30% to 80% genuine discounts only.
-      </p>
+      
+      <!-- Left Copy Content -->
+      <div class="hero-content">
+        <span class="hero-tagline">SHOP SMARTER, SAVE BIGGER</span>
+        <h1 class="hero-title">
+          Everything You Need,<br>
+          <span class="hero-title-accent">Right at Your Fingertips</span>
+        </h1>
+        <p class="hero-description">
+          Discover top products, exclusive flash bundles, 70%+ price crashes, and verified promo codes — all in one place.
+        </p>
 
-      <!-- Live Search Bar -->
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="deal-search" placeholder="Search gadgets, earphones, chocolates, shampoos, kurtas..." autocomplete="off">
-        <button class="search-clear" id="search-clear" style="display: none;">✕</button>
-        <span class="search-hint">Press <kbd>/</kbd> to search</span>
-      </div>
-
-      <!-- Live Stats Counters -->
-      <div class="stats-row">
-        <div class="stat-card">
-          <span class="stat-number" id="stat-deals">48</span>
-          <span class="stat-label">Active Flash Deals</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number" id="stat-discount">58%</span>
-          <span class="stat-label">Average Savings</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number" id="stat-coupons">12</span>
-          <span class="stat-label">Exclusive Coupons</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">100%</span>
-          <span class="stat-label">Verified Links</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GOOGLE ADSENSE SLOT: TOP LEADERBOARD (Non-intrusive) -->
-  <div class="ad-slot ad-leaderboard container" id="ad-slot-header">
-    <div class="ad-placeholder">
-      <span class="ad-tag">SPONSORED ADVERTISEMENT</span>
-      <div class="ad-mock-content">⚡ Responsive Google AdSense Banner (728x90 / 320x50 Auto-Fit)</div>
-    </div>
-  </div>
-
-  <!-- 4. CONTROLS: VIEW TABS & DEPARTMENT FILTERS -->
-  <main class="main-content container">
-    
-    <!-- Primary View Switcher: Deals vs Coupons -->
-    <div class="view-tabs">
-      <button class="view-tab active" data-view="deals">
-        <span class="tab-emoji">🔥</span> All Flash Deals (<span id="count-deals">0</span>)
-      </button>
-      <button class="view-tab" data-view="coupons">
-        <span class="tab-emoji">🎟️</span> Exclusive Coupons & Codes (<span id="count-coupons">0</span>)
-      </button>
-      <button class="view-tab" data-view="loot">
-        <span class="tab-emoji">🚨</span> Mega Loot (60%+ Off)
-      </button>
-      <button class="view-tab" data-view="under499">
-        <span class="tab-emoji">🪙</span> Steals Under ₹499
-      </button>
-    </div>
-
-    <!-- Category Pills -->
-    <div class="category-strip">
-      <button class="cat-pill active" data-category="all">🌟 All</button>
-      <button class="cat-pill" data-category="audio">🎧 Audio & Sound</button>
-      <button class="cat-pill" data-category="grocery">🍫 Grocery & Sweets</button>
-      <button class="cat-pill" data-category="beauty">💄 Beauty & Grooming</button>
-      <button class="cat-pill" data-category="kitchen">🍳 Home & Kitchen</button>
-      <button class="cat-pill" data-category="fashion">👕 Fashion & Apparel</button>
-    </div>
-
-    <!-- Sorting & Result Summary Strip -->
-    <div class="toolbar">
-      <div class="toolbar-info" id="toolbar-info">
-        Showing <b id="visible-count">0</b> verified offers
-      </div>
-      <div class="toolbar-sort">
-        <label for="sort-select">Sort by:</label>
-        <select id="sort-select">
-          <option value="discount-desc">Highest Discount %</option>
-          <option value="price-asc">Lowest Price (₹)</option>
-          <option value="price-desc">Highest Price (₹)</option>
-          <option value="hotness-desc">Most Popular 🔥</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- 5. DEALS & COUPONS CONTAINER GRID -->
-    <div class="deals-grid" id="deals-grid">
-      <!-- Injected dynamically by app.js -->
-    </div>
-
-    <!-- Empty State -->
-    <div class="empty-state" id="empty-state" style="display: none;">
-      <div class="empty-icon">🔍</div>
-      <h3>No deals match your search criteria</h3>
-      <p>Try clearing your search query or switching categories.</p>
-      <button class="btn-primary" id="btn-reset-filters">Reset All Filters</button>
-    </div>
-
-  </main>
-
-  <!-- 6. WHY DEALCIRCUIT & FAQ -->
-  <section class="info-section container">
-    <div class="info-card">
-      <h3>⚡ How DealCircuit Finds Hidden Steals</h3>
-      <p>Our autonomous AI engine continuously sweeps Amazon India bestsellers, flash deal hubs, and price-drop alerts. We filter out inflated MRPs, ensure verified ratings, and automatically append our affiliate tracking tags for 1-click checkout.</p>
-    </div>
-    <div class="info-card">
-      <h3>🎟️ How to Use Promo Codes & Coupons</h3>
-      <p>Click the <b>"Copy Code & Open Deal"</b> button on any coupon card. The discount code is automatically copied to your clipboard, and the product page opens in a new tab where you can paste it during checkout.</p>
-    </div>
-  </section>
-
-  <!-- 7. FOOTER -->
-  <footer class="footer">
-    <div class="container footer-container">
-      <div class="footer-brand">
-        <div class="brand-logo">
-          <div class="logo-icon">⚡</div>
-          <div class="logo-text">
-            <span class="logo-name">DEALCIRCUIT</span>
+        <!-- Feature Trio -->
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <div class="feature-icon">⚡</div>
+            <span>Fast & Free Price Drop Alerts</span>
+          </div>
+          <div class="hero-feature-item">
+            <div class="feature-icon">🔒</div>
+            <span>Direct Official Amazon Checkout</span>
+          </div>
+          <div class="hero-feature-item">
+            <div class="feature-icon">💸</div>
+            <span>100% Free & No Sign-up Required</span>
           </div>
         </div>
-        <p class="footer-desc">
-          Autonomous deal intelligence platform. We curate verified discounts, flash sales, and coupons across Amazon India.
-        </p>
+
+        <!-- Action CTAs -->
+        <div class="hero-actions">
+          <a href="#recommended" class="btn-hero-primary">
+            Start Shopping
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="https://t.me/DealCircuitDaily" target="_blank" class="btn-hero-secondary">
+            Join Telegram Loot 📱
+          </a>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <h4>Community Channels</h4>
-        <ul>
-          <li><a href="https://t.me/DealCircuitDaily" target="_blank">📱 Telegram Channel (24/7 Loot)</a></li>
-          <li><a href="https://youtube.com/@DealCircuitDaily" target="_blank">🎬 YouTube Shorts Channel</a></li>
-          <li><a href="https://whatsapp.com" target="_blank">💬 WhatsApp Broadcast Channel</a></li>
+      <!-- Right Visual (Curved Pastel Shape + Lifestyle Shopper) -->
+      <div class="hero-visual">
+        <div class="hero-shape-bg"></div>
+        <div class="hero-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop&q=80" alt="Happy Shopper with Bags" class="hero-img">
+          <div class="hero-floating-badge">
+            <span class="handwritten-text">Better Choices,</span>
+            <span class="handwritten-bold">Bigger Savings</span>
+            <span class="handwritten-heart">♡</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       5. SHOP BY CATEGORY (Pastel Circular Icons)
+       ======================================================== -->
+  <section class="section-categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">Quick access to everything you love</p>
+        </div>
+        <a href="#recommended" class="section-link" id="link-view-all-categories">View All Categories →</a>
+      </div>
+
+      <div class="category-grid" id="category-pills">
+        <!-- Circular pastel items matching reference -->
+        <button class="category-card active" data-category="all">
+          <div class="cat-circle cat-all">🌟</div>
+          <span class="cat-name">All Deals</span>
+        </button>
+
+        <button class="category-card" data-category="audio">
+          <div class="cat-circle cat-electronics">🎧</div>
+          <span class="cat-name">Electronics</span>
+        </button>
+
+        <button class="category-card" data-category="fashion">
+          <div class="cat-circle cat-fashion">👕</div>
+          <span class="cat-name">Fashion</span>
+        </button>
+
+        <button class="category-card" data-category="kitchen">
+          <div class="cat-circle cat-home">🛋️</div>
+          <span class="cat-name">Home & Living</span>
+        </button>
+
+        <button class="category-card" data-category="beauty">
+          <div class="cat-circle cat-beauty">🧴</div>
+          <span class="cat-name">Beauty & Care</span>
+        </button>
+
+        <button class="category-card" data-category="grocery">
+          <div class="cat-circle cat-groceries">🍫</div>
+          <span class="cat-name">Groceries</span>
+        </button>
+
+        <button class="category-card" data-view-target="coupons">
+          <div class="cat-circle cat-coupons">🎟️</div>
+          <span class="cat-name">Promo Codes</span>
+        </button>
+
+        <button class="category-card" data-view-target="loot">
+          <div class="cat-circle cat-loot">🚨</div>
+          <span class="cat-name">60%+ Loot</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       6. FEATURED BUNDLE COLLECTIONS
+       ======================================================== -->
+  <section class="section-bundles" id="featured-bundles">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Bundle Collections</h2>
+          <p class="section-subtitle">More value. More savings.</p>
+        </div>
+        <a href="#recommended" class="section-link">View All Bundles →</a>
+      </div>
+
+      <div class="bundles-grid">
+        <!-- Bundle 1 -->
+        <article class="bundle-card">
+          <div class="bundle-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/41YX5pqCzNL.jpg" alt="Home Audio Bundle" class="bundle-img">
+          </div>
+          <div class="bundle-body">
+            <h3 class="bundle-title">Home Audio Essentials</h3>
+            <p class="bundle-desc">boAt Rockerz 113, 40H Playtime</p>
+            <div class="bundle-footer">
+              <div class="bundle-prices">
+                <span class="price-current">₹699</span>
+                <span class="price-old">₹2,490</span>
+              </div>
+              <span class="save-badge">Save 72%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bundle 2 -->
+        <article class="bundle-card">
+          <div class="bundle-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/313rb3sdywL.jpg" alt="Skincare Glow Set" class="bundle-img">
+          </div>
+          <div class="bundle-body">
+            <h3 class="bundle-title">Skincare Hydration Set</h3>
+            <p class="bundle-desc">Vaseline Deep Moisture Body Lotion</p>
+            <div class="bundle-footer">
+              <div class="bundle-prices">
+                <span class="price-current">₹180</span>
+                <span class="price-old">₹499</span>
+              </div>
+              <span class="save-badge">Save 66%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bundle 3 -->
+        <article class="bundle-card">
+          <div class="bundle-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/41UIlXu+B+L.jpg" alt="Daily Wellness Combo" class="bundle-img">
+          </div>
+          <div class="bundle-body">
+            <h3 class="bundle-title">Daily Hygiene Essentials</h3>
+            <p class="bundle-desc">Dettol Liquid Handwash Refill</p>
+            <div class="bundle-footer">
+              <div class="bundle-prices">
+                <span class="price-current">₹218</span>
+                <span class="price-old">₹599</span>
+              </div>
+              <span class="save-badge">Save 65%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bundle 4 -->
+        <article class="bundle-card">
+          <div class="bundle-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/41rir03E+dL.jpg" alt="Sweet & Snack Bundle" class="bundle-img">
+          </div>
+          <div class="bundle-body">
+            <h3 class="bundle-title">Choco Delight Pack</h3>
+            <p class="bundle-desc">Cadbury Dairy Milk Chocolate Multipack</p>
+            <div class="bundle-footer">
+              <div class="bundle-prices">
+                <span class="price-current">₹20</span>
+                <span class="price-old">₹90</span>
+              </div>
+              <span class="save-badge">Save 78%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       7. COMPARE BEFORE YOU BUY (ShopEase Comparison Card)
+       ======================================================== -->
+  <section class="section-compare" id="compare">
+    <div class="container">
+      <div class="compare-card">
+        
+        <!-- Left Side Copy -->
+        <div class="compare-info">
+          <h2 class="compare-title">Compare Before You Buy</h2>
+          <p class="compare-subtitle">See the real price drops. Choose with confidence.</p>
+          <a href="#recommended" class="btn-compare-primary">
+            Explore Deal Radar
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+        <!-- Right Side Interactive Table -->
+        <div class="compare-table-wrap">
+          <div class="compare-header-row">
+            <div class="compare-col-feature"></div>
+            <div class="compare-col-product">
+              <img src="https://m.media-amazon.com/images/I/41YX5pqCzNL.jpg" alt="Model A" class="compare-thumb">
+              <span class="compare-model-name">boAt Rockerz</span>
+            </div>
+            <div class="compare-col-product">
+              <img src="https://m.media-amazon.com/images/I/31jwfIOURoL.jpg" alt="Model B" class="compare-thumb">
+              <span class="compare-model-name">Portronics Conch</span>
+            </div>
+            <div class="compare-col-product">
+              <img src="https://m.media-amazon.com/images/I/31c9i3JAuKL.jpg" alt="Model C" class="compare-thumb">
+              <span class="compare-model-name">boAt BassHeads</span>
+            </div>
+          </div>
+
+          <div class="compare-row">
+            <span class="feat-name">🎧 Sound Quality</span>
+            <span class="feat-val check">✓ High Bass</span>
+            <span class="feat-val check">✓ HD Clarity</span>
+            <span class="feat-val check">✓ Super Bass</span>
+          </div>
+          <div class="compare-row">
+            <span class="feat-name">🔋 Battery / Connection</span>
+            <span class="feat-val check">✓ 40H Battery</span>
+            <span class="feat-val dash">Type-C Wired</span>
+            <span class="feat-val dash">3.5mm Wired</span>
+          </div>
+          <div class="compare-row">
+            <span class="feat-name">⚡ Genuine Price Crash</span>
+            <span class="feat-val check">✓ 72% OFF</span>
+            <span class="feat-val check">✓ 63% OFF</span>
+            <span class="feat-val check">✓ 58% OFF</span>
+          </div>
+          <div class="compare-row price-row">
+            <span class="feat-name">💰 Deal Price</span>
+            <span class="feat-val feat-price">₹699</span>
+            <span class="feat-val feat-price">₹299</span>
+            <span class="feat-val feat-price">₹249</span>
+          </div>
+
+          <div class="compare-handwritten-note">
+            <span>Compare Smart ⚡</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       8. RECOMMENDED FOR YOU (Primary Dynamic Grid)
+       ======================================================== -->
+  <section class="section-recommended" id="recommended">
+    <div class="container">
+      
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Recommended For You</h2>
+          <p class="section-subtitle">Based on real-time price crashes and customer popularity</p>
+        </div>
+
+        <!-- View Controls & Tabs -->
+        <div class="view-toggle-tabs">
+          <button class="view-tab active" data-view="deals">
+            🔥 Flash Deals (<span id="tab-deals-count">17</span>)
+          </button>
+          <button class="view-tab" data-view="coupons" id="coupons-section">
+            🎟️ Exclusive Coupons (<span id="count-coupons">4</span>)
+          </button>
+          <button class="view-tab" data-view="loot">
+            🚨 60%+ Loot
+          </button>
+          <button class="view-tab" data-view="under499">
+            🪙 Under ₹499
+          </button>
+        </div>
+      </div>
+
+      <!-- Toolbar: Filter Stats & Sort Dropdown -->
+      <div class="toolbar">
+        <div class="toolbar-info">
+          Showing <b id="visible-count">17</b> verified live offers
+        </div>
+        <div class="toolbar-sort">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option value="discount-desc">Highest Discount %</option>
+            <option value="price-asc">Lowest Price (₹)</option>
+            <option value="price-desc">Highest Price (₹)</option>
+            <option value="hotness-desc">Most Popular 🔥</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Injected Grid -->
+      <div class="deals-grid" id="deals-grid">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <div class="empty-icon">🔍</div>
+        <h3>No deals match your search criteria</h3>
+        <p>Try clearing your search query or switching categories.</p>
+        <button class="btn-primary" id="btn-reset-filters">Reset All Filters</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       9. LOYALTY & VIP REWARDS BANNER (ShopEase Dark Green Banner)
+       ======================================================== -->
+  <section class="section-loyalty" id="vip-banner">
+    <div class="container">
+      <div class="loyalty-banner">
+        
+        <div class="loyalty-header">
+          <div class="loyalty-badge">
+            <span class="crown-icon">👑</span>
+            <div class="loyalty-titles">
+              <span class="loyalty-tag">SHOP & SAVE MORE</span>
+              <h2 class="loyalty-title">DealCircuit VIP Telegram Alerts</h2>
+            </div>
+          </div>
+          <p class="loyalty-desc">
+            Get instant push notifications the moment an Amazon price glitch or flash coupon drops. Join 10,000+ smart Indian shoppers.
+          </p>
+          <a href="https://t.me/DealCircuitDaily" target="_blank" class="btn-loyalty">
+            Join VIP Telegram Free →
+          </a>
+        </div>
+
+        <div class="loyalty-perks">
+          <div class="perk-item">
+            <div class="perk-icon">⚡</div>
+            <h4 class="perk-title">Instant Loot Drops</h4>
+            <p class="perk-desc">Alerts within 30 seconds of price crash</p>
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">🎟️</div>
+            <h4 class="perk-title">Exclusive Promo Codes</h4>
+            <p class="perk-desc">Direct ₹50-₹1,000 off checkout coupons</p>
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">🎁</div>
+            <h4 class="perk-title">Flash Steals</h4>
+            <p class="perk-desc">Under ₹99 & Under ₹499 dedicated sweeps</p>
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">🚀</div>
+            <h4 class="perk-title">Early Access</h4>
+            <p class="perk-desc">Prime Day & Great Indian Festival alerts</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       10. WHAT OUR CUSTOMERS SAY (Social Proof)
+       ======================================================== -->
+  <section class="section-testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">What Our Community Says</h2>
+          <p class="section-subtitle">Real people. Genuine savings.</p>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Review 1 -->
+        <div class="testi-card">
+          <div class="testi-header">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&auto=format&fit=crop&q=80" alt="Sarah M." class="testi-avatar">
+            <div>
+              <h4 class="testi-name">Sarah M.</h4>
+              <span class="testi-badge">✓ Verified Shopper</span>
+            </div>
+          </div>
+          <div class="testi-stars">★★★★★ <span class="testi-rating">5.0</span></div>
+          <p class="testi-quote">
+            "Amazing deal discovery! The boAt Rockerz dropped to ₹699 and I grabbed it within 2 minutes of the alert. Truly saves money."
+          </p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="testi-card">
+          <div class="testi-header">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80" alt="James T." class="testi-avatar">
+            <div>
+              <h4 class="testi-name">James T.</h4>
+              <span class="testi-badge">✓ Verified Shopper</span>
+            </div>
+          </div>
+          <div class="testi-stars">★★★★★ <span class="testi-rating">4.8</span></div>
+          <p class="testi-quote">
+            "The coupon code IFB1000 gave me a flat ₹1,000 off my new refrigerator right at the checkout screen. Highly recommended!"
+          </p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="testi-card">
+          <div class="testi-header">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80" alt="Ayesha K." class="testi-avatar">
+            <div>
+              <h4 class="testi-name">Ayesha K.</h4>
+              <span class="testi-badge">✓ Verified Shopper</span>
+            </div>
+          </div>
+          <div class="testi-stars">★★★★★ <span class="testi-rating">4.9</span></div>
+          <p class="testi-quote">
+            "Love the clean layout and zero ads. I check this page before ordering anything on Amazon. 10/10!"
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       11. PERSONALIZED PICKS BANNER
+       ======================================================== -->
+  <section class="section-personalized">
+    <div class="container">
+      <div class="personalized-card">
+        <div class="personalized-content">
+          <h3 class="personalized-title">Your Perfect Picks, Handpicked Daily</h3>
+          <p class="personalized-subtitle">Tell us what categories you love and we'll surface the biggest verified price crashes directly for you.</p>
+          <a href="#recommended" class="btn-personalized">Get Handpicked Deals →</a>
+        </div>
+        <div class="personalized-tags">
+          <span class="pers-tag">🎧 Premium Audio</span>
+          <span class="pers-tag">💄 Skincare & Beauty</span>
+          <span class="pers-tag">⚡ Flash Gadgets</span>
+          <span class="pers-tag">🍫 Gourmet Treats</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       12. FOOTER (Clean Minimalist Navy)
+       ======================================================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      
+      <div class="footer-col brand-col">
+        <div class="brand-logo footer-logo">
+          <div class="logo-bag">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+            </svg>
+          </div>
+          <span class="brand-name">Deal<span class="highlight">Circuit</span></span>
+        </div>
+        <p class="footer-desc">
+          Autonomous deal crawler and price tracker. Curating high-converting verified discounts and exclusive coupon codes across Amazon India.
+        </p>
+        <div class="footer-socials">
+          <a href="https://t.me/DealCircuitDaily" target="_blank" aria-label="Telegram">📱</a>
+          <a href="https://youtube.com/@DealCircuitDaily" target="_blank" aria-label="YouTube">🎬</a>
+          <a href="https://whatsapp.com" target="_blank" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Categories</h4>
+        <ul class="footer-list">
+          <li><a href="#categories" data-category="audio">Electronics & Audio</a></li>
+          <li><a href="#categories" data-category="beauty">Beauty & Grooming</a></li>
+          <li><a href="#categories" data-category="grocery">Groceries & Sweets</a></li>
+          <li><a href="#categories" data-category="kitchen">Home & Kitchen</a></li>
         </ul>
       </div>
 
-      <div class="footer-disclosure">
-        <h4>Affiliate & Legal Disclosure</h4>
-        <p>
-          DealCircuit is a participant in the Amazon Associates Programme, an affiliate advertising programme designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. Product prices and availability are accurate as of the date/time indicated and are subject to change.
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-list">
+          <li><a href="#recommended">All Flash Deals</a></li>
+          <li><a href="#featured-bundles">Bundle Steals</a></li>
+          <li><a href="#compare">Smart Comparison</a></li>
+          <li><a href="https://t.me/DealCircuitDaily" target="_blank">Telegram VIP</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col disclosure-col">
+        <h4 class="footer-heading">Affiliate Disclaimer</h4>
+        <p class="disclosure-text">
+          DealCircuit is a participant in the Amazon Associates Programme, an affiliate advertising programme designed to provide a means for sites to earn advertising fees by linking to Amazon.in. Product prices and stock are subject to real-time changes by Amazon.
         </p>
       </div>
+
     </div>
 
-    <div class="footer-bottom container">
-      <p>© 2026 DealCircuit Daily. All rights reserved. Built for speed & maximum savings.</p>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p>© 2026 DealCircuit Daily. All rights reserved.</p>
+        <p class="made-with">Built for speed, simplicity & maximum savings ⚡</p>
+      </div>
     </div>
   </footer>
 
@@ -240,4 +681,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-
