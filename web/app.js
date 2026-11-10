@@ -613,10 +613,16 @@
   function renderCouponCard(coupon) {
     const safeTitle = escapeHtml(coupon.title || 'Verified Coupon');
     const safeDesc = escapeHtml(coupon.description || '');
+    let storeName = coupon.store || 'Amazon';
+    if (storeName === 'Amazon India' || storeName === 'Amazon Fresh') storeName = 'Amazon';
+    const storeSlug = storeName.toLowerCase().replace(/[^a-z]/g, '');
 
     return `
       <article class="coupon-card" data-id="${coupon.id}">
-        <span class="coupon-badge">${coupon.discount || 'PROMO'}</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span class="coupon-badge" style="margin-bottom:0;">${coupon.discount || 'PROMO'}</span>
+          <span class="store-badge-float store-badge-${storeSlug}" style="position:static;">${storeName}</span>
+        </div>
         <h3 class="coupon-title">${safeTitle}</h3>
         <p class="coupon-desc">${safeDesc}</p>
         
@@ -628,8 +634,8 @@
         </div>
 
         <div class="card-actions">
-          <a href="${coupon.url}" target="_blank" rel="noopener noreferrer" class="btn-grab btn-copy-and-open" data-code="${coupon.code}" data-url="${coupon.url}" aria-label="Apply coupon code ${coupon.code} on Amazon">
-            Apply on Amazon ➔
+          <a href="${coupon.url}" target="_blank" rel="noopener noreferrer" class="btn-grab btn-store-${storeSlug} btn-copy-and-open" data-code="${coupon.code}" data-url="${coupon.url}" aria-label="Apply coupon code ${coupon.code} on ${storeName}">
+            Apply on ${storeName} ➔
           </a>
         </div>
       </article>
@@ -774,8 +780,8 @@
         original_price: '₹2,990',
         discount: '70% OFF',
         discount_num: 70,
-        image: 'https://rukminim2.flixcart.com/image/612/612/xif0q/headphone/z/b/m/-original-imagzrgxjh3hz7gu.jpeg',
-        url: 'https://fktr.in/1oyb3Ge',
+        image: 'https://www.boat-lifestyle.com/cdn/shop/products/c2386af9-4349-432f-8ba5-2b6aa06025c8_600x.png',
+        url: 'https://fktr.in/68IC56a',
         hotness: 95
       },
       {

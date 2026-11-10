@@ -1914,6 +1914,10 @@ img {
   .footer-container {
     grid-template-columns: 1fr 1fr;
   }
+
+  .footer-col.disclosure-col {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2648,6 +2652,9 @@ ins.adsbygoogle[data-ad-status="filled"] ~ .ad-sticky-fallback {
 }
 
 .btn-ad-native {
+  flex: 0 0 auto !important;
+  height: 42px;
+  padding: 10px 18px;
   width: 100%;
   background: linear-gradient(135deg, #0284C7, #0369A1) !important;
   color: #FFFFFF !important;

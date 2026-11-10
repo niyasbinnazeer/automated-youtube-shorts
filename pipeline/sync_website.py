@@ -78,7 +78,7 @@ DEFAULT_COUPONS = [
         "description": "Valid on top audio accessories, smartwatches, and headphones on Flipkart.",
         "category": "audio",
         "discount": "10% OFF",
-        "url": "https://fktr.in/1oyb3Ge",
+        "url": "https://fktr.in/68IC56a",
         "verified": True,
         "expiry": "Live Now"
     },
@@ -90,7 +90,7 @@ DEFAULT_COUPONS = [
         "description": "Applicable on first apparel and footwear purchase across trending fashion collections.",
         "category": "fashion",
         "discount": "₹200 OFF",
-        "url": "https://myntr.it/4OTqTIy",
+        "url": "https://myntr.it/9j8gqBn",
         "verified": True,
         "expiry": "Verified"
     }

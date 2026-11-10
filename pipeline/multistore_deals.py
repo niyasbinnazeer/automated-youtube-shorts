@@ -32,8 +32,8 @@ CURATED_MULTISTORE_DEALS = [
         "store": "Flipkart",
         "category": "audio",
         "category_label": "Electronics & Wearables",
-        "image": "https://rukminim2.flixcart.com/image/612/612/l4n2oi80/smartwatch/q/v/x/-original-imagfhhz4dzz3hzc.jpeg",
-        "raw_url": "https://www.flipkart.com/noise-colorfit-icon-buzz-smartwatch/p/itm12345678",
+        "image": "https://m.media-amazon.com/images/P/B09NVPSCQT.01._SL800_SCLZZZZZZZ_.jpg",
+        "raw_url": "https://www.flipkart.com/noise-icon-buzz-1-69-display-bluetooth-calling-built-in-games-voice-assistant-smartwatch/p/itm7570a110385ce",
         "features": [
             "Bluetooth Calling & Voice Assistant",
             "1.69 Inch TFT LCD Display",
@@ -49,8 +49,8 @@ CURATED_MULTISTORE_DEALS = [
         "store": "Myntra",
         "category": "fashion",
         "category_label": "Fashion & Footwear",
-        "image": "https://assets.myntassets.com/h_1440,q_90,w_1080/v1/assets/images/19223788/2022/8/22/0c00dbf3-8ca1-49b4-b0a3-bf2e8ec517221661159846067-Puma-Unisex-White-Sneakers-8821661159845778-1.jpg",
-        "raw_url": "https://www.myntra.com/casual-shoes/puma/puma-unisex-white-smashic-casual-sneakers/19223788/buy",
+        "image": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/394371/01/sv01/fnd/IND/fmt/png/Smashic-Comfort-Casual-Sneakers",
+        "raw_url": "https://www.myntra.com/casual-shoes/puma/puma-smashic-comfort-casual-sneakers/37073095/buy",
         "features": [
             "100% Genuine Puma Quality",
             "Cushioned SoftFoam+ Footbed",
@@ -66,8 +66,8 @@ CURATED_MULTISTORE_DEALS = [
         "store": "Ajio",
         "category": "fashion",
         "category_label": "Fashion & Apparel",
-        "image": "https://assets.ajio.com/medias/sys_master/root/20230624/L2tK/649666f2a9b42d15c9d300ad/-473Wx593H-465493091-blue-MODEL.jpg",
-        "raw_url": "https://www.ajio.com/levis-men-511-slim-fit-jeans/p/465493091_blue",
+        "image": "https://levi.in/cdn/shop/files/A70870036_02_StyleShot.jpg?width=800",
+        "raw_url": "https://www.ajio.com/s/levisjeansformen-104789",
         "features": [
             "Iconic Levi's 511 Slim Fit",
             "Comfort Stretch Denim Blend",
