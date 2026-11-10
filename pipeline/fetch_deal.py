@@ -75,54 +75,93 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
         offscreen_elem = soup.select_one(".a-price .a-offscreen")
         deal_price = offscreen_elem.get_text(strip=True) if offscreen_elem else "Special Price"
 
-    # 3. Original MRP (Strikethrough)
+    # 3. Original MRP (Strikethrough) - check multiple Amazon DOM structures
     mrp = ""
-    mrp_elem = soup.select_one(".a-price[data-a-strike='true'] .a-offscreen")
-    if mrp_elem:
-        mrp = mrp_elem.get_text(strip=True)
-
-    # 4. Discount Percentage
-    saving_elem = soup.find(class_="savingsPercentage")
-    if saving_elem:
-        disc_raw = saving_elem.get_text(strip=True).replace("-", "").strip()
-        discount = f"{disc_raw} OFF" if "OFF" not in disc_raw.upper() else disc_raw
-    else:
-        discount = "65% OFF" if mrp else "LIMITED DEAL"
-
-    # 5. Extract High-Res Gallery Images
-    images: List[str] = []
-
-    # Method A: Alt image thumbnails with resolution master unstripping
-    thumbs = soup.select("#altImages .a-button-thumbnail img")
-    for t in thumbs:
-        src = t.get("src")
-        if src and "play-button" not in src and "play-icon" not in src:
-            master = re.sub(r"\._[A-Z0-9_,]+_\.", ".", src)
-            if master not in images:
-                images.append(master)
-
-    # Method B: colorImages inline script block
-    if len(images) < 2:
-        scripts = soup.find_all("script", type="text/javascript")
-        for script in scripts:
-            if script.string and "colorImages" in script.string:
-                match = re.search(r"'initial':\s*(\[.*?\])\n", script.string, re.DOTALL)
-                if match:
-                    try:
-                        data = json.loads(match.group(1))
-                        for item in data:
-                            img_url = item.get("hiRes") or item.get("large")
-                            if img_url and img_url not in images:
-                                images.append(img_url)
-                    except Exception:
-                        pass
+    mrp_selectors = [
+        ".a-price[data-a-strike='true'] .a-offscreen",
+        ".basisPrice .a-offscreen",
+        "span.a-price.a-text-price span.a-offscreen",
+        "#corePriceDisplay_desktop_feature_div .a-text-price .a-offscreen",
+        "#corePrice_feature_div .a-text-price .a-offscreen",
+    ]
+    for sel in mrp_selectors:
+        mrp_elem = soup.select_one(sel)
+        if mrp_elem and mrp_elem.get_text(strip=True):
+            candidate_mrp = mrp_elem.get_text(strip=True)
+            if re.search(r"\d", candidate_mrp):
+                mrp = candidate_mrp
                 break
 
-    # Method C: Landing image fallback
-    if not images:
-        landing_img = soup.find(id="landingImage")
-        if landing_img and landing_img.get("src"):
-            images.append(landing_img["src"])
+    # 4. Discount Percentage (scraped or calculated from MRP vs Deal Price)
+    saving_elem = soup.find(class_="savingsPercentage")
+    discount = ""
+    if saving_elem:
+        disc_raw = saving_elem.get_text(strip=True).replace("-", "").strip()
+        if re.search(r"\d+\s*%", disc_raw):
+            discount = f"{disc_raw} OFF" if "OFF" not in disc_raw.upper() else disc_raw.upper()
+
+    if not discount and mrp and deal_price:
+        try:
+            dp_val = float(re.sub(r"[^\d.]", "", deal_price))
+            mp_val = float(re.sub(r"[^\d.]", "", mrp))
+            if mp_val > dp_val > 0:
+                pct = int(round((mp_val - dp_val) / mp_val * 100))
+                if 5 <= pct <= 95:
+                    discount = f"{pct}% OFF"
+        except Exception:
+            pass
+
+    if not discount:
+        discount = "65% OFF" if mrp else "FLASH DEAL"
+
+    # 5. Extract High-Res Multi-Angle Gallery Images (up to 4 distinct shots)
+    images: List[str] = []
+
+    def _add_clean_img(url_str: str) -> None:
+        if not url_str or not url_str.startswith("http"):
+            return
+        low = url_str.lower()
+        if any(bad in low for bad in ["play-button", "play-icon", "video", "sprite", "transparent-pixel", "grey-pixel"]):
+            return
+        # Convert thumbnail modifier to high-res master
+        master = re.sub(r"\._[A-Z0-9_,]+_\.", ".", url_str)
+        if master not in images:
+            images.append(master)
+
+    # Method A: colorImages inline JSON in scripts (highest-res multi-angle gallery)
+    for script in soup.find_all("script"):
+        s_text = script.string or script.get_text() or ""
+        if "colorImages" in s_text or "imageGalleryData" in s_text:
+            for m in re.finditer(r'"hiRes"\s*:\s*"(https://[^"]+)"', s_text):
+                _add_clean_img(m.group(1))
+            for m in re.finditer(r'"large"\s*:\s*"(https://[^"]+)"', s_text):
+                _add_clean_img(m.group(1))
+            if len(images) >= 4:
+                break
+
+    # Method B: Alt image thumbnails with resolution master unstripping
+    if len(images) < 4:
+        thumbs = soup.select("#altImages img")
+        for t in thumbs:
+            src = t.get("data-old-hires") or t.get("src") or ""
+            if "images/I/" in src:
+                _add_clean_img(src)
+
+    # Method C: Landing image dynamic dict or fallback src
+    if len(images) < 4:
+        landing_img = soup.find(id="landingImage") or soup.find(id="imgBlkFront")
+        if landing_img:
+            if landing_img.get("data-old-hires"):
+                _add_clean_img(landing_img.get("data-old-hires"))
+            if landing_img.get("data-a-dynamic-image"):
+                try:
+                    dyn = json.loads(landing_img.get("data-a-dynamic-image"))
+                    for k in dyn.keys():
+                        _add_clean_img(k)
+                except Exception:
+                    pass
+            if landing_img.get("src"):
+                _add_clean_img(landing_img.get("src"))
 
     # 6. Extract Bullet Points / Features
     features_list = []
@@ -145,12 +184,21 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
 
     features_str = ", ".join(features_list) if features_list else f"Premium authentic build, ultra-high durability, verified top rating"
 
-    # Shortened title for punchy video banners
+    # Shortened title for punchy video banners & YouTube titles (preserves product noun, never ends on a preposition)
     cleaned_title = re.sub(r"\[.*?\]", "", raw_title)
     cleaned_title = re.sub(r"\(.*?\)", "", cleaned_title)
-    cleaned_title = re.sub(r"(?i)\b(202\d|new launch|india's|first time|robotic vacuum cleaner & mop)\b.*", "", cleaned_title)
+    cleaned_title = cleaned_title.split("|")[0].split(" - ")[0].split(",")[0]
+    cleaned_title = re.sub(r"(?i)\b(202\d|new launch|india's|first time|compatible with|for iphone|with mic)\b.*", "", cleaned_title)
     words = cleaned_title.split()
-    short_title = " ".join(words[:5]).strip(" -:,|") if len(words) > 5 else cleaned_title.strip(" -:,|")
+    short_words = words[:7] if len(words) > 7 else words
+    dangling = {"to", "for", "with", "and", "or", "in", "on", "of", "by", "from", "at", "a", "an", "the", "in-ear", "travel"}
+    while len(short_words) > 3 and short_words[-1].lower().strip(" -:,|") in dangling:
+        # If the next word in `words` is the product noun (e.g. "Type-C Cable", "Adapter", "Neckband"), include it instead of dropping!
+        if len(short_words) < len(words) and len(" ".join(short_words + [words[len(short_words)]])) <= 50:
+            short_words.append(words[len(short_words)])
+            break
+        short_words.pop()
+    short_title = " ".join(short_words).strip(" -:,|")
 
     deal_payload = {
         "asin": asin,

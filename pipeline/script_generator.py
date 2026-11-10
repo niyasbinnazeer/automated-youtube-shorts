@@ -17,8 +17,8 @@ from dotenv import load_dotenv
 warnings.filterwarnings("ignore")
 load_dotenv()
 
-CREATOR_PROMPT_TEMPLATE = """You are a lead creator scriptwriter for a top viral tech YouTube channel (like TechBurner, Beebom, Ali Abdaal).
-Write a high-retention 25-28 second YouTube Short script for this tech deal:
+CREATOR_PROMPT_TEMPLATE = """You are a lead creator scriptwriter for a top viral tech YouTube channel (like TechBurner, Beebom, MKBHD).
+Write a high-retention 20-24 second YouTube Short script for this tech deal:
 
 Product Name: {title}
 Original MRP: {original_price}
@@ -27,18 +27,19 @@ Discount: {discount}
 Key Features: {features}
 
 STRICT HOOK & SCRIPT RULES:
-1. 0–3s (The Viral Hook): MUST start with an urgent, disruptive pattern interrupt or negative curiosity frame:
-   - "If you are still using [inferior alternative] in 2026, stop wasting your money."
-   - OR "Amazon just crashed the price on one of the most useful gadgets of 2026."
+1. 0–3s (The Viral Hook): MUST start with an urgent, disruptive pattern interrupt that names the product category immediately:
+   - "If you are still using a slow charger in 2026, stop wasting your time."
+   - OR "Amazon just crashed the price on the {title}."
    NEVER start with "Hello guys", "Today we have", "Check out this", or greeting filler.
-2. 3–15s (Agitation & Solution): Highlight 2 standout killer specs and explain why it destroys the competition in 2 fast-paced, punchy sentences.
-3. 15–24s (The Value Drop): Announce the price drop with excitement:
-   "Usually {original_price}, but right now it is down to just {deal_price} on Amazon. That is an insane {discount} off."
-4. 24–28s (Dual Conversion CTA): {cta_instruction}
+2. 3–13s (Agitation & Solution): Name the {title} clearly and highlight 2 standout specs in 2 brisk, punchy sentences. Do NOT use bizarre metaphors like "complete toys".
+3. 13–19s (The Value Drop): {price_drop_instruction}
+4. 19–24s (Conversion CTA): {cta_instruction}
 
-CRITICAL RETENTION FORMATTING:
-- Total word count MUST be strictly between 55 and 68 words so it speaks briskly in ~25-28 seconds.
-- High-energy, punchy, conversational Indian English delivery.
+CRITICAL RETENTION & SUBTITLE FORMATTING:
+- Total word count MUST be strictly between 46 and 56 words so it speaks briskly in 20–24 seconds.
+- Always write prices with "Rs." before the number (e.g., "Rs. 999", NEVER bare numbers like "999").
+- Always write percentages with "%" attached (e.g., "74% off").
+- Keep sentences short and punchy with single periods—no ellipses (...) or long mid-sentence dashes.
 - Output ONLY the raw spoken narration text. Absolutely NO brackets, NO stage directions, NO asterisks, NO quotation marks.
 """
 
@@ -55,18 +56,41 @@ def generate_short_script(
     """Generates a creator-grade YouTube Shorts script using Gemini API with exact retention pacing."""
     key = api_key or os.getenv("GEMINI_API_KEY")
 
-    # Resolve CTA mode: "description" (100% hands-off) or "shopping_tag" (in-app tagger)
+    # Resolve CTA mode: "description" (100% hands-off via DealCircuit.in + channel bio) or "shopping_tag"
     mode = cta_mode if cta_mode != "auto" else os.getenv("DEFAULT_CTA_MODE", "description").lower()
     if mode == "shopping_tag":
-        cta_instruction = 'End with this exact subscriber + link conversion call: "Tap the View Products button tagged below, and subscribe for daily price drops!"'
-        fallback_cta = "Tap the View Products button tagged below, and subscribe for daily price drops!"
+        cta_instruction = 'End with this exact conversion call: "Tap the View Products button below or visit DealCircuit.in, and subscribe for daily price drops!"'
+        fallback_cta = "Tap the View Products button below or visit DealCircuit.in, and subscribe for daily price drops!"
     else:
-        cta_instruction = 'End with this exact subscriber + link conversion call: "Grab this deal from the direct link in the description, and subscribe for daily price drops!"'
-        fallback_cta = "Grab this deal from the direct link in the description, and subscribe for daily price drops!"
+        cta_instruction = 'End with this exact conversion call: "Grab this deal right now on DealCircuit.in or via our channel bio link, and subscribe for daily price drops!"'
+        fallback_cta = "Grab this deal right now on DealCircuit.in or via our channel bio link, and subscribe for daily price drops!"
 
     # Clean currency formatting
-    clean_deal = str(deal_price).replace("₹", "Rs. ").strip()
-    clean_mrp = str(original_price).replace("₹", "Rs. ").strip()
+    clean_deal = str(deal_price).replace("₹", "Rs. ").replace("Rs.", "Rs. ").strip()
+    clean_deal = " ".join(clean_deal.split())
+    if clean_deal and clean_deal[0].isdigit():
+        clean_deal = f"Rs. {clean_deal}"
+
+    clean_mrp = str(original_price).replace("₹", "Rs. ").replace("Rs.", "Rs. ").strip()
+    clean_mrp = " ".join(clean_mrp.split())
+    if clean_mrp and clean_mrp[0].isdigit():
+        clean_mrp = f"Rs. {clean_mrp}"
+
+    has_real_discount = bool(discount and "%" in str(discount))
+    clean_disc = str(discount).strip() if has_real_discount else ""
+
+    if clean_mrp and clean_disc:
+        price_drop_instruction = (
+            f'Announce the price drop with excitement: "Usually {clean_mrp}, right now it is down to just {clean_deal} on Amazon, saving you {clean_disc}!"'
+        )
+    elif clean_mrp:
+        price_drop_instruction = (
+            f'Announce the price drop with excitement: "Usually {clean_mrp}, right now it is down to just {clean_deal} on Amazon!"'
+        )
+    else:
+        price_drop_instruction = (
+            f'Announce the flash price with excitement: "Right now you can grab it for just {clean_deal} on Amazon in this limited-time flash drop!"'
+        )
 
     if key and key.strip() and key != "your_gemini_api_key_here":
         try:
@@ -74,10 +98,11 @@ def generate_short_script(
             client = genai.Client(api_key=key)
             prompt = CREATOR_PROMPT_TEMPLATE.format(
                 title=title,
-                original_price=clean_mrp or "full retail price",
+                original_price=clean_mrp or "N/A",
                 deal_price=clean_deal,
-                discount=discount or "a massive discount",
+                discount=clean_disc or "Flash Price Drop",
                 features=features or "ultra-fast performance and premium durability",
+                price_drop_instruction=price_drop_instruction,
                 cta_instruction=cta_instruction,
             )
             model_name = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
@@ -96,7 +121,6 @@ def generate_short_script(
                 script_text = response.text
 
             script_text = script_text.strip()
-            # Clean any leftover formatting or stage directions
             lines = [l for l in script_text.splitlines() if not l.startswith("[") and not l.startswith("**")]
             cleaned = " ".join(lines).replace('"', '').replace('*', '').strip()
             return cleaned
@@ -104,12 +128,17 @@ def generate_short_script(
             print(f"Gemini API note: {e}. Using creator-grade fallback template.")
 
     # High-converting Creator Fallback Template
-    mrp_text = f"Usually {original_price}" if original_price else "Usually priced way higher"
-    disc_text = f"That's {discount} off!" if discount else "That is a huge discount!"
+    if clean_mrp and clean_disc:
+        price_sentence = f"Usually {clean_mrp}, right now it is down to just {clean_deal} on Amazon, giving you {clean_disc}."
+    elif clean_mrp:
+        price_sentence = f"Usually {clean_mrp}, right now it is down to just {clean_deal} on Amazon."
+    else:
+        price_sentence = f"Right now it has dropped to just {clean_deal} on Amazon for a limited time."
+
     fallback_script = (
-        f"If you're still settling for cheap alternatives in 2026, you're doing it completely wrong. "
-        f"The {title} solves this with {features or 'top-tier performance and premium build quality'}. "
-        f"{mrp_text}, but right now it's down to just {deal_price} on Amazon. {disc_text} "
+        f"Amazon just crashed the price on the {title}. "
+        f"It delivers {features or 'top-tier performance and premium build quality'} in a compact design. "
+        f"{price_sentence} "
         f"{fallback_cta}"
     )
     return fallback_script

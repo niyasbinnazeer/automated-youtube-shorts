@@ -69,7 +69,8 @@ def process_single_deal(
         raise ValueError("No valid product image found. Provide --image or --image-url.")
 
     raw_images = deal["images"]
-    safe_slug = "".join([c if c.isalnum() else "_" for c in title])[:25].strip("_")
+    import re
+    safe_slug = re.sub(r"_+", "_", "".join([c if c.isalnum() else "_" for c in title]))[:28].strip("_")
 
     # 2. AI Scriptwriting
     print("\n[Phase 1/4] Generating viral high-retention script...")
@@ -110,6 +111,7 @@ def process_single_deal(
         original_price=original_price,
         discount=discount or "FLASH DEAL",
         features=features,
+        title=deal["title"],
         background_music_path=bg_music if bg_music.exists() else None,
         subtitles_path=ass_path if enable_subtitles else None,
         music_volume=0.12,

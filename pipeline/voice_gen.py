@@ -12,19 +12,27 @@ from typing import Optional, Tuple, Union
 import edge_tts
 from mutagen.mp3 import MP3
 
-from pipeline.subtitle_gen import generate_ass_subtitles
+from pipeline.subtitle_gen import generate_ass_subtitles, parse_srt_entries
 
 DEFAULT_VOICE = "en-IN-NeerjaNeural"   # Expressive Indian English female voice
 MALE_VOICE = "en-IN-PrabhatNeural"     # Clear Indian English male voice
 
 
 def prepare_natural_text(text: str) -> str:
-    """Prepares text with natural pauses and cadence for Edge TTS."""
+    """Prepares text with crisp cadence and explicit symbol expansion for Edge TTS WordBoundary."""
     clean = text.strip()
-    clean = re.sub(r'<break\s+[^>]*\/?>', '... ', clean)
+    clean = re.sub(r'<break\s+[^>]*\/?>', '. ', clean)
     clean = re.sub(r'<[^>]+>', '', clean)
-    clean = re.sub(r'\s+', ' ', clean)
-    clean = clean.replace('..', '...')
+    # Normalize Rupee symbols and bare price amounts
+    clean = clean.replace("₹", "Rs. ")
+    clean = re.sub(r"\bRs\.?\s*(\d)", r"Rs. \1", clean, flags=re.IGNORECASE)
+    # Expand % to ' percent' so WordBoundary emits the token (subtitle_gen coalesces back to '78%')
+    clean = re.sub(r"(\d+)\s*%", r"\1 percent", clean)
+    # Expand DealCircuit.in so TTS speaks 'DealCircuit dot in' and subtitle_gen coalesces to 'DEALCIRCUIT.IN'
+    clean = re.sub(r"\bdealcircuit\.in\b", "DealCircuit dot in", clean, flags=re.IGNORECASE)
+    # Collapse ellipses into a single crisp period to avoid 0.95s dead-air pauses
+    clean = re.sub(r"\.{2,}", ".", clean)
+    clean = re.sub(r"\s+", " ", clean)
     return clean.strip()
 
 
@@ -32,7 +40,7 @@ async def generate_voiceover(
     ssml_text: str,
     output_path: Union[str, Path],
     voice: str = DEFAULT_VOICE,
-    rate: str = "+12%",
+    rate: str = "+18%",
     pitch: str = "+0Hz",
 ) -> str:
     """Synthesizes high-fidelity Indian Neural voiceover MP3 and returns output filepath."""
@@ -55,7 +63,7 @@ async def generate_voiceover_with_subtitles(
     output_audio_path: Union[str, Path],
     output_ass_path: Optional[Union[str, Path]] = None,
     voice: str = DEFAULT_VOICE,
-    rate: str = "+12%",
+    rate: str = "+18%",
     pitch: str = "+0Hz",
 ) -> Tuple[Path, Optional[Path], float]:
     """Generates voiceover MP3 and synchronized ASS subtitle file with word-level timings."""
@@ -80,12 +88,21 @@ async def generate_voiceover_with_subtitles(
                 submaker.feed(chunk)
 
     audio_info = MP3(str(audio_file))
-    duration = float(audio_info.info.length)
+    raw_duration = float(audio_info.info.length)
+
+    srt_data = submaker.get_srt()
+    parsed_words = parse_srt_entries(srt_data)
+
+    # Trim Edge-TTS trailing silence padding (~0.75s) by anchoring to the final spoken word + 0.25s
+    if parsed_words:
+        speech_end = parsed_words[-1][1] + 0.25
+        duration = min(raw_duration, max(2.0, speech_end))
+    else:
+        duration = max(2.0, raw_duration - 0.50)
 
     ass_path: Optional[Path] = None
     if output_ass_path:
         ass_path = Path(output_ass_path).resolve()
-        srt_data = submaker.get_srt()
         generate_ass_subtitles(srt_data, ass_path)
 
     return audio_file, ass_path, duration
@@ -95,7 +112,7 @@ def generate_voiceover_sync(
     text: str,
     output_path: Union[str, Path],
     voice: str = DEFAULT_VOICE,
-    rate: str = "+12%",
+    rate: str = "+18%",
     pitch: str = "+0Hz",
     generate_subtitles: bool = True,
 ) -> Tuple[Path, Optional[Path], float]:

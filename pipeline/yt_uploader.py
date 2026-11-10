@@ -29,16 +29,35 @@ def format_youtube_metadata(
     affiliate_url: str = "",
 ) -> Dict[str, Any]:
     """Generates high-CTR title, structured description with primary link at line 1, pinned comment, and SEO tags."""
-    clean_title = title.split("|")[0].split("(")[0].strip()
-    if len(clean_title) > 42:
-        clean_title = clean_title[:40].rstrip() + ".."
+    clean_title = title.split("|")[0].split("(")[0].strip(" -:,|")
+    words = clean_title.split()
+    dangling = {"to", "for", "with", "and", "or", "in", "on", "of", "by", "from", "at", "a", "an", "the", "in-ear"}
+    while len(words) > 3 and (len(" ".join(words)) > 48 or words[-1].lower().strip(" -:,|") in dangling):
+        words.pop()
+    clean_title = " ".join(words).strip(" -:,|")
 
     clean_aff_url = get_clean_affiliate_url(affiliate_url) if affiliate_url else ""
 
-    disc_tag = f"[{discount}] " if discount else "🔥 "
-    yt_title = f"{disc_tag}{clean_title} Drop! ⚡ Only {deal_price} #Shorts"
-    if len(yt_title) > 75:
-        yt_title = yt_title[:71].rstrip() + "... #Shorts"
+    disc_clean = (discount or "").strip()
+    if disc_clean and "%" in disc_clean:
+        disc_tag = f"[{disc_clean.upper() if 'OFF' in disc_clean.upper() else disc_clean.upper() + ' OFF'}] "
+    else:
+        disc_tag = "🔥 [FLASH DEAL] "
+
+    suffix = f" Drop! ⚡ Only {deal_price} #Shorts"
+    yt_title = f"{disc_tag}{clean_title}{suffix}"
+    if len(yt_title) > 98:
+        max_title_len = max(15, 98 - len(disc_tag) - len(suffix) - 2)
+        trimmed_words = []
+        for w in clean_title.split():
+            if len(" ".join(trimmed_words + [w])) <= max_title_len:
+                trimmed_words.append(w)
+            else:
+                break
+        while len(trimmed_words) > 2 and trimmed_words[-1].lower() in dangling:
+            trimmed_words.pop()
+        clean_title = " ".join(trimmed_words) if trimmed_words else clean_title[:max_title_len].rstrip()
+        yt_title = f"{disc_tag}{clean_title}{suffix}"
 
     tg_link = os.getenv("TELEGRAM_CHANNEL_LINK", "https://t.me/DealCircuitDaily")
     wa_link = os.getenv("WHATSAPP_CHANNEL_LINK", "")

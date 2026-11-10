@@ -58,7 +58,8 @@ def execute_deal_pipeline(
     affiliate_url = deal.get("affiliate_url") or deal.get("url") or ""
     images = deal.get("images") or []
 
-    safe_slug = "".join([c if c.isalnum() else "_" for c in title])[:25].strip("_")
+    import re
+    safe_slug = re.sub(r"_+", "_", "".join([c if c.isalnum() else "_" for c in title]))[:28].strip("_")
 
     print("\n" + "=" * 65)
     print(f"🚀 PIPELINE ACTIVE: {title}")
@@ -136,6 +137,7 @@ def execute_deal_pipeline(
         original_price=original_price,
         discount=discount,
         features=features,
+        title=title,
         background_music_path=bg_music if bg_music.exists() else None,
         subtitles_path=ass_path if enable_subtitles else None,
         music_volume=0.12,
@@ -143,18 +145,19 @@ def execute_deal_pipeline(
     )
     print(f"✓ Video rendered successfully: {rendered_video.name}")
 
-    # 4. YouTube Upload
+    # 4. YouTube Metadata & Upload
+    meta = format_youtube_metadata(
+        title=title,
+        deal_price=deal_price,
+        original_price=original_price,
+        discount=discount,
+        features=features,
+        affiliate_url=affiliate_url,
+    )
+    print(f"✓ YouTube Title: {meta['title']}")
     video_id = ""
     if upload:
         print(f"\n[Phase 4/4] Uploading to YouTube as {privacy.upper()}...")
-        meta = format_youtube_metadata(
-            title=title,
-            deal_price=deal_price,
-            original_price=original_price,
-            discount=discount,
-            features=features,
-            affiliate_url=affiliate_url,
-        )
         try:
             video_id = upload_short_to_youtube(
                 video_path=rendered_video,

@@ -19,7 +19,7 @@ TELEGRAM_HISTORY_FILE = DATA_DIR / "telegram_history.json"
 WEB_DIR = Path("web")
 WEB_DATA_FILE = WEB_DIR / "data" / "deals.json"
 
-FALLBACK_IMAGE = "https://m.media-amazon.com/images/I/41rir03E+dL.jpg"
+FALLBACK_IMAGE = "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg"
 
 DEFAULT_COUPONS = [
     {
@@ -30,7 +30,7 @@ DEFAULT_COUPONS = [
         "description": "Apply coupon code at checkout for extra ₹1,000 instant discount on 4-Star & 5-Star models.",
         "category": "kitchen",
         "discount": "₹1,000 OFF",
-        "url": "https://amazon.in/dp/B09W2N3X9L?tag=dealcircuit08-21",
+        "url": "https://amazon.in/dp/B04EPNWNV?tag=dealcircuit08-21",
         "verified": True,
         "expiry": "Limited Stock"
     },
@@ -42,7 +42,7 @@ DEFAULT_COUPONS = [
         "description": "Get additional 20% off on premium serums, moisturisers, and bodywash combos.",
         "category": "beauty",
         "discount": "20% OFF",
-        "url": "https://amazon.in/dp/B08M4QF7V9?tag=dealcircuit08-21",
+        "url": "https://amazon.in/dp/B08LPB2958?tag=dealcircuit08-21",
         "verified": True,
         "expiry": "Today Only"
     },
@@ -54,7 +54,7 @@ DEFAULT_COUPONS = [
         "description": "Valid on selected wireless neckbands and TWS earbuds with ANC.",
         "category": "audio",
         "discount": "10% OFF",
-        "url": "https://amazon.in/dp/B0B7F83N9F?tag=dealcircuit08-21",
+        "url": "https://amazon.in/dp/B0F7Y54PJX?tag=dealcircuit08-21",
         "verified": True,
         "expiry": "Verified Today"
     },
@@ -69,30 +69,6 @@ DEFAULT_COUPONS = [
         "url": "https://amazon.in/dp/B08LPB2958?tag=dealcircuit08-21",
         "verified": True,
         "expiry": "Limited Time"
-    },
-    {
-        "id": "c5",
-        "code": "FLIPKART10",
-        "store": "Flipkart",
-        "title": "Extra 10% Off on Wearables & Audio Steals",
-        "description": "Valid on top audio accessories, smartwatches, and headphones on Flipkart.",
-        "category": "audio",
-        "discount": "10% OFF",
-        "url": "https://fktr.in/68IC56a",
-        "verified": True,
-        "expiry": "Live Now"
-    },
-    {
-        "id": "c6",
-        "code": "MYNTRAFIRST",
-        "store": "Myntra",
-        "title": "Flat ₹200 Off on Puma, Levi's & Top Footwear",
-        "description": "Applicable on first apparel and footwear purchase across trending fashion collections.",
-        "category": "fashion",
-        "discount": "₹200 OFF",
-        "url": "https://myntr.it/9j8gqBn",
-        "verified": True,
-        "expiry": "Verified"
     }
 ]
 
@@ -142,24 +118,24 @@ def sync_website_data() -> None:
 
         # Categorize
         t_lower = title.lower()
-        if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws", "conch", "phone", "5g", "redmi", "iqoo", "smartwatch", "watch", "calling"]):
+        if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws", "conch", "phone", "5g", "redmi", "iqoo"]):
             cat = "audio"
             cat_label = "Electronics & Audio"
         elif any(k in t_lower for k in ["cadbury", "chocolate", "maggi", "noodle", "biscuit", "sweet", "snack", "tedhe", "sprite", "thums", "drink", "beverage"]):
             cat = "grocery"
-            cat_label = "Groceries & Gourmet"
+            cat_label = "Groceries & Treats"
         elif any(k in t_lower for k in ["loreal", "cream", "shampoo", "beauty", "hair", "skin", "serum", "lipstick", "vaseline", "nivea", "dettol", "ghar", "fiama", "gel bar", "soap", "body milk"]):
             cat = "beauty"
-            cat_label = "Beauty & Personal Care"
-        elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "shoes", "sneaker", "sneakers", "dress", "fashion", "jacket", "saree", "shapewear", "palazzo", "trouser", "petticoat", "jeans", "puma", "levi", "denim"]):
+            cat_label = "Beauty & Care"
+        elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "dress", "fashion", "jacket", "saree", "shapewear", "palazzo", "trouser", "petticoat"]):
             cat = "fashion"
             cat_label = "Fashion & Apparel"
         elif any(k in t_lower for k in ["sandwich", "kettle", "cooker", "pan", "fridge", "kitchen", "heater", "purifier", "wipro", "light", "string", "led", "hook", "hooks", "garbage", "detergent", "presto", "home", "desidiya", "daluci", "jialto"]):
             cat = "kitchen"
-            cat_label = "Home & Kitchen"
+            cat_label = "Home & Living"
         else:
             cat = "kitchen"
-            cat_label = "Home & Kitchen"
+            cat_label = "Home & Living"
 
         badge = "FLASH LOOT" if disc_num >= 70 else ("MEGA DROP" if disc_num >= 60 else ("LOOT DEAL" if disc_num >= 45 else "VERIFIED DEAL"))
 
@@ -248,6 +224,24 @@ def generate_sitemap(deals: List[Dict[str, Any]]) -> None:
         f'    <lastmod>{today}</lastmod>',
         '    <changefreq>hourly</changefreq>',
         '    <priority>1.0</priority>',
+        '  </url>',
+        '  <url>',
+        '    <loc>https://dealcircuit.in/#deals</loc>',
+        f'    <lastmod>{today}</lastmod>',
+        '    <changefreq>hourly</changefreq>',
+        '    <priority>0.9</priority>',
+        '  </url>',
+        '  <url>',
+        '    <loc>https://dealcircuit.in/#coupons</loc>',
+        f'    <lastmod>{today}</lastmod>',
+        '    <changefreq>daily</changefreq>',
+        '    <priority>0.9</priority>',
+        '  </url>',
+        '  <url>',
+        '    <loc>https://dealcircuit.in/#compare</loc>',
+        f'    <lastmod>{today}</lastmod>',
+        '    <changefreq>weekly</changefreq>',
+        '    <priority>0.8</priority>',
         '  </url>',
     ]
 

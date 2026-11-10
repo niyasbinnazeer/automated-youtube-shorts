@@ -70,7 +70,53 @@ def parse_srt_entries(srt_content: str) -> List[Tuple[float, float, str]]:
         else:
             deduped.append((start, end, w))
 
-    return deduped
+    # Smart compound-token coalescing:
+    # 1. "RS" / "RS." + "<number>" -> "RS. <number>"
+    # 2. "<number>" + "PERCENT" -> "<number>%"
+    # 3. "DEALCIRCUIT" + "DOT" + "IN" -> "DEALCIRCUIT.IN"
+    coalesced: List[Tuple[float, float, str]] = []
+    idx = 0
+    while idx < len(deduped):
+        s, e, w = deduped[idx]
+        w_clean = w.strip(".,!?:;")
+        if (
+            idx + 2 < len(deduped)
+            and w_clean == "DEALCIRCUIT"
+            and deduped[idx + 1][2].strip(".,") == "DOT"
+            and deduped[idx + 2][2].strip(".,") == "IN"
+        ):
+            coalesced.append((s, deduped[idx + 2][1], "DEALCIRCUIT.IN"))
+            idx += 3
+            continue
+        if (
+            idx + 1 < len(deduped)
+            and w_clean in ("RS", "INR", "RUPEES")
+            and any(ch.isdigit() for ch in deduped[idx + 1][2])
+        ):
+            num_tok = deduped[idx + 1][2].strip(".,")
+            coalesced.append((s, deduped[idx + 1][1], f"RS. {num_tok}"))
+            idx += 2
+            continue
+        if (
+            idx + 1 < len(deduped)
+            and any(ch.isdigit() for ch in w_clean)
+            and deduped[idx + 1][2].strip(".,!?:;") == "PERCENT"
+        ):
+            coalesced.append((s, deduped[idx + 1][1], f"{w_clean}%"))
+            idx += 2
+            continue
+        if (
+            idx + 1 < len(deduped)
+            and any(ch.isdigit() for ch in w_clean)
+            and deduped[idx + 1][2].strip(".,!?:;") in ("RUPEES", "RS")
+        ):
+            coalesced.append((s, deduped[idx + 1][1], f"RS. {w_clean}"))
+            idx += 2
+            continue
+        coalesced.append((s, e, w))
+        idx += 1
+
+    return coalesced
 
 
 def generate_ass_subtitles(
@@ -112,32 +158,54 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
     events = []
-    chunk_size = 3
+    max_chunk_words = 3
+    max_chunk_chars = 22
     i = 0
     n = len(words)
 
     while i < n:
-        chunk = words[i : i + chunk_size]
+        # Build a natural phrase chunk that NEVER crosses a sentence/breath pause
+        chunk = [words[i]]
+        char_len = len(words[i][2])
+        k = i + 1
+        while k < n and len(chunk) < max_chunk_words:
+            prev_end = chunk[-1][1]
+            prev_word = chunk[-1][2]
+            next_start, _, next_word = words[k]
+            pause_gap = next_start - prev_end
+
+            # Break chunk if there is a natural sentence/comma pause (>= 0.16s)
+            if pause_gap >= 0.16:
+                break
+            # Break if previous word ended a sentence or if adding next word exceeds line width
+            if prev_word.endswith((".", "!", "?", ",")):
+                break
+            if char_len + 1 + len(next_word) > max_chunk_chars and len(chunk) >= 2:
+                break
+
+            chunk.append(words[k])
+            char_len += 1 + len(next_word)
+            k += 1
+
         chunk_words = [c[2] for c in chunk]
 
         # For each word in the chunk, generate an active event with highlighted word
         for active_idx in range(len(chunk)):
             w_start, w_end, _ = chunk[active_idx]
-            
-            # Start at this word's start time
             event_start = w_start
-            
-            # End when next word starts to prevent micro-flickering
+
+            # End when next word in chunk starts, or bridge smoothly to next sentence chunk so captions never blink out
             if active_idx + 1 < len(chunk):
                 event_end = chunk[active_idx + 1][0]
             else:
-                if i + chunk_size < n:
-                    event_end = min(w_end + 0.25, words[i + chunk_size][0])
+                if k < n:
+                    event_end = words[k][0]
                 else:
-                    event_end = w_end + 0.30
-            
+                    # Final word of video: hold until end of clip (+0.35s) so screen never goes blank
+                    event_end = w_end + 0.35
+
             if event_end <= event_start:
-                event_end = event_start + 0.25
+                event_end = event_start + 0.22
 
             ass_start = format_ass_time(event_start)
             ass_end = format_ass_time(event_end)
@@ -146,7 +214,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             styled_words = []
             for j, w in enumerate(chunk_words):
                 if j == active_idx:
-                    # Active word in HormoziHighlight (Bright Neon Yellow + 108% scale pop)
                     styled_words.append(r"{\c&H0000FFFF&\fscx108\fscy108}" + w + r"{\r}")
                 else:
                     styled_words.append(r"{\c&H00FFFFFF&\fscx100\fscy100}" + w)
@@ -154,7 +221,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             line_text = " ".join(styled_words)
             events.append(f"Dialogue: 0,{ass_start},{ass_end},HormoziDefault,,0,0,0,,{line_text}")
 
-        i += chunk_size
+        i = k
 
     full_ass = header + "\n".join(events) + "\n"
     with open(out_file, "w", encoding="utf-8") as f:

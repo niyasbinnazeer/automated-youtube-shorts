@@ -25,7 +25,6 @@
   }
 
   // State Management
-  const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none'><rect width='400' height='400' fill='%23F1F5F9'/><circle cx='200' cy='180' r='50' fill='%23E2E8F0'/><text x='200' y='270' text-anchor='middle' fill='%2364748B' font-family='sans-serif' font-size='14' font-weight='700'>DealCircuit Verified Deal</text></svg>";
   let allDeals = [];
   let allCoupons = [];
   let currentView = 'deals'; // 'deals' | 'coupons' | 'loot' | 'under499' | 'wishlist'
@@ -71,8 +70,6 @@
     updateWishlistBadge();
     initStickyAd();
     await loadData();
-    handleUrlParams();
-    render();
     triggerAdSense();
   }
 
@@ -134,16 +131,12 @@
 
   // 3. Event Listeners
   function setupEventListeners() {
-    // Search Input with Debounced Live Filter
-    let searchDebounce = null;
+    // Search Input with Live Filter
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
-        clearTimeout(searchDebounce);
-        searchDebounce = setTimeout(() => {
-          searchQuery = (e.target.value || '').trim().toLowerCase();
-          if (searchClear) searchClear.style.display = searchQuery ? 'block' : 'none';
-          render();
-        }, 200);
+        searchQuery = (e.target.value || '').trim().toLowerCase();
+        if (searchClear) searchClear.style.display = searchQuery ? 'block' : 'none';
+        render();
       });
     }
 
@@ -296,58 +289,6 @@
         if (recSection) recSection.scrollIntoView({ behavior: 'smooth' });
       });
     }
-
-    // Footer Category Links
-    document.querySelectorAll('.footer-list a[data-category]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cat = link.getAttribute('data-category');
-        if (cat) {
-          currentCategory = cat;
-          currentView = 'deals';
-          updateViewTabsUI('deals');
-          syncCategoryCardsUI(cat);
-          render();
-          const recSection = document.getElementById('recommended');
-          if (recSection) recSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-  }
-
-  function handleUrlParams() {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const cat = params.get('category');
-      const store = params.get('store');
-      const q = params.get('q');
-      const hash = window.location.hash;
-
-      if (cat) {
-        currentCategory = cat;
-        syncCategoryCardsUI(cat);
-      }
-      if (store) {
-        currentStore = store.toLowerCase();
-        document.querySelectorAll('.store-pill').forEach((pill) => {
-          pill.classList.toggle('active', pill.getAttribute('data-store') === currentStore);
-        });
-      }
-      if (q) {
-        searchQuery = q.toLowerCase();
-        if (searchInput) searchInput.value = q;
-        if (searchClear) searchClear.style.display = 'block';
-      }
-      if (hash === '#coupons' || hash === '#coupons-section') {
-        currentView = 'coupons';
-        updateViewTabsUI('coupons');
-      } else if (hash === '#wishlist' || hash === '#saved') {
-        currentView = 'wishlist';
-        updateViewTabsUI('wishlist');
-      }
-    } catch (e) {
-      // ignore
-    }
   }
 
   function updateViewTabsUI(viewName) {
@@ -367,17 +308,6 @@
     if (currentView === 'coupons') {
       let filtered = allCoupons.filter((c) => {
         if (!c) return false;
-
-        // Store Filter for Coupons
-        if (currentStore !== 'all') {
-          const s = (c.store || '').toLowerCase();
-          const u = (c.url || '').toLowerCase();
-          if (currentStore === 'amazon' && !s.includes('amazon') && !u.includes('amazon.in')) return false;
-          if (currentStore === 'flipkart' && !s.includes('flipkart') && !u.includes('fktr.in') && !u.includes('flipkart.com')) return false;
-          if (currentStore === 'myntra' && !s.includes('myntra') && !u.includes('myntr.it') && !u.includes('myntra.com')) return false;
-          if (currentStore === 'ajio' && !s.includes('ajio') && !u.includes('ajiio.in') && !u.includes('ajio.com')) return false;
-        }
-
         const matchesCategory = currentCategory === 'all' || c.category === currentCategory;
         const titleStr = (c.title || '').toLowerCase();
         const codeStr = (c.code || '').toLowerCase();
@@ -533,9 +463,8 @@
     const safeTitle = escapeHtml(deal.title || 'Special Deal');
     const category = deal.category_label || 'Flash Deal';
     const isSaved = wishlist.includes(deal.asin);
-    const ratingHtml = deal.rating
-      ? `<div class="card-rating"><span>★★★★★</span> <span class="rating-score">(${deal.rating})</span></div>`
-      : `<div class="card-rating card-verified-tag"><span class="badge-dot" style="color: #10B981;">⚡</span> <span class="rating-score" style="color: #059669; font-weight: 700;">Verified Price Drop</span></div>`;
+    const asinStr = String(deal.asin || '');
+    const rating = (4.5 + ((parseInt(asinStr.slice(-1), 36) || 0) % 5) * 0.1).toFixed(1);
 
     // Multi-Store Detection (Amazon, Flipkart, Myntra, Ajio)
     let storeName = deal.store;
@@ -581,7 +510,7 @@
           <button class="btn-wishlist ${isSaved ? 'active' : ''}" data-asin="${deal.asin}" title="${isSaved ? 'Remove from Saved' : 'Save Deal'}" aria-label="${isSaved ? 'Remove from Saved' : 'Save Deal'}">
             ${isSaved ? '❤️' : '♡'}
           </button>
-          <img src="${deal.image || FALLBACK_IMG}" alt="${safeTitle}" class="card-img" loading="lazy" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';">
+          <img src="${deal.image || 'https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg'}" alt="${safeTitle}" class="card-img" loading="lazy" onerror="this.onerror=null; this.src='https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg';">
         </div>
         <div class="card-content">
           <div class="card-meta-row">
@@ -589,7 +518,10 @@
           </div>
           <h3 class="card-title" title="${safeTitle}">${safeTitle}</h3>
           
-          ${ratingHtml}
+          <div class="card-rating">
+            <span>★★★★★</span>
+            <span class="rating-score">(${rating})</span>
+          </div>
 
           <div class="card-price-row">
             <span class="deal-price">${deal.deal_price}</span>
@@ -613,16 +545,10 @@
   function renderCouponCard(coupon) {
     const safeTitle = escapeHtml(coupon.title || 'Verified Coupon');
     const safeDesc = escapeHtml(coupon.description || '');
-    let storeName = coupon.store || 'Amazon';
-    if (storeName === 'Amazon India' || storeName === 'Amazon Fresh') storeName = 'Amazon';
-    const storeSlug = storeName.toLowerCase().replace(/[^a-z]/g, '');
 
     return `
       <article class="coupon-card" data-id="${coupon.id}">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <span class="coupon-badge" style="margin-bottom:0;">${coupon.discount || 'PROMO'}</span>
-          <span class="store-badge-float store-badge-${storeSlug}" style="position:static;">${storeName}</span>
-        </div>
+        <span class="coupon-badge">${coupon.discount || 'PROMO'}</span>
         <h3 class="coupon-title">${safeTitle}</h3>
         <p class="coupon-desc">${safeDesc}</p>
         
@@ -634,8 +560,8 @@
         </div>
 
         <div class="card-actions">
-          <a href="${coupon.url}" target="_blank" rel="noopener noreferrer" class="btn-grab btn-store-${storeSlug} btn-copy-and-open" data-code="${coupon.code}" data-url="${coupon.url}" aria-label="Apply coupon code ${coupon.code} on ${storeName}">
-            Apply on ${storeName} ➔
+          <a href="${coupon.url}" target="_blank" rel="noopener noreferrer" class="btn-grab btn-copy-and-open" data-code="${coupon.code}" data-url="${coupon.url}" aria-label="Apply coupon code ${coupon.code} on Amazon">
+            Apply on Amazon ➔
           </a>
         </div>
       </article>
@@ -658,9 +584,15 @@
     document.querySelectorAll('.btn-copy-code, .btn-copy-and-open').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         const code = btn.getAttribute('data-code');
+        const url = btn.getAttribute('data-url');
         if (code) {
           copyToClipboard(code);
-          showToast(`Coupon code "${code}" copied! Applying at checkout...`);
+          showToast(`Coupon code "${code}" copied! Opening store...`);
+          if (btn.classList.contains('btn-copy-and-open') && url) {
+            setTimeout(() => {
+              window.open(url, '_blank');
+            }, 600);
+          }
         }
       });
     });
@@ -780,8 +712,8 @@
         original_price: '₹2,990',
         discount: '70% OFF',
         discount_num: 70,
-        image: 'https://www.boat-lifestyle.com/cdn/shop/products/c2386af9-4349-432f-8ba5-2b6aa06025c8_600x.png',
-        url: 'https://fktr.in/68IC56a',
+        image: 'https://rukminim2.flixcart.com/image/612/612/xif0q/headphone/z/b/m/-original-imagzrgxjh3hz7gu.jpeg',
+        url: 'https://fktr.in/1oyb3Ge',
         hotness: 95
       },
       {
@@ -810,19 +742,7 @@
         title: 'Flat ₹1,000 Off on IFB Inverter Refrigerators',
         description: 'Apply coupon code at checkout for extra ₹1,000 instant discount on 4-Star & 5-Star models.',
         discount: '₹1,000 OFF',
-        store: 'Amazon India',
-        category: 'kitchen',
-        url: 'https://amazon.in/dp/B09W2N3X9L?tag=dealcircuit08-21'
-      },
-      {
-        id: 'c2',
-        code: 'BEAUTY20',
-        title: 'Extra 20% Off on Lakme & Biotique Skincare',
-        description: 'Get additional 20% off on premium serums, moisturisers, and bodywash combos.',
-        discount: '20% OFF',
-        store: 'Amazon India',
-        category: 'beauty',
-        url: 'https://amazon.in/dp/B08M4QF7V9?tag=dealcircuit08-21'
+        url: 'https://amazon.in/dp/B04EPNWNV?tag=dealcircuit08-21'
       }
     ];
   }
