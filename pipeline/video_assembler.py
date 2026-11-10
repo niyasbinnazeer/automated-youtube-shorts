@@ -13,11 +13,15 @@ Implements all 5 Critical Visual Pipeline Fixes:
 5. Vibrant Ambient Lighting: Ambient background saturation boosted +25% with top-to-bottom dark gradient overlay.
 """
 
+import math
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
-from typing import Optional, List, Union
+from typing import Optional, List, Union, Tuple
+import numpy as np
+from PIL import Image
 from mutagen.mp3 import MP3
 
 from pipeline.asset_prep import (
@@ -27,6 +31,13 @@ from pipeline.asset_prep import (
     create_bottom_cta_pill,
     create_ambient_motion_background,
     clean_currency,
+    is_studio_product_image,
+    extract_floating_product_cutout,
+    generate_chevron_pattern_tile,
+    infer_category_hashtag,
+    create_hashtag_pill_sprite,
+    create_floating_spec_pill_sprite,
+    create_poster_headline_sprites,
 )
 
 try:
@@ -113,6 +124,57 @@ def _get_last_subtitle_end(subtitles_path: Optional[Union[str, Path]]) -> Option
         return None
 
 
+def _ease_out_cubic(u: float) -> float:
+    u_clamped = max(0.0, min(1.0, u))
+    return 1.0 - ((1.0 - u_clamped) ** 3)
+
+
+def _paste_masked_reveal(
+    base_img: Image.Image,
+    sprite: Image.Image,
+    dest_x: int,
+    dest_y: int,
+    progress: float,
+) -> None:
+    """Composites a sprite rising upward out of an invisible horizontal clip line (like 'END OF / SEASON SALE')."""
+    if progress <= 0.01:
+        return
+    p = _ease_out_cubic(progress)
+    sw, sh = sprite.size
+    y_offset = int((1.0 - p) * sh)
+    visible_h = sh - y_offset
+    if visible_h <= 0:
+        return
+    cropped = sprite.crop((0, 0, sw, visible_h))
+    if p < 0.99:
+        # Slight alpha ramp during first 30% of reveal
+        alpha_scale = min(1.0, progress * 2.2)
+        if alpha_scale < 0.99:
+            r, g, b, a = cropped.split()
+            a = a.point(lambda px: int(px * alpha_scale))
+            cropped = Image.merge("RGBA", (r, g, b, a))
+    base_img.paste(cropped, (dest_x, dest_y + y_offset), cropped)
+
+
+def _paste_with_opacity(
+    base_img: Image.Image,
+    sprite: Image.Image,
+    dest_x: int,
+    dest_y: int,
+    opacity: float,
+) -> None:
+    """Composites an RGBA sprite at (dest_x, dest_y) with given opacity (0.0..1.0)."""
+    if opacity <= 0.01:
+        return
+    if opacity >= 0.99:
+        base_img.paste(sprite, (dest_x, dest_y), sprite)
+        return
+    r, g, b, a = sprite.split()
+    a = a.point(lambda px: int(px * opacity))
+    temp = Image.merge("RGBA", (r, g, b, a))
+    base_img.paste(temp, (dest_x, dest_y), temp)
+
+
 def render_short_video(
     image_paths: List[Union[str, Path]],
     voiceover_path: Union[str, Path],
@@ -131,21 +193,19 @@ def render_short_video(
     voice_volume: float = 1.25,
     ffmpeg_bin: Optional[str] = None,
 ) -> Path:
-    """Renders a creator-grade YouTube Short with dominant product hero, continuous Ken Burns xfades, and vibrant lighting."""
+    """Renders a modern commercial motion-graphics YouTube Short (Animated Chevron BG + 3D Floating Cutouts + Masked Typography)."""
     ffmpeg = ffmpeg_bin or DEFAULT_FFMPEG
     out_file = Path(output_path).resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
     temp_dir = out_file.parent.parent / "temp"
     temp_dir.mkdir(parents=True, exist_ok=True)
 
-    # Clean currency to guarantee zero missing glyphs
     deal_price_clean = clean_currency(deal_price)
     original_price_clean = clean_currency(original_price)
 
     raw_audio_dur = get_audio_duration(voiceover_path)
     last_sub_end = _get_last_subtitle_end(subtitles_path)
     if last_sub_end:
-        # Clamp strictly to the end of the final spoken word/subtitle (eliminates 1.3s dead silent tail)
         duration = min(raw_audio_dur, last_sub_end)
     else:
         duration = max(2.0, raw_audio_dur - 0.35)
@@ -155,76 +215,89 @@ def render_short_video(
     if not valid_images:
         raise ValueError("No valid product images provided.")
 
-    primary_image = valid_images[0]
+    # Filter for studio product shots so dark cluttered infographic posters are excluded from 3D cutout extraction
+    studio_images = [p for p in valid_images if is_studio_product_image(p)]
+    if not studio_images:
+        studio_images = [valid_images[0]]
 
-    # 1. Layer 0: Dark Studio Ambient Background (1080x1920)
-    bg_path = temp_dir / "ambient_vibrant_bg.jpg"
-    create_ambient_motion_background(primary_image, bg_path, width, height)
+    # 1. Precompute 72-frame (2.4s) seamless scrolling Electric Cobalt Chevron Background ring buffer
+    period_y = 156
+    cycle_frames = 72
+    blue_grad, dark_arr, phase_base = generate_chevron_pattern_tile(width=width, height=height, period_y=period_y)
+    stripe_threshold = period_y * 0.65  # 65% Electric Blue, 35% Deep Black Chevron
+    bg_ring: List[Image.Image] = []
+    for f_idx in range(cycle_frames):
+        shift = (f_idx * period_y) / float(cycle_frames)
+        phase = np.mod(phase_base - shift, float(period_y))
+        # Smooth 2px anti-aliased transition at both stripe edges
+        edge1 = np.clip((phase - stripe_threshold) / 2.0, 0.0, 1.0)
+        edge2 = np.clip((phase - (period_y - 2.0)) / 2.0, 0.0, 1.0)
+        dark_mask = np.clip(edge1 - edge2, 0.0, 1.0)[:, :, None]
+        frame_rgb = (blue_grad * (1.0 - dark_mask) + dark_arr * dark_mask).astype(np.uint8)
+        bg_ring.append(Image.fromarray(frame_rgb, "RGB"))
 
-    # 2. Layer 1: Multi-Angle 860x750 Product Stage Cards (4 distinct visual shots & spec badges)
-    card_width = 860
-    card_height = 750
-    cards = prepare_multi_angle_cards(
-        image_paths=valid_images,
-        temp_dir=temp_dir,
-        features=features,
-        deal_price=deal_price_clean,
-        discount=discount,
-        card_width=card_width,
-        card_height=card_height,
-    )
+    # 2. Extract 4 Dynamic 3D Floating Transparent Product Cutouts (ZERO White Box!)
+    pose_configs = [
+        (studio_images[0], -15.0, "full", 740, 590),
+        (studio_images[1 % len(studio_images)], -8.0, "macro_center" if len(studio_images) == 1 else "full", 770, 620),
+        (studio_images[2 % len(studio_images)], 11.0, "macro_top" if len(studio_images) == 1 else "full", 740, 590),
+        (studio_images[3 % len(studio_images)], -13.0, "full", 750, 600),
+    ]
+    floating_poses: List[Image.Image] = []
+    for src_p, tilt, crop_m, mw, mh in pose_configs:
+        floating_poses.append(
+            extract_floating_product_cutout(
+                image_path=src_p,
+                target_max_w=mw,
+                target_max_h=mh,
+                tilt_angle=tilt,
+                zoom_crop=crop_m,
+            )
+        )
 
-    # 3. Layer 2: Header Pill Card (Y: 100px to 330px) with Product Name + Price Anchor
-    header_path = temp_dir / "creator_header_pill.png"
-    header_img = create_creator_header_pill(
+    # 3. Pre-render Motion Graphics Typography & Badge Sprites
+    hashtag_str = infer_category_hashtag(title)
+    hashtag_sprite = create_hashtag_pill_sprite(hashtag=hashtag_str)
+    line1_sprite, line2_sprite, line3_sprite = create_poster_headline_sprites(
+        title=title,
         deal_price=deal_price_clean,
         original_price=original_price_clean,
         discount=discount,
-        title=title,
         width=width,
-        height=230,
     )
-    header_img.save(header_path, "PNG")
+    cta_sprite = create_bottom_cta_pill(width=width, height=90)
 
-    # 3b. Bottom Conversion CTA Pill (Y: 1410px to 1500px)
-    cta_path = temp_dir / "bottom_cta_pill.png"
-    cta_img = create_bottom_cta_pill(width=width, height=90)
-    cta_img.save(cta_path, "PNG")
+    # Floating spec pills for scenes 1..3
+    raw_feats = [f.strip(" -•*.;:") for f in re.split(r"[;,\n|]+", features or "") if f.strip()]
+    spec_labels = []
+    for rf in raw_feats[:3]:
+        lbl = " ".join(rf.split()[:4]).upper()
+        if len(lbl) >= 4:
+            spec_labels.append(lbl)
+    while len(spec_labels) < 3:
+        spec_labels.append("VERIFIED AMAZON DEAL")
+    spec_sprites = [create_floating_spec_pill_sprite(s) for s in spec_labels]
 
-    # 4. Snappy Scene Cuts & Continuous Ken Burns (Cut every 2.4s across the 4 distinct cards)
-    scene_duration = 2.4
-    num_cards = len(cards)
-    total_scenes = max(num_cards, int(duration / scene_duration) + 1)
-    transition_times = [round(i * scene_duration, 2) for i in range(1, total_scenes)]
-
-    # 5. Build Sound Design SFX track (Whoosh on every snappy cut)
+    # 4. Scene Transition Timings & SFX Track
+    scene_duration = 3.4
+    total_scenes = max(1, int(duration / scene_duration) + 1)
+    transition_times = [round(i * scene_duration, 2) for i in range(1, total_scenes) if i * scene_duration < duration - 0.5]
     sfx_track_path = temp_dir / "sfx_timeline.mp3"
     sfx_ready = build_sfx_timeline_track(transition_times, duration, sfx_track_path, ffmpeg)
 
-    # Construct FFmpeg Command
-    cmd = [ffmpeg, "-y"]
+    # 5. Launch FFmpeg Raw-Video Pipe + Audio Mixing + Kinetic ASS Subtitles
+    cmd = [
+        ffmpeg, "-y",
+        "-f", "rawvideo",
+        "-vcodec", "rawvideo",
+        "-pix_fmt", "rgb24",
+        "-s", f"{width}x{height}",
+        "-r", str(fps),
+        "-i", "-",
+        "-i", str(voiceover_path),
+    ]
 
-    # Input 0: Ambient Background (single frame fed into zoompan for exact total_frames)
-    cmd.extend(["-i", str(bg_path)])
-
-    # Inputs 1..K: Individual scene card inputs (single frame fed into zoompan for exact d_frames = 2.4s each)
-    for s in range(total_scenes):
-        c = cards[s % num_cards]
-        cmd.extend(["-i", str(c)])
-
-    # Header input
-    header_idx = 1 + total_scenes
-    cmd.extend(["-loop", "1", "-t", f"{duration:.2f}", "-i", str(header_path)])
-
-    # Bottom CTA Pill input
-    cta_idx = header_idx + 1
-    cmd.extend(["-loop", "1", "-t", f"{duration:.2f}", "-i", str(cta_path)])
-
-    # Voiceover input
-    voice_idx = cta_idx + 1
-    cmd.extend(["-i", str(voiceover_path)])
-
-    # Background Music input (optional)
+    voice_idx = 1
     has_music = background_music_path and Path(background_music_path).exists()
     if has_music:
         music_idx = voice_idx + 1
@@ -232,7 +305,6 @@ def render_short_video(
     else:
         music_idx = None
 
-    # SFX Track input (optional)
     has_sfx = sfx_ready and sfx_track_path.exists()
     if has_sfx:
         sfx_idx = (music_idx + 1) if has_music else (voice_idx + 1)
@@ -240,112 +312,42 @@ def render_short_video(
     else:
         sfx_idx = None
 
-    # =========================================================================
-    # FILTERGRAPH: Multi-Layer Creator Canvas Compositing
-    # =========================================================================
     filter_chains = []
 
-    # Layer 0: Ambient motion zoom
-    filter_chains.append(
-        f"[0:v]scale={width}:{height},zoompan=z='min(zoom+0.0005,1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-        f"d={total_frames}:s={width}x{height}:fps={fps}[bg]"
-    )
-
-    # Layer 1: Unclipped Ken Burns (Zoom-In, Smooth Pan, Zoom-Out) preserving RGBA alpha & border
-    d_frames = int(scene_duration * fps)
-    for s in range(total_scenes):
-        in_node = 1 + s
-        sc_node = f"sc_{s}"
-        motion_type = s % 3
-
-        if motion_type == 0:
-            # Pattern 1: Smooth Zoom-In (1.00 -> 1.08, strictly within 70px margin so border never clips)
-            z_expr = "min(1.00+0.0011*on,1.08)"
-            x_expr = "iw/2-(iw/zoom/2)"
-            y_expr = "ih/2-(ih/zoom/2)"
-        elif motion_type == 1:
-            # Pattern 2: Smooth Pan Left-to-Right at 1.06x
-            z_expr = "1.06"
-            x_expr = f"(iw-iw/zoom)/2+(on/{d_frames}.0-0.5)*24"
-            y_expr = "ih/2-(ih/zoom/2)"
-        else:
-            # Pattern 3: Smooth Zoom-Out (1.08 -> 1.00, dynamic per frame 'on')
-            z_expr = "max(1.08-0.0011*on,1.00)"
-            x_expr = "iw/2-(iw/zoom/2)"
-            y_expr = "ih/2-(ih/zoom/2)"
-
-        filter_chains.append(
-            f"[{in_node}:v]format=rgba,zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
-            f"d={d_frames}:s={card_width}x{card_height}:fps={fps}[{sc_node}]"
-        )
-
-    # Concat all scenes cleanly back-to-back
-    concat_nodes = "".join([f"[{sc_node}]" for sc_node in [f"sc_{s}" for s in range(total_scenes)]])
-    filter_chains.append(
-        f"{concat_nodes}concat=n={total_scenes}:v=1:a=0,trim=duration={duration:.2f}[v_cards]"
-    )
-
-    # Overlay product stage onto ambient backdrop (centered at X=110, Y=355)
-    hero_x = (width - card_width) // 2   # 110px
-    hero_y = 355                         # Y=355 to Y=1105px
-    filter_chains.append(
-        f"[bg][v_cards]overlay=x={hero_x}:y={hero_y}:eval=frame[v_hero]"
-    )
-
-    # Layer 2: Top Header Pill Card (Y=100px to 330px)
-    filter_chains.append(
-        f"[v_hero][{header_idx}:v]overlay=x=0:y=100:eval=frame[v_header]"
-    )
-
-    # Layer 2b: Bottom Conversion CTA Pill (Y=1410px to 1500px)
-    filter_chains.append(
-        f"[v_header][{cta_idx}:v]overlay=x=0:y=1410:eval=frame[v_cta]"
-    )
-
-    # Dynamic Top Progress Retention Bar (6px neon gold)
-    filter_chains.append(
-        f"[v_cta]drawbox=x=0:y=0:w='min(iw, iw*t/{duration:.2f})':h=6:color=0xFFE600@1:t=fill[v_prog]"
-    )
-
-    # Layer 3: Kinetic Hormozi Subtitles (MarginV=580, baseline Y=1340px, safe from both product and YouTube UI)
+    # Top progress bar + Kinetic Subtitles on [0:v]
+    v_chain = f"[0:v]drawbox=x=0:y=0:w='min(iw, iw*t/{duration:.2f})':h=6:color=0xFFE600@1:t=fill[v_prog]"
+    filter_chains.append(v_chain)
     if subtitles_path and Path(subtitles_path).exists():
         sub_str = str(Path(subtitles_path).resolve()).replace("\\", "/").replace(":", "\\:")
         filter_chains.append(f"[v_prog]ass='{sub_str}'[v]")
     else:
         filter_chains.append(f"[v_prog]null[v]")
 
-    # =========================================================================
-    # AUDIO MIXING: Voiceover + Ducked Background Music + SFX Timeline
-    # =========================================================================
-    audio_inputs = [f"[voice]"]
+    # Audio mixing
+    audio_inputs = ["[voice]"]
     fade_start = max(0.0, duration - 1.2)
-
     filter_chains.append(
         f"[{voice_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={voice_volume}[voice]"
     )
-
     if has_music:
         filter_chains.append(
             f"[{music_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,lowpass=f=7200,volume={music_volume},"
             f"afade=t=out:st={fade_start:.2f}:d=1.2[bg_music]"
         )
-        audio_inputs.append(f"[bg_music]")
-
+        audio_inputs.append("[bg_music]")
     if has_sfx:
         filter_chains.append(
             f"[{sfx_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85[sfx_bus]"
         )
-        audio_inputs.append(f"[sfx_bus]")
+        audio_inputs.append("[sfx_bus]")
 
     amix_count = len(audio_inputs)
     filter_chains.append(
         f"{''.join(audio_inputs)}amix=inputs={amix_count}:duration=first:dropout_transition=0:normalize=0[a]"
     )
 
-    full_filter = ";".join(filter_chains)
-
     cmd.extend([
-        "-filter_complex", full_filter,
+        "-filter_complex", ";".join(filter_chains),
         "-map", "[v]",
         "-map", "[a]",
         "-c:v", "libx264",
@@ -359,9 +361,86 @@ def render_short_video(
         str(out_file),
     ])
 
-    result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(f"FFmpeg render failed:\n{result.stderr}")
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    # Stream 30fps choreographed motion-graphics frames into FFmpeg stdin
+    hw_x = (width - hashtag_sprite.width) // 2
+    try:
+        for f in range(total_frames):
+            t = f / float(fps)
+            canvas = bg_ring[f % cycle_frames].copy()
+
+            # A. Top Hashtag Pill ('#audiodeals' / '#techdeals') — slides down t=0.45s..0.88s
+            if t >= 0.45:
+                u_hash = (t - 0.45) / 0.43
+                p_hash = _ease_out_cubic(u_hash)
+                hy = int(-110 + (145 - (-110)) * p_hash)
+                _paste_with_opacity(canvas, hashtag_sprite, hw_x, hy, min(1.0, u_hash * 2.0))
+
+            # B. Floating 3D Product Cutout — drops in from top (t=0.22s..0.82s), hovers, and switches pose every 3.4s
+            if t >= 0.22:
+                scene_idx = int(t // scene_duration)
+                scene_t = t - (scene_idx * scene_duration)
+                pose = floating_poses[scene_idx % len(floating_poses)]
+                pw, ph = pose.size
+
+                if scene_idx == 0:
+                    u_prod = (t - 0.22) / 0.60
+                    p_prod = _ease_out_cubic(u_prod)
+                    base_cy = -360.0 + (615.0 - (-360.0)) * p_prod
+                    prod_opacity = min(1.0, u_prod * 1.8)
+                else:
+                    # Subsequent pose transition: snappy slide-in from top-right over 0.40s
+                    u_prod = scene_t / 0.40
+                    p_prod = _ease_out_cubic(u_prod)
+                    base_cy = 480.0 + (615.0 - 480.0) * p_prod
+                    prod_opacity = min(1.0, u_prod * 2.2)
+
+                # Continuous 3D floating bobbing motion
+                hover_y = math.sin(t * 2.8) * 14.0
+                hover_x = math.cos(t * 1.8) * 7.0
+                px = int((width - pw) // 2 + hover_x)
+                py = int(base_cy - (ph // 2) + hover_y)
+                _paste_with_opacity(canvas, pose, px, py, prod_opacity)
+
+                # Floating Spec Callout Badge on Scenes 1, 2, 3+
+                if scene_idx >= 1 and scene_t >= 0.18:
+                    spec_sp = spec_sprites[(scene_idx - 1) % len(spec_sprites)]
+                    u_spec = (scene_t - 0.18) / 0.35
+                    p_spec = _ease_out_cubic(u_spec)
+                    sx = (width - spec_sp.width) // 2
+                    sy = int(265 + (295 - 265) * p_spec)
+                    _paste_with_opacity(canvas, spec_sp, sx, sy, min(1.0, u_spec * 2.0))
+
+            # C. Masked Split-Line Poster Typography Reveal (Y=990..1270)
+            # Line 1: Product Name ('ONEPLUS BULLETS Z3') — t=0.55s..0.90s
+            if t >= 0.55:
+                _paste_masked_reveal(canvas, line1_sprite, 0, 990, (t - 0.55) / 0.35)
+
+            # Line 2: Sale / Discount Headline ('MEGA DROP • 22% OFF') — t=0.70s..1.05s
+            if t >= 0.70:
+                _paste_masked_reveal(canvas, line2_sprite, 0, 1082, (t - 0.70) / 0.35)
+
+            # Line 3: Price Subheadline ('ONLY RS. 1,799 • MRP RS. 2,299') — t=1.15s..1.58s
+            if t >= 1.15:
+                _paste_masked_reveal(canvas, line3_sprite, 0, 1178, (t - 1.15) / 0.43)
+
+            # D. Bottom Conversion CTA Badge ('SHOP AT DEALCIRCUIT.IN • LINK IN CHANNEL BIO') — t=1.35s..1.75s
+            if t >= 1.35:
+                u_cta = (t - 1.35) / 0.40
+                p_cta = _ease_out_cubic(u_cta)
+                cy_cta = int(1560 - 40 * p_cta)
+                _paste_with_opacity(canvas, cta_sprite, 0, cy_cta, min(1.0, u_cta * 1.8))
+
+            proc.stdin.write(canvas.tobytes())
+    finally:
+        if proc.stdin:
+            proc.stdin.close()
+
+    stderr_out = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+    ret = proc.wait()
+    if ret != 0:
+        raise RuntimeError(f"FFmpeg render failed:\n{stderr_out}")
 
     return out_file
 

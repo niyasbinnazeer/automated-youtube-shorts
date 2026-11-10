@@ -145,19 +145,18 @@ def execute_deal_pipeline(
     )
     print(f"✓ Video rendered successfully: {rendered_video.name}")
 
-    # 4. YouTube Metadata & Upload
-    meta = format_youtube_metadata(
-        title=title,
-        deal_price=deal_price,
-        original_price=original_price,
-        discount=discount,
-        features=features,
-        affiliate_url=affiliate_url,
-    )
-    print(f"✓ YouTube Title: {meta['title']}")
+    # 4. YouTube Upload
     video_id = ""
     if upload:
         print(f"\n[Phase 4/4] Uploading to YouTube as {privacy.upper()}...")
+        meta = format_youtube_metadata(
+            title=title,
+            deal_price=deal_price,
+            original_price=original_price,
+            discount=discount,
+            features=features,
+            affiliate_url=affiliate_url,
+        )
         try:
             video_id = upload_short_to_youtube(
                 video_path=rendered_video,

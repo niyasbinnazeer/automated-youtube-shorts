@@ -123,8 +123,8 @@ def generate_ass_subtitles(
     srt_content: str,
     output_path: Union[str, Path],
     font_name: str = "Montserrat Black",
-    font_size: int = 74,
-    margin_v: int = 580,
+    font_size: int = 68,
+    margin_v: int = 470,
 ) -> Path:
     """Builds creator-grade word-by-word highlighted kinetic captions that update every 0.3-0.5s.
     
@@ -194,15 +194,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             w_start, w_end, _ = chunk[active_idx]
             event_start = w_start
 
-            # End when next word in chunk starts, or bridge smoothly to next sentence chunk so captions never blink out
+            # End when next word in chunk starts, or hold briefly at end of chunk
             if active_idx + 1 < len(chunk):
                 event_end = chunk[active_idx + 1][0]
             else:
                 if k < n:
-                    event_end = words[k][0]
+                    event_end = min(w_end + 0.22, words[k][0])
                 else:
-                    # Final word of video: hold until end of clip (+0.35s) so screen never goes blank
-                    event_end = w_end + 0.35
+                    # Final word of video: hold until end of clip (+0.45s) so screen never goes blank
+                    event_end = w_end + 0.45
 
             if event_end <= event_start:
                 event_end = event_start + 0.22

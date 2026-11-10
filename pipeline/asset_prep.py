@@ -12,11 +12,193 @@ Implements the 5 Critical Visual Pipeline Fixes:
 4. Vibrant Ambient Background: Color saturation boosted +25% with top-to-bottom contrast gradient.
 """
 
+import io
 import os
 import re
 from pathlib import Path
 from typing import Optional, Tuple, Union, List
-from PIL import Image, ImageEnhance, ImageFilter, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter, ImageDraw, ImageFont, ImageChops
+
+_REMBG_SESSION = None
+
+
+def _get_rembg_session():
+    global _REMBG_SESSION
+    if _REMBG_SESSION is None:
+        try:
+            from rembg import new_session
+            _REMBG_SESSION = new_session("u2net")
+        except Exception:
+            _REMBG_SESSION = False
+    return _REMBG_SESSION if _REMBG_SESSION is not False else None
+
+
+def is_studio_product_image(image_path: Union[str, Path]) -> bool:
+    """Checks if an image has a clean studio/white perimeter (vs a dark cluttered infographic poster)."""
+    try:
+        with Image.open(image_path).convert("RGB") as im:
+            arr = np.array(im.resize((120, 120)))
+            top = arr[:8, :, :]
+            bottom = arr[-8:, :, :]
+            left = arr[:, :8, :]
+            right = arr[:, -8:, :]
+            border = np.concatenate(
+                [top.reshape(-1, 3), bottom.reshape(-1, 3), left.reshape(-1, 3), right.reshape(-1, 3)],
+                axis=0,
+            )
+            bright = np.mean(border, axis=1)
+            white_ratio = float(np.mean(bright > 215))
+            return white_ratio >= 0.55
+    except Exception:
+        return True
+
+
+def extract_floating_product_cutout(
+    image_path: Union[str, Path],
+    target_max_w: int = 740,
+    target_max_h: int = 600,
+    tilt_angle: float = -15.0,
+    zoom_crop: str = "full",
+) -> Image.Image:
+    """Extracts a 100% transparent floating product cutout (ZERO white box), tilted at a dynamic hero angle with 3D drop shadow."""
+    src = Path(image_path).resolve()
+    cutout: Optional[Image.Image] = None
+
+    # 1. AI Background Removal via rembg (u2net)
+    session = _get_rembg_session()
+    if session is not None:
+        try:
+            from rembg import remove
+            raw_bytes = src.read_bytes()
+            out_bytes = remove(raw_bytes, session=session)
+            raw_cut = Image.open(io.BytesIO(out_bytes)).convert("RGBA")
+            arr = np.array(raw_cut)
+            alpha = arr[:, :, 3]
+            # Clean faint alpha halo (< 25 -> 0)
+            alpha = np.where(alpha < 25, 0, alpha).astype(np.uint8)
+            arr[:, :, 3] = alpha
+            cleaned_cut = Image.fromarray(arr, "RGBA")
+            bbox = cleaned_cut.getbbox()
+            if bbox and (bbox[2] - bbox[0]) > 40 and (bbox[3] - bbox[1]) > 40:
+                cutout = cleaned_cut.crop(bbox)
+        except Exception as e:
+            print(f"rembg cutout note ({e})")
+
+    # 2. Fallback: High-precision luminance-chroma white background stripping
+    if cutout is None:
+        with Image.open(src).convert("RGBA") as raw_im:
+            arr = np.array(raw_im)
+            r, g, b = arr[:, :, 0].astype(np.int16), arr[:, :, 1].astype(np.int16), arr[:, :, 2].astype(np.int16)
+            lum = (r + g + b) // 3
+            chroma = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
+            is_bg = (lum > 236) & (chroma < 18)
+            alpha = np.where(is_bg, 0, 255).astype(np.uint8)
+            alpha_img = Image.fromarray(alpha, "L").filter(ImageFilter.GaussianBlur(radius=1.2))
+            arr[:, :, 3] = np.array(alpha_img)
+            fallback_cut = Image.fromarray(arr, "RGBA")
+            bbox = fallback_cut.getbbox()
+            cutout = fallback_cut.crop(bbox) if bbox else fallback_cut
+
+    # Optional detail crop variation while keeping full transparent alpha
+    cw, ch = cutout.size
+    if zoom_crop == "macro_top" and cw > 120 and ch > 120:
+        sub = cutout.crop((0, 0, cw, int(ch * 0.78)))
+        if sub.getbbox():
+            cutout = sub.crop(sub.getbbox())
+    elif zoom_crop == "macro_center" and cw > 120 and ch > 120:
+        sub = cutout.crop((int(cw * 0.08), int(ch * 0.08), int(cw * 0.92), int(ch * 0.92)))
+        if sub.getbbox():
+            cutout = sub.crop(sub.getbbox())
+
+    # Enhance product sharpness, contrast, and color vibrancy
+    rgb = cutout.convert("RGB")
+    alpha = cutout.split()[-1]
+    rgb = ImageEnhance.Sharpness(rgb).enhance(1.35)
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.10)
+    rgb = ImageEnhance.Color(rgb).enhance(1.15)
+    cutout = Image.merge("RGBA", (*rgb.split(), alpha))
+
+    # Scale before rotation
+    w, h = cutout.size
+    scale = min(target_max_w / max(1, w), target_max_h / max(1, h))
+    new_w, new_h = max(1, int(w * scale)), max(1, int(h * scale))
+    cutout = cutout.resize((new_w, new_h), Image.Resampling.LANCZOS)
+
+    # Apply dynamic commercial hero tilt (like the -15° sneaker in the reference ad)
+    if abs(tilt_angle) > 0.5:
+        cutout = cutout.rotate(tilt_angle, resample=Image.Resampling.BICUBIC, expand=True)
+        bbox = cutout.getbbox()
+        if bbox:
+            cutout = cutout.crop(bbox)
+
+    # Add Radial Studio Spotlight Halo + Crisp White Die-Cut Rim Contour so dark/black gadgets pop 100% against black chevrons
+    rw, rh = cutout.size
+    pad = 72
+    sw, sh = rw + pad * 2, rh + pad * 2
+    sprite = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    cut_alpha = cutout.split()[-1]
+
+    # 1. Ambient Electric Spotlight Glow behind the product
+    glow_canvas = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    g_draw = ImageDraw.Draw(glow_canvas)
+    g_draw.ellipse(
+        [(pad // 2, pad // 2), (sw - pad // 2, sh - pad // 2)],
+        fill=(60, 175, 255, 110),
+    )
+    glow_blurred = glow_canvas.filter(ImageFilter.GaussianBlur(radius=42))
+    sprite.paste(glow_blurred, (0, 0), glow_blurred)
+
+    # 2. Deep 3D Drop Shadow (+16px X, +30px Y)
+    shadow = Image.new("RGBA", (rw, rh), (0, 4, 18, 195))
+    shadow.putalpha(cut_alpha)
+    shadow_blurred = shadow.filter(ImageFilter.GaussianBlur(radius=22))
+    sprite.paste(shadow_blurred, (pad + 16, pad + 30), shadow_blurred)
+
+    # 3. Crisp White Studio Rim-Light / Die-Cut Contour (5px dilated alpha) so black wires/headphones pop
+    dilated_alpha = cut_alpha.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(radius=1.5))
+    rim_layer = Image.new("RGBA", (rw, rh), (255, 255, 255, 245))
+    rim_layer.putalpha(dilated_alpha)
+    sprite.paste(rim_layer, (pad, pad), rim_layer)
+
+    # 4. Sharp Product Cutout on top
+    sprite.paste(cutout, (pad, pad), cutout)
+    return sprite
+
+
+def generate_chevron_pattern_tile(
+    width: int = 1080,
+    height: int = 1920,
+    period_y: int = 160,
+    top_color: Tuple[int, int, int] = (0, 68, 255),
+    bottom_color: Tuple[int, int, int] = (0, 24, 115),
+    stripe_dark: Tuple[int, int, int] = (4, 7, 16),
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Precomputes the 4-column Herringbone/Chevron geometric vector arrays for ultra-fast 30fps scrolling.
+
+    Matches the reference video's Electric Cobalt Blue -> Deep Navy vertical gradient with
+    4-column alternating diagonal black chevron stripes.
+    """
+    yy, xx = np.mgrid[0:height, 0:width]
+
+    # Top-to-bottom electric blue gradient (1080x1920x3)
+    t_grad = (yy / float(height))[:, :, None]
+    top_arr = np.array(top_color, dtype=np.float32)[None, None, :]
+    bot_arr = np.array(bottom_color, dtype=np.float32)[None, None, :]
+    blue_grad = (top_arr * (1.0 - t_grad) + bot_arr * t_grad).astype(np.uint8)
+    dark_arr = np.full((height, width, 3), stripe_dark, dtype=np.uint8)
+
+    # 4-column Herringbone phase map:
+    # Col 0 (0..270): \   Col 1 (270..540): /   Col 2 (540..810): \   Col 3 (810..1080): /
+    col_w = width // 4  # 270px
+    col_idx = xx // col_w
+    local_x = xx % col_w
+    # Slope of ~0.48 matches the reference video's chevron angle (~26 degrees)
+    slope = 0.48
+    diag_offset = np.where(col_idx % 2 == 0, -local_x * slope, -(col_w - local_x) * slope)
+    phase_base = (yy + diag_offset).astype(np.float32)
+
+    return blue_grad, dark_arr, phase_base
 
 
 def get_montserrat_font(size: int, black: bool = True) -> ImageFont.FreeTypeFont:
@@ -320,26 +502,15 @@ def create_creator_header_pill(
 
     # Row 2 (Y = y0 + 86): Persistent Product Title so viewers always know what product is on screen
     display_title = (title or "VERIFIED AMAZON TECH DEAL").strip().upper()
-    dangling_upper = {"TO", "FOR", "WITH", "AND", "OR", "IN", "ON", "OF", "BY", "FROM", "AT", "A", "AN", "THE", "IN-EAR"}
-    if len(display_title) > 46:
+    if len(display_title) > 40:
         words = display_title.split()
         trimmed = []
         for w in words:
-            if len(" ".join(trimmed + [w])) <= 46:
+            if len(" ".join(trimmed + [w])) <= 38:
                 trimmed.append(w)
             else:
                 break
-        while len(trimmed) > 2 and trimmed[-1].strip(" -:,|") in dangling_upper:
-            trimmed.pop()
-        display_title = " ".join(trimmed) if trimmed else display_title[:46].rstrip()
-    else:
-        words = display_title.split()
-        while len(words) > 2 and words[-1].strip(" -:,|") in dangling_upper:
-            words.pop()
-        display_title = " ".join(words)
-
-    if len(display_title) > 36:
-        font_product = get_montserrat_font(26, black=True)
+        display_title = " ".join(trimmed) if trimmed else display_title[:38].rstrip()
 
     draw.text(
         (width // 2, y0 + 86),
@@ -407,7 +578,7 @@ def create_bottom_cta_pill(width: int = 1080, height: int = 90) -> Image.Image:
     font_cta = get_montserrat_font(23, black=True)
     draw.text(
         (width // 2, height // 2),
-        "SHOP AT DEALCIRCUIT.IN  •  LINK IN CHANNEL BIO",
+        "SHOP AT DEALCIRCUIT.IN  |  LINK IN CHANNEL BIO",
         font=font_cta,
         fill=(0, 229, 255),
         anchor="mm",
@@ -457,6 +628,183 @@ def create_ambient_motion_background(
         blended.convert("RGB").save(out, "JPEG", quality=95)
 
     return out
+
+
+def infer_category_hashtag(title: str) -> str:
+    """Infers a sleek lowercase hashtag like '#audiodeals' or '#techdeals' matching the reference video's '#sportswear'."""
+    low = (title or "").lower()
+    if any(k in low for k in ["earbud", "headphone", "neckband", "airdopes", "buds", "speaker", "audio", "bullets", "rockerz"]):
+        return "#audiodeals"
+    if any(k in low for k in ["charger", "adapter", "cable", "power bank", "powerbank", "konnect", "type-c", "usb"]):
+        return "#chargingdeals"
+    if any(k in low for k in ["watch", "smartwatch", "band", "fitness", "ring"]):
+        return "#wearables"
+    if any(k in low for k in ["iphone", "samsung", "oneplus", "xiaomi", "realme", "phone", "smartphone", "laptop", "macbook"]):
+        return "#smarttech"
+    if any(k in low for k in ["shoe", "sneaker", "jeans", "shirt", "fashion", "puma", "nike", "levis"]):
+        return "#sportswear"
+    return "#techdeals"
+
+
+def create_hashtag_pill_sprite(
+    hashtag: str = "#techdeals",
+    box_color: Tuple[int, int, int] = (0, 52, 210),
+) -> Image.Image:
+    """Creates the top rectangular hashtag badge matching '#sportswear' in the reference video."""
+    font = get_montserrat_font(42, black=False)
+    dummy = Image.new("RGBA", (10, 10))
+    d = ImageDraw.Draw(dummy)
+    bbox = d.textbbox((0, 0), hashtag, font=font)
+    tw = bbox[2] - bbox[0]
+    pill_w = max(360, tw + 76)
+    pill_h = 88
+    pad = 16
+    canvas = Image.new("RGBA", (pill_w + pad * 2, pill_h + pad * 2), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(canvas)
+
+    # Subtle drop shadow
+    draw.rectangle(
+        [(pad + 4, pad + 8), (pad + pill_w + 4, pad + pill_h + 8)],
+        fill=(0, 4, 18, 130),
+    )
+    # Sharp modern rectangle (matches reference video's flat '#sportswear' box)
+    draw.rectangle(
+        [(pad, pad), (pad + pill_w, pad + pill_h)],
+        fill=(*box_color, 255),
+    )
+    draw.text(
+        (pad + pill_w // 2, pad + pill_h // 2 - 2),
+        hashtag,
+        font=font,
+        fill=(255, 255, 255, 255),
+        anchor="mm",
+    )
+    return canvas
+
+
+def create_floating_spec_pill_sprite(spec_text: str) -> Image.Image:
+    """Creates a compact floating spec tag that animates in alongside the 3D cutout (pure ASCII, zero missing glyph boxes)."""
+    clean = re.sub(r"[^\x20-\x7E]", "", (spec_text or "VERIFIED DEAL")).strip().upper()
+    if len(clean) > 28:
+        clean = clean[:26].rstrip() + ".."
+    font = get_montserrat_font(26, black=True)
+    dummy = Image.new("RGBA", (10, 10))
+    d = ImageDraw.Draw(dummy)
+    bbox = d.textbbox((0, 0), clean, font=font)
+    tw = bbox[2] - bbox[0]
+    pill_w = tw + 52
+    pill_h = 56
+    pad = 12
+    canvas = Image.new("RGBA", (pill_w + pad * 2, pill_h + pad * 2), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle(
+        [(pad, pad + 6), (pad + pill_w, pad + pill_h + 6)],
+        radius=28,
+        fill=(0, 0, 0, 150),
+    )
+    draw.rounded_rectangle(
+        [(pad, pad), (pad + pill_w, pad + pill_h)],
+        radius=28,
+        fill=(6, 12, 28, 240),
+        outline=(255, 230, 0, 255),
+        width=3,
+    )
+    draw.text(
+        (pad + pill_w // 2, pad + pill_h // 2),
+        clean,
+        font=font,
+        fill=(255, 230, 0, 255),
+        anchor="mm",
+    )
+    return canvas
+
+
+def create_poster_headline_sprites(
+    title: str,
+    deal_price: str,
+    original_price: str = "",
+    discount: str = "",
+    width: int = 1080,
+) -> Tuple[Image.Image, Image.Image, Image.Image]:
+    """Creates the 3 split-line poster typography sprites for masked upward reveal (matching 'END OF / SEASON SALE / UP TO 50% OFF').
+
+    Returns:
+      - line1_sprite (1080x96): Shortened Uppercase Product Name (e.g. 'ONEPLUS BULLETS Z3')
+      - line2_sprite (1080x96): Bold Sale / Discount Headline (e.g. 'FLASH SALE • 22% OFF')
+      - line3_sprite (1080x84): Wide-tracked Price Drop + MRP Strikethrough ('ONLY RS. 1,799  •  MRP RS. 2,299')
+    """
+    clean_deal = clean_currency(deal_price) or "SPECIAL PRICE"
+    clean_mrp = clean_currency(original_price)
+
+    # Line 1: Concise 3-4 word Brand + Model headline
+    words = (title or "SMART TECH DEAL").upper().split()
+    dangling = {"TO", "FOR", "WITH", "AND", "OR", "IN", "ON", "OF", "BY", "FROM", "AT", "A", "AN", "THE", "IN-EAR"}
+    short_w = []
+    for w in words:
+        if len(" ".join(short_w + [w])) <= 22 and len(short_w) < 4:
+            short_w.append(w)
+        else:
+            break
+    while len(short_w) > 2 and short_w[-1] in dangling:
+        short_w.pop()
+    line1_text = " ".join(short_w) if short_w else "FLASH TECH DROP"
+
+    font_l1 = get_montserrat_font(62 if len(line1_text) <= 18 else 52, black=True)
+    line1 = Image.new("RGBA", (width, 96), (0, 0, 0, 0))
+    d1 = ImageDraw.Draw(line1)
+    d1.text((width // 2 + 3, 52), line1_text, font=font_l1, fill=(0, 6, 22, 190), anchor="mm")
+    d1.text((width // 2, 48), line1_text, font=font_l1, fill=(255, 255, 255, 255), anchor="mm")
+
+    # Line 2: Sale / Discount Headline ('END OF SEASON SALE' equivalent)
+    disc_raw = (discount or "").strip().upper()
+    if "%" in disc_raw:
+        disc_clean = disc_raw if "OFF" in disc_raw else f"{disc_raw} OFF"
+        line2_text = f"MEGA DROP - {disc_clean}"
+    else:
+        line2_text = "FLASH SEASON SALE"
+
+    font_l2 = get_montserrat_font(60 if len(line2_text) <= 19 else 52, black=True)
+    line2 = Image.new("RGBA", (width, 96), (0, 0, 0, 0))
+    d2 = ImageDraw.Draw(line2)
+    d2.text((width // 2 + 3, 52), line2_text, font=font_l2, fill=(0, 6, 22, 190), anchor="mm")
+    d2.text((width // 2, 48), line2_text, font=font_l2, fill=(255, 255, 255, 255), anchor="mm")
+
+    # Line 3: Wide-tracked Price Subheadline ('UP TO 50% OFF' equivalent)
+    line3 = Image.new("RGBA", (width, 86), (0, 0, 0, 0))
+    d3 = ImageDraw.Draw(line3)
+    font_l3_bold = get_montserrat_font(38, black=True)
+    font_l3_reg = get_montserrat_font(32, black=False)
+
+    if clean_mrp and clean_mrp != clean_deal:
+        left_part = f"ONLY {clean_deal}"
+        mid_part = "   |   "
+        right_part = f"MRP {clean_mrp}"
+        b_left = d3.textbbox((0, 0), left_part, font=font_l3_bold)
+        b_mid = d3.textbbox((0, 0), mid_part, font=font_l3_reg)
+        b_right = d3.textbbox((0, 0), right_part, font=font_l3_reg)
+        w_left = b_left[2] - b_left[0]
+        w_mid = b_mid[2] - b_mid[0]
+        w_right = b_right[2] - b_right[0]
+        total_w = w_left + w_mid + w_right
+        start_x = (width - total_w) // 2
+        cy = 43
+
+        d3.text((start_x + 2, cy + 2), left_part, font=font_l3_bold, fill=(0, 6, 22, 180), anchor="lm")
+        d3.text((start_x, cy), left_part, font=font_l3_bold, fill=(255, 230, 0, 255), anchor="lm")
+
+        mx = start_x + w_left
+        d3.text((mx, cy), mid_part, font=font_l3_reg, fill=(200, 215, 245, 230), anchor="lm")
+
+        rx = mx + w_mid
+        d3.text((rx, cy), right_part, font=font_l3_reg, fill=(180, 196, 230, 235), anchor="lm")
+        # Crisp crimson strikethrough line across MRP
+        d3.line([(rx - 4, cy + 10), (rx + w_right + 4, cy - 10)], fill=(255, 65, 85, 255), width=4)
+    else:
+        sub_text = f"NOW ONLY {clean_deal}   •   LIMITED STOCK"
+        d3.text((width // 2 + 2, 45), sub_text, font=font_l3_bold, fill=(0, 6, 22, 180), anchor="mm")
+        d3.text((width // 2, 43), sub_text, font=font_l3_bold, fill=(255, 230, 0, 255), anchor="mm")
+
+    return line1, line2, line3
 
 
 # Backward compatibility aliases
