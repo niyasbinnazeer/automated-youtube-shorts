@@ -189,6 +189,7 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
     cleaned_title = re.sub(r"\(.*?\)", "", cleaned_title)
     cleaned_title = cleaned_title.split("|")[0].split(" - ")[0].split(",")[0]
     cleaned_title = re.sub(r"(?i)\b(202\d|new launch|india's|first time|compatible with|for iphone|with mic)\b.*", "", cleaned_title)
+    cleaned_title = re.sub(r"(?i)\bw/\S+.*", "", cleaned_title)
     words = cleaned_title.split()
     short_words = words[:7] if len(words) > 7 else words
     dangling = {"to", "for", "with", "and", "or", "in", "on", "of", "by", "from", "at", "a", "an", "the", "in-ear", "travel"}
