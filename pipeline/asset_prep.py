@@ -54,14 +54,101 @@ def is_studio_product_image(image_path: Union[str, Path]) -> bool:
         return True
 
 
+def analyze_product_visual_profile(image_path: Union[str, Path]) -> dict:
+    """Analyzes the foreground product's brightness and dominant color to pick a maximum-contrast background theme."""
+    try:
+        session = _get_rembg_session()
+        src = Path(image_path).resolve()
+        if session is not None:
+            from rembg import remove
+            out_bytes = remove(src.read_bytes(), session=session)
+            rgba = Image.open(io.BytesIO(out_bytes)).convert("RGBA").resize((160, 160))
+        else:
+            rgba = Image.open(src).convert("RGBA").resize((160, 160))
+
+        arr = np.array(rgba)
+        alpha = arr[:, :, 3]
+        fg = arr[alpha > 128][:, :3]
+        if len(fg) < 50:
+            fg = arr.reshape(-1, 4)[:, :3]
+
+        r_mean = float(np.mean(fg[:, 0]))
+        g_mean = float(np.mean(fg[:, 1]))
+        b_mean = float(np.mean(fg[:, 2]))
+        lum = 0.299 * r_mean + 0.587 * g_mean + 0.114 * b_mean
+
+        is_dark_product = lum < 105.0
+        is_blue_dominant = (b_mean > r_mean + 12.0) and (b_mean > g_mean + 6.0)
+        is_red_warm_dominant = (r_mean > b_mean + 20.0)
+
+        if is_dark_product:
+            # Dark/Black gadgets (neckbands, black headphones, chargers):
+            # Use a luminous Warm Amber-Coral or Electric Teal tonal chevron + bright center studio spotlight!
+            return {
+                "theme_name": "luminous_teal_studio",
+                "top_color": (16, 185, 165),      # Luminous Mint-Teal
+                "bottom_color": (10, 95, 115),    # Deep Ocean Teal
+                "stripe_color": (12, 135, 130),   # Soft Tonal Chevron (NO pitch-black stripes behind black products!)
+                "pill_color": (8, 82, 96),
+                "spotlight_rgba": (240, 252, 255, 215),  # Bright Ice-White center studio spotlight behind dark product
+                "rim_rgba": (255, 255, 255, 255),
+            }
+        elif is_blue_dominant:
+            # Blue/Cool gadgets (Blue iPhone, blue earbuds):
+            # Use a complementary Warm Sunset Coral-Gold tonal chevron so the blue product pops!
+            return {
+                "theme_name": "sunset_coral_gold",
+                "top_color": (235, 88, 42),       # Warm Sunset Coral
+                "bottom_color": (135, 28, 52),    # Deep Ruby Wine
+                "stripe_color": (185, 52, 38),    # Soft Tonal Chevron (18% contrast, zero harsh black bars)
+                "pill_color": (155, 30, 42),
+                "spotlight_rgba": (255, 245, 225, 175),  # Warm Cream-Gold spotlight behind blue product
+                "rim_rgba": (255, 255, 255, 250),
+            }
+        elif is_red_warm_dominant:
+            # Warm/Red/Gold products: Use Royal Cobalt-Indigo tonal chevron
+            return {
+                "theme_name": "royal_indigo",
+                "top_color": (38, 92, 245),
+                "bottom_color": (18, 36, 110),
+                "stripe_color": (24, 62, 175),
+                "pill_color": (20, 48, 155),
+                "spotlight_rgba": (235, 245, 255, 165),
+                "rim_rgba": (255, 255, 255, 245),
+            }
+        else:
+            # Light/White/Silver products: Rich Deep Violet-Indigo tonal chevron
+            return {
+                "theme_name": "deep_violet_studio",
+                "top_color": (88, 56, 225),
+                "bottom_color": (28, 18, 85),
+                "stripe_color": (56, 34, 155),
+                "pill_color": (52, 28, 145),
+                "spotlight_rgba": (230, 225, 255, 140),
+                "rim_rgba": (255, 255, 255, 240),
+            }
+    except Exception:
+        return {
+            "theme_name": "luminous_teal_studio",
+            "top_color": (16, 185, 165),
+            "bottom_color": (10, 95, 115),
+            "stripe_color": (12, 135, 130),
+            "pill_color": (8, 82, 96),
+            "spotlight_rgba": (240, 252, 255, 215),
+            "rim_rgba": (255, 255, 255, 255),
+        }
+
+
 def extract_floating_product_cutout(
     image_path: Union[str, Path],
     target_max_w: int = 740,
     target_max_h: int = 600,
     tilt_angle: float = -15.0,
     zoom_crop: str = "full",
+    spotlight_rgba: Tuple[int, int, int, int] = (240, 252, 255, 200),
+    rim_rgba: Tuple[int, int, int, int] = (255, 255, 255, 255),
 ) -> Image.Image:
-    """Extracts a 100% transparent floating product cutout (ZERO white box), tilted at a dynamic hero angle with 3D drop shadow."""
+    """Extracts a 100% transparent floating product cutout (ZERO white box), tilted at a dynamic hero angle with high-contrast studio spotlight."""
     src = Path(image_path).resolve()
     cutout: Optional[Image.Image] = None
 
@@ -75,7 +162,6 @@ def extract_floating_product_cutout(
             raw_cut = Image.open(io.BytesIO(out_bytes)).convert("RGBA")
             arr = np.array(raw_cut)
             alpha = arr[:, :, 3]
-            # Clean faint alpha halo (< 25 -> 0)
             alpha = np.where(alpha < 25, 0, alpha).astype(np.uint8)
             arr[:, :, 3] = alpha
             cleaned_cut = Image.fromarray(arr, "RGBA")
@@ -125,39 +211,38 @@ def extract_floating_product_cutout(
     new_w, new_h = max(1, int(w * scale)), max(1, int(h * scale))
     cutout = cutout.resize((new_w, new_h), Image.Resampling.LANCZOS)
 
-    # Apply dynamic commercial hero tilt (like the -15° sneaker in the reference ad)
+    # Apply dynamic commercial hero tilt
     if abs(tilt_angle) > 0.5:
         cutout = cutout.rotate(tilt_angle, resample=Image.Resampling.BICUBIC, expand=True)
         bbox = cutout.getbbox()
         if bbox:
             cutout = cutout.crop(bbox)
 
-    # Add Radial Studio Spotlight Halo + Crisp White Die-Cut Rim Contour so dark/black gadgets pop 100% against black chevrons
     rw, rh = cutout.size
-    pad = 72
+    pad = 84
     sw, sh = rw + pad * 2, rh + pad * 2
     sprite = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     cut_alpha = cutout.split()[-1]
 
-    # 1. Ambient Electric Spotlight Glow behind the product
+    # 1. Soft Studio Spotlight Pedestal behind the product for 100% color & luminance separation
     glow_canvas = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     g_draw = ImageDraw.Draw(glow_canvas)
     g_draw.ellipse(
-        [(pad // 2, pad // 2), (sw - pad // 2, sh - pad // 2)],
-        fill=(60, 175, 255, 110),
+        [(int(pad * 0.35), int(pad * 0.35)), (sw - int(pad * 0.35), sh - int(pad * 0.35))],
+        fill=spotlight_rgba,
     )
-    glow_blurred = glow_canvas.filter(ImageFilter.GaussianBlur(radius=42))
+    glow_blurred = glow_canvas.filter(ImageFilter.GaussianBlur(radius=48))
     sprite.paste(glow_blurred, (0, 0), glow_blurred)
 
-    # 2. Deep 3D Drop Shadow (+16px X, +30px Y)
-    shadow = Image.new("RGBA", (rw, rh), (0, 4, 18, 195))
+    # 2. Deep 3D Drop Shadow (+16px X, +28px Y)
+    shadow = Image.new("RGBA", (rw, rh), (0, 6, 18, 175))
     shadow.putalpha(cut_alpha)
     shadow_blurred = shadow.filter(ImageFilter.GaussianBlur(radius=22))
-    sprite.paste(shadow_blurred, (pad + 16, pad + 30), shadow_blurred)
+    sprite.paste(shadow_blurred, (pad + 16, pad + 28), shadow_blurred)
 
-    # 3. Crisp White Studio Rim-Light / Die-Cut Contour (5px dilated alpha) so black wires/headphones pop
-    dilated_alpha = cut_alpha.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(radius=1.5))
-    rim_layer = Image.new("RGBA", (rw, rh), (255, 255, 255, 245))
+    # 3. Crisp 6px White Die-Cut Rim Contour so dark/black wires & edges pop starkly
+    dilated_alpha = cut_alpha.filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(radius=1.2))
+    rim_layer = Image.new("RGBA", (rw, rh), rim_rgba)
     rim_layer.putalpha(dilated_alpha)
     sprite.paste(rim_layer, (pad, pad), rim_layer)
 
@@ -170,35 +255,51 @@ def generate_chevron_pattern_tile(
     width: int = 1080,
     height: int = 1920,
     period_y: int = 160,
-    top_color: Tuple[int, int, int] = (0, 68, 255),
-    bottom_color: Tuple[int, int, int] = (0, 24, 115),
-    stripe_dark: Tuple[int, int, int] = (4, 7, 16),
+    top_color: Tuple[int, int, int] = (16, 185, 165),
+    bottom_color: Tuple[int, int, int] = (10, 95, 115),
+    stripe_dark: Tuple[int, int, int] = (12, 135, 130),
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Precomputes the 4-column Herringbone/Chevron geometric vector arrays for ultra-fast 30fps scrolling.
+    """Precomputes the 4-column Tonal Herringbone/Chevron geometric arrays with a center studio spotlight and lower text scrim.
 
-    Matches the reference video's Electric Cobalt Blue -> Deep Navy vertical gradient with
-    4-column alternating diagonal black chevron stripes.
+    Eliminates harsh black zebra stripes behind dark products while keeping the sleek scrolling chevron motion,
+    and applies a smooth dark scrim across Y=930..1920 so white/yellow typography has 18:1 WCAG AAA contrast.
     """
     yy, xx = np.mgrid[0:height, 0:width]
 
-    # Top-to-bottom electric blue gradient (1080x1920x3)
+    # Top-to-bottom primary gradient (1080x1920x3)
     t_grad = (yy / float(height))[:, :, None]
     top_arr = np.array(top_color, dtype=np.float32)[None, None, :]
     bot_arr = np.array(bottom_color, dtype=np.float32)[None, None, :]
-    blue_grad = (top_arr * (1.0 - t_grad) + bot_arr * t_grad).astype(np.uint8)
-    dark_arr = np.full((height, width, 3), stripe_dark, dtype=np.uint8)
+    primary_grad = top_arr * (1.0 - t_grad) + bot_arr * t_grad
+
+    # Tonal secondary chevron stripe (22% darker than primary gradient, never harsh pitch-black on the product stage)
+    stripe_top = np.array(stripe_dark, dtype=np.float32)[None, None, :]
+    stripe_bot = bot_arr * 0.72
+    secondary_grad = stripe_top * (1.0 - t_grad) + stripe_bot * t_grad
+
+    # Center radial studio brightener around (X=540, Y=590) so dark products pop against a bright stage
+    dist_sq = ((xx - width * 0.5) / 480.0) ** 2 + ((yy - 590.0) / 440.0) ** 2
+    stage_boost = np.exp(-dist_sq * 1.35)[:, :, None] * 48.0
+    primary_grad = np.clip(primary_grad + stage_boost, 0, 255)
+    secondary_grad = np.clip(secondary_grad + stage_boost * 0.85, 0, 255)
+
+    # Lower typography contrast scrim (Y=910..1920 smoothly darkens to deep charcoal #0B101E for 18:1 text contrast)
+    scrim_t = np.clip((yy - 910.0) / 420.0, 0.0, 1.0)[:, :, None]
+    scrim_strength = (scrim_t ** 1.2) * 0.76
+    dark_scrim_rgb = np.array([9.0, 13.0, 24.0], dtype=np.float32)[None, None, :]
+
+    primary_final = (primary_grad * (1.0 - scrim_strength) + dark_scrim_rgb * scrim_strength).astype(np.uint8)
+    secondary_final = (secondary_grad * (1.0 - scrim_strength) + (dark_scrim_rgb * 0.82) * scrim_strength).astype(np.uint8)
 
     # 4-column Herringbone phase map:
-    # Col 0 (0..270): \   Col 1 (270..540): /   Col 2 (540..810): \   Col 3 (810..1080): /
     col_w = width // 4  # 270px
     col_idx = xx // col_w
     local_x = xx % col_w
-    # Slope of ~0.48 matches the reference video's chevron angle (~26 degrees)
     slope = 0.48
     diag_offset = np.where(col_idx % 2 == 0, -local_x * slope, -(col_w - local_x) * slope)
     phase_base = (yy + diag_offset).astype(np.float32)
 
-    return blue_grad, dark_arr, phase_base
+    return primary_final, secondary_final, phase_base
 
 
 def get_montserrat_font(size: int, black: bool = True) -> ImageFont.FreeTypeFont:

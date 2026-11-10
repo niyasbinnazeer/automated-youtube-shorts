@@ -32,6 +32,7 @@ from pipeline.asset_prep import (
     create_ambient_motion_background,
     clean_currency,
     is_studio_product_image,
+    analyze_product_visual_profile,
     extract_floating_product_cutout,
     generate_chevron_pattern_tile,
     infer_category_hashtag,
@@ -220,18 +221,28 @@ def render_short_video(
     if not studio_images:
         studio_images = [valid_images[0]]
 
-    # 1. Precompute 72-frame (2.4s) seamless scrolling Electric Cobalt Chevron Background ring buffer
+    # Analyze product brightness & dominant color to select a high-contrast complementary background theme
+    theme = analyze_product_visual_profile(studio_images[0])
+    print(f"   [Contrast Engine] Selected '{theme['theme_name']}' palette for maximum product & text separation.")
+
+    # 1. Precompute 72-frame (2.4s) seamless scrolling Tonal Chevron Background ring buffer
     period_y = 156
     cycle_frames = 72
-    blue_grad, dark_arr, phase_base = generate_chevron_pattern_tile(width=width, height=height, period_y=period_y)
-    stripe_threshold = period_y * 0.65  # 65% Electric Blue, 35% Deep Black Chevron
+    blue_grad, dark_arr, phase_base = generate_chevron_pattern_tile(
+        width=width,
+        height=height,
+        period_y=period_y,
+        top_color=theme["top_color"],
+        bottom_color=theme["bottom_color"],
+        stripe_dark=theme["stripe_color"],
+    )
+    stripe_threshold = period_y * 0.56  # Balanced 56% / 44% tonal chevron stripes
     bg_ring: List[Image.Image] = []
     for f_idx in range(cycle_frames):
         shift = (f_idx * period_y) / float(cycle_frames)
         phase = np.mod(phase_base - shift, float(period_y))
-        # Smooth 2px anti-aliased transition at both stripe edges
-        edge1 = np.clip((phase - stripe_threshold) / 2.0, 0.0, 1.0)
-        edge2 = np.clip((phase - (period_y - 2.0)) / 2.0, 0.0, 1.0)
+        edge1 = np.clip((phase - stripe_threshold) / 2.5, 0.0, 1.0)
+        edge2 = np.clip((phase - (period_y - 2.5)) / 2.5, 0.0, 1.0)
         dark_mask = np.clip(edge1 - edge2, 0.0, 1.0)[:, :, None]
         frame_rgb = (blue_grad * (1.0 - dark_mask) + dark_arr * dark_mask).astype(np.uint8)
         bg_ring.append(Image.fromarray(frame_rgb, "RGB"))
@@ -252,12 +263,14 @@ def render_short_video(
                 target_max_h=mh,
                 tilt_angle=tilt,
                 zoom_crop=crop_m,
+                spotlight_rgba=theme["spotlight_rgba"],
+                rim_rgba=theme["rim_rgba"],
             )
         )
 
     # 3. Pre-render Motion Graphics Typography & Badge Sprites
     hashtag_str = infer_category_hashtag(title)
-    hashtag_sprite = create_hashtag_pill_sprite(hashtag=hashtag_str)
+    hashtag_sprite = create_hashtag_pill_sprite(hashtag=hashtag_str, box_color=theme["pill_color"])
     line1_sprite, line2_sprite, line3_sprite = create_poster_headline_sprites(
         title=title,
         deal_price=deal_price_clean,
