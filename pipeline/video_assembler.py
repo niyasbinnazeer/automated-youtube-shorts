@@ -332,7 +332,8 @@ def render_short_video(
     filter_chains.append(v_chain)
     if subtitles_path and Path(subtitles_path).exists():
         sub_str = str(Path(subtitles_path).resolve()).replace("\\", "/").replace(":", "\\:")
-        filter_chains.append(f"[v_prog]ass='{sub_str}'[v]")
+        fonts_dir = str((Path(__file__).resolve().parent.parent / "assets" / "fonts").resolve()).replace("\\", "/").replace(":", "\\:")
+        filter_chains.append(f"[v_prog]ass='{sub_str}':fontsdir='{fonts_dir}'[v]")
     else:
         filter_chains.append(f"[v_prog]null[v]")
 

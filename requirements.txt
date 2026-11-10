@@ -12,8 +12,6 @@ requests>=2.31.0
 beautifulsoup4>=4.12.0
 pillow>=10.0.0
 numpy>=1.24.0
-rembg>=2.0.50
-onnxruntime>=1.16.0
 
 # YouTube Data API v3 & Auth
 google-api-python-client>=2.100.0
