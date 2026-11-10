@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-10T16:35:55.502470",
+  "updated_at": "2026-11-10T11:37:54.378982",
   "stats": {
     "total_deals": 34,
     "active_deals": 34,
@@ -104,7 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-10T16:35:55.502030"
+      "posted_at": "2026-11-10T11:37:54.378451"
     },
     {
       "asin": "MY_PUMA_SMASH",
@@ -128,7 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-10T16:35:55.502045"
+      "posted_at": "2026-11-10T11:37:54.378469"
     },
     {
       "asin": "FK_NOISE_ICON_BUZZ",
@@ -152,7 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-10T16:35:55.502051"
+      "posted_at": "2026-11-10T11:37:54.378477"
     },
     {
       "asin": "FL_1794217867",
