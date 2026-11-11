@@ -416,5 +416,19 @@
     "expired": false,
     "posted_at": "2026-11-09T16:27:56.385548",
     "price": "₹1,449"
+  },
+  "B0D2R2MXXJ": {
+    "timestamp": "2026-11-11T21:45:09.540448",
+    "title": "Samsung Original 25W USB Type-C Travel Adaptor",
+    "price": "₹535",
+    "discount": "69% OFF",
+    "image": "https://m.media-amazon.com/images/I/512UVkoMMEL.jpg"
+  },
+  "B098NS6PVG": {
+    "timestamp": "2026-11-11T21:45:14.874287",
+    "title": "Ambrane Unbreakable 3A Fast Charging 1.5m Braided",
+    "price": "₹179",
+    "discount": "49% OFF",
+    "image": "https://m.media-amazon.com/images/I/61W8xeZTwxL.jpg"
   }
 }

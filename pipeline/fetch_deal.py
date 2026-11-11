@@ -64,7 +64,12 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
 
     # 1. Product Title
     title_elem = soup.find(id="productTitle")
-    raw_title = title_elem.get_text(strip=True) if title_elem else "Smart Tech Deal"
+    if not title_elem:
+        # Amazon may have served a bot challenge or empty shell on cloud IP
+        if "api-services-support@amazon.com" in response.text or "Robot Check" in response.text:
+            raise RuntimeError(f"Amazon bot challenge encountered for ASIN {asin}")
+        raise RuntimeError(f"Amazon product page missing #productTitle for ASIN {asin}")
+    raw_title = title_elem.get_text(strip=True)
 
     # 2. Deal Price
     price_elem = soup.find(class_="a-price-whole")
@@ -75,22 +80,31 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
         offscreen_elem = soup.select_one(".a-price .a-offscreen")
         deal_price = offscreen_elem.get_text(strip=True) if offscreen_elem else "Special Price"
 
-    # 3. Original MRP (Strikethrough) - check multiple Amazon DOM structures
+        # 3. Original MRP (Strikethrough) - check multiple Amazon DOM structures
     mrp = ""
     mrp_selectors = [
-        ".a-price[data-a-strike='true'] .a-offscreen",
+        "#corePriceDisplay_desktop_feature_div span.a-price.a-text-price[data-a-strike='true'] span.a-offscreen",
+        "#corePrice_feature_div span.a-price.a-text-price[data-a-strike='true'] span.a-offscreen",
+        ".basisPrice .a-price.a-text-price span.a-offscreen",
         ".basisPrice .a-offscreen",
-        "span.a-price.a-text-price span.a-offscreen",
-        "#corePriceDisplay_desktop_feature_div .a-text-price .a-offscreen",
-        "#corePrice_feature_div .a-text-price .a-offscreen",
+        ".a-price[data-a-strike='true'] .a-offscreen",
     ]
     for sel in mrp_selectors:
         mrp_elem = soup.select_one(sel)
         if mrp_elem and mrp_elem.get_text(strip=True):
             candidate_mrp = mrp_elem.get_text(strip=True)
-            if re.search(r"\d", candidate_mrp):
-                mrp = candidate_mrp
-                break
+            # Exclude unit prices (e.g. per 100g) and ensure MRP > deal_price
+            parent_text = mrp_elem.parent.parent.get_text(strip=True).lower() if mrp_elem.parent and mrp_elem.parent.parent else ""
+            if "/" in candidate_mrp or "per " in parent_text or "/count" in parent_text or "/100" in parent_text or "/kg" in parent_text:
+                continue
+            try:
+                dp_num = float(re.sub(r"[^\d.]", "", deal_price) or 0)
+                mp_num = float(re.sub(r"[^\d.]", "", candidate_mrp) or 0)
+                if mp_num > dp_num > 0:
+                    mrp = f"₹{int(round(mp_num)):,}"
+                    break
+            except Exception:
+                pass
 
     # 4. Discount Percentage (scraped or calculated from MRP vs Deal Price)
     saving_elem = soup.find(class_="savingsPercentage")
@@ -112,7 +126,7 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
             pass
 
     if not discount:
-        discount = "65% OFF" if mrp else "FLASH DEAL"
+        discount = "FLASH DEAL"
 
     # 5. Extract High-Res Multi-Angle Gallery Images (up to 4 distinct shots)
     images: List[str] = []

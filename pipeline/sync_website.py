@@ -118,19 +118,19 @@ def sync_website_data() -> None:
 
         # Categorize
         t_lower = title.lower()
-        if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws", "conch", "phone", "5g", "redmi", "iqoo"]):
+        if any(k in t_lower for k in ["boat", "earphone", "audio", "headphone", "sound", "speaker", "neckband", "tws", "conch", "phone", "5g", "redmi", "iqoo", "smartwatch", "watch", "power bank", "powerbank", "charger", "cable", "adapter", "buds", "oneplus", "samsung", "realme", "xiaomi", "portronics", "noise"]):
             cat = "audio"
             cat_label = "Electronics & Audio"
-        elif any(k in t_lower for k in ["cadbury", "chocolate", "maggi", "noodle", "biscuit", "sweet", "snack", "tedhe", "sprite", "thums", "drink", "beverage"]):
+        elif any(k in t_lower for k in ["cadbury", "chocolate", "maggi", "noodle", "biscuit", "sweet", "snack", "tedhe", "sprite", "thums", "drink", "beverage", "coffee", "tea", "oats", "almonds"]):
             cat = "grocery"
             cat_label = "Groceries & Treats"
-        elif any(k in t_lower for k in ["loreal", "cream", "shampoo", "beauty", "hair", "skin", "serum", "lipstick", "vaseline", "nivea", "dettol", "ghar", "fiama", "gel bar", "soap", "body milk"]):
+        elif any(k in t_lower for k in ["loreal", "cream", "shampoo", "beauty", "hair", "skin", "serum", "lipstick", "vaseline", "nivea", "dettol", "ghar", "fiama", "gel bar", "soap", "body milk", "lotion", "face wash", "sunscreen"]):
             cat = "beauty"
             cat_label = "Beauty & Care"
-        elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "dress", "fashion", "jacket", "saree", "shapewear", "palazzo", "trouser", "petticoat"]):
+        elif any(k in t_lower for k in ["shirt", "t-shirt", "kurta", "pant", "shoe", "sneaker", "jeans", "levi", "puma", "adidas", "nike", "dress", "fashion", "jacket", "saree", "shapewear", "palazzo", "trouser", "petticoat", "hoodie", "sandal"]):
             cat = "fashion"
             cat_label = "Fashion & Apparel"
-        elif any(k in t_lower for k in ["sandwich", "kettle", "cooker", "pan", "fridge", "kitchen", "heater", "purifier", "wipro", "light", "string", "led", "hook", "hooks", "garbage", "detergent", "presto", "home", "desidiya", "daluci", "jialto"]):
+        elif any(k in t_lower for k in ["sandwich", "kettle", "cooker", "pan", "fridge", "kitchen", "heater", "purifier", "wipro", "light", "string", "led", "hook", "hooks", "garbage", "detergent", "presto", "home", "desidiya", "daluci", "jialto", "bottle", "container", "mop"]):
             cat = "kitchen"
             cat_label = "Home & Living"
         else:

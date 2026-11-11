@@ -81,7 +81,7 @@ jobs:
           git config --global user.name "Autonomous Shorts Bot"
           git config --global user.email "bot@dealcircuit.daily"
           git add data/history.json data/tagging_tracker.csv data/tagging_tracker.md web/data/deals.json web/sitemap.xml
-          git commit -m "Auto-update deal history & tracker [skip ci]" || echo "No changes to commit"
+          git commit -m "Auto-update deal history & tracker" || echo "No changes to commit"
           git pull --rebase origin main || true
           git push || echo "Push skipped, will sync next run"
 

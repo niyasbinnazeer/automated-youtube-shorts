@@ -61,8 +61,8 @@ jobs:
         run: |
           git config --global user.name "DealCircuit Telegram Bot"
           git config --global user.email "bot@dealcircuit.daily"
-          git add data/telegram_history.json web/data/deals.json
-          git commit -m "chore: record broadcasted telegram deals & sync web catalog [skip ci]" || echo "No changes to commit"
+          git add data/telegram_history.json web/data/deals.json web/sitemap.xml
+          git commit -m "chore: record broadcasted telegram deals & sync web catalog" || echo "No changes to commit"
           git pull --rebase origin main || true
           git push || echo "Push skipped, will sync next run"
 

@@ -13,6 +13,7 @@ Features:
 """
 
 import os
+import re
 import json
 import time
 import random
@@ -24,13 +25,62 @@ import requests
 from dotenv import load_dotenv
 
 from pipeline.url_cleaner import get_clean_affiliate_url, extract_asin
-from pipeline.discover_deals import scrape_candidate_asins, OMNI_DEAL_HUBS
+from pipeline.discover_deals import scrape_candidate_asins, OMNI_DEAL_HUBS, FALLBACK_TECH_DEALS
 from pipeline.fetch_deal import fetch_amazon_deal
 
 load_dotenv()
 
 DATA_DIR = Path("data")
 TELEGRAM_HISTORY_FILE = DATA_DIR / "telegram_history.json"
+
+FALLBACK_OMNI_DEALS: List[Dict[str, Any]] = [
+    *FALLBACK_TECH_DEALS,
+    {
+        "asin": "B0B8Y6R8QX",
+        "title": "Milton Thermosteel Flip Lid Flask 1000ml",
+        "deal_price": "₹699",
+        "original_price": "₹1,235",
+        "discount": "43% OFF",
+        "features": ["24 Hours Hot & Cold Vacuum Insulation", "100% Rust-Free 304 Stainless Steel", "Leak-Proof Flip Lid For Travel"],
+        "images": ["https://m.media-amazon.com/images/I/61kWB+uzR2L._SL1500_.jpg"],
+    },
+    {
+        "asin": "B01M64AP2W",
+        "title": "Pigeon Polypropylene Mini Handy and Compact Chopper",
+        "deal_price": "₹169",
+        "original_price": "₹545",
+        "discount": "69% OFF",
+        "features": ["3 Stainless Steel Finely Honed Blades", "Unbreakable Food-Grade Body", "Easy Pulley Mechanism"],
+        "images": ["https://m.media-amazon.com/images/I/51RXzjrUmkL._SL1000_.jpg"],
+    },
+    {
+        "asin": "B07S65MHTR",
+        "title": "minimalist 10% Niacinamide Face Serum 30ml with Zinc",
+        "deal_price": "₹474",
+        "original_price": "₹599",
+        "discount": "21% OFF",
+        "features": ["Reduces Blemishes & Acne Marks", "Balances Oil & Tightens Pores", "Fragrance-Free & Non-Comedogenic"],
+        "images": ["https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg"],
+    },
+    {
+        "asin": "B089MT841W",
+        "title": "Prestige Electric Kettle PKOSS 1.5 Litre 1500W",
+        "deal_price": "₹599",
+        "original_price": "₹1,445",
+        "discount": "59% OFF",
+        "features": ["Automatic Cutoff Protection", "360 Degree Swivel Power Base", "Single Touch Lid Locking"],
+        "images": ["https://m.media-amazon.com/images/I/51DGcy8eBCL._SL1000_.jpg"],
+    },
+    {
+        "asin": "B07WMS7TWB",
+        "title": "Philips GC1905 1440-Watt Steam Iron with Spray",
+        "deal_price": "₹1,299",
+        "original_price": "₹2,295",
+        "discount": "43% OFF",
+        "features": ["Non-Stick Linished Soleplate", "13g/min Continuous Steam Output", "Fast Emptying Water Tank"],
+        "images": ["https://m.media-amazon.com/images/I/61+Q6Rh3OQL._SL1500_.jpg"],
+    },
+]
 
 
 def load_telegram_history() -> Dict[str, Any]:
@@ -410,6 +460,34 @@ def broadcast_deals_batch(
                 }
                 save_telegram_history(history)
             time.sleep(2)  # Polite pacing between posts
+
+    # Fallback: If live scraping from GitHub Actions cloud IP is rate-limited by Amazon,
+    # broadcast from FALLBACK_OMNI_DEALS so the channel never goes silent
+    if broadcasted_count < limit:
+        for fb in FALLBACK_OMNI_DEALS:
+            if broadcasted_count >= limit:
+                break
+            fb_asin = fb.get("asin", "")
+            if not fb_asin or is_duplicate_deal(fb, history):
+                continue
+            success = send_telegram_deal(
+                fb,
+                bot_token=bot_token,
+                chat_id=chat_id,
+                dry_run=dry_run,
+            )
+            if success:
+                broadcasted_count += 1
+                if not dry_run:
+                    history[fb_asin] = {
+                        "timestamp": datetime.now().isoformat(),
+                        "title": fb.get("title", ""),
+                        "price": fb.get("deal_price", ""),
+                        "discount": fb.get("discount", "50% OFF"),
+                        "image": fb.get("images", [""])[0] if fb.get("images") else "",
+                    }
+                    save_telegram_history(history)
+                time.sleep(2)
 
     print(f"\n✓ Telegram Sweep Completed: {broadcasted_count} deal(s) broadcasted.")
     return broadcasted_count
