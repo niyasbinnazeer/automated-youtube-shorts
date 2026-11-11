@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-11T11:22:27.515647",
+  "updated_at": "2026-11-11T16:26:16.773299",
   "stats": {
-    "total_deals": 36,
-    "active_deals": 36,
-    "expired_deals": 0,
-    "avg_discount": "61%",
+    "total_deals": 37,
+    "active_deals": 4,
+    "expired_deals": 33,
+    "avg_discount": "62%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0H3KZ4VQR",
+      "title": "Pikkme Flip Cover for Motorola Moto G37",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹199",
+      "deal_price_num": 199,
+      "original_price": "₹990",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://m.media-amazon.com/images/I/71tm+onvK+L.jpg",
+      "url": "https://amazon.in/dp/B0H3KZ4VQR?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-11T16:26:14.547317",
+      "verified_at": "2026-11-11T16:26:16.773299"
+    },
+    {
       "asin": "B098NS6PVG",
       "title": "Ambrane Unbreakable 3A Fast Charging 1.5m Braided",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-11T21:45:14.874287"
+      "posted_at": "2026-11-11T21:45:14.874287",
+      "verified_at": "2026-11-11T16:26:16.773299"
     },
     {
       "asin": "B0D2R2MXXJ",
@@ -104,55 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T21:45:09.540448"
-    },
-    {
-      "asin": "AJ_LEVIS_SLIM_JEANS",
-      "title": "Levi's Men 511 Slim Fit Mid-Rise Clean Jeans",
-      "store": "Ajio",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹1,449",
-      "deal_price_num": 1449,
-      "original_price": "₹3,999",
-      "discount": "63% OFF",
-      "discount_num": 63,
-      "image": "https://levi.in/cdn/shop/files/A70870036_02_StyleShot.jpg?width=800",
-      "url": "https://ajiio.in/FvcIG29",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Ajio Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-11T11:22:27.515149"
-    },
-    {
-      "asin": "MY_PUMA_SMASH",
-      "title": "Puma Smashic Comfort Casual Sneakers",
-      "store": "Myntra",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹1,599",
-      "deal_price_num": 1599,
-      "original_price": "₹4,499",
-      "discount": "64% OFF",
-      "discount_num": 64,
-      "image": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/394371/01/sv01/fnd/IND/fmt/png/Smashic-Comfort-Casual-Sneakers",
-      "url": "https://myntr.it/9j8gqBn",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Myntra Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-11T11:22:27.515169"
+      "posted_at": "2026-11-11T21:45:09.540448",
+      "verified_at": "2026-11-11T16:26:16.773299"
     },
     {
       "asin": "FK_NOISE_ICON_BUZZ",
@@ -176,7 +155,59 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T11:22:27.515183"
+      "posted_at": "2026-11-11T16:26:16.628681"
+    },
+    {
+      "asin": "AJ_LEVIS_SLIM_JEANS",
+      "title": "Levi's Men 511 Slim Fit Mid-Rise Clean Jeans",
+      "store": "Ajio",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹1,449",
+      "deal_price_num": 1449,
+      "original_price": "₹3,999",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://levi.in/cdn/shop/files/A70870036_02_StyleShot.jpg?width=800",
+      "url": "https://ajiio.in/FvcIG29",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Ajio Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-11T16:26:16.628659",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-11T16:26:16.773299"
+    },
+    {
+      "asin": "MY_PUMA_SMASH",
+      "title": "Puma Smashic Comfort Casual Sneakers",
+      "store": "Myntra",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹1,599",
+      "deal_price_num": 1599,
+      "original_price": "₹4,499",
+      "discount": "64% OFF",
+      "discount_num": 64,
+      "image": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/394371/01/sv01/fnd/IND/fmt/png/Smashic-Comfort-Casual-Sneakers",
+      "url": "https://myntr.it/9j8gqBn",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Myntra Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-11T16:26:16.628673",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-11T16:26:16.773299"
     },
     {
       "asin": "FL_1794217867",
@@ -199,8 +230,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T15:21:07.925985"
+      "expired": true,
+      "posted_at": "2026-11-09T15:21:07.925985",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0H1WY1D37",
@@ -223,8 +255,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-09T14:47:54.381878"
+      "expired": true,
+      "posted_at": "2026-11-09T14:47:54.381878",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B082BHK4D7",
@@ -247,8 +280,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T14:20:05.220075"
+      "expired": true,
+      "posted_at": "2026-11-09T14:20:05.220075",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0BSRX7P6F",
@@ -271,8 +305,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T14:03:54.740084"
+      "expired": true,
+      "posted_at": "2026-11-09T14:03:54.740084",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B09HM2SRTH",
@@ -295,8 +330,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T13:50:25.902887"
+      "expired": true,
+      "posted_at": "2026-11-09T13:50:25.902887",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0821PN8L4",
@@ -319,8 +355,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-09T13:30:46.602326"
+      "expired": true,
+      "posted_at": "2026-11-09T13:30:46.602326",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0CV7J49TQ",
@@ -343,8 +380,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-09T13:16:36.479595"
+      "expired": true,
+      "posted_at": "2026-11-09T13:16:36.479595",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0F38C7391",
@@ -367,8 +405,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T07:56:35.565206"
+      "expired": true,
+      "posted_at": "2026-11-09T07:56:35.565206",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DJ7VFKRN",
@@ -391,8 +430,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T13:01:27.600919"
+      "expired": true,
+      "posted_at": "2026-11-09T13:01:27.600919",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0G2B2QVLL",
@@ -415,8 +455,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-09T12:45:46.125663"
+      "expired": true,
+      "posted_at": "2026-11-09T12:45:46.125663",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0D8PQQQ6G",
@@ -439,8 +480,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T12:30:24.921312"
+      "expired": true,
+      "posted_at": "2026-11-09T12:30:24.921312",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0BBFCG66M",
@@ -463,8 +505,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T12:14:19.088943"
+      "expired": true,
+      "posted_at": "2026-11-09T12:14:19.088943",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08M4T5FJG",
@@ -487,8 +530,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-09T11:59:34.107806"
+      "expired": true,
+      "posted_at": "2026-11-09T11:59:34.107806",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B07533TMV9",
@@ -511,8 +555,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T11:41:31.785320"
+      "expired": true,
+      "posted_at": "2026-11-09T11:41:31.785320",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B07BFNG2XM",
@@ -535,8 +580,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-09T11:25:14.792044"
+      "expired": true,
+      "posted_at": "2026-11-09T11:25:14.792044",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B09G33GLP8",
@@ -559,8 +605,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-09T02:01:09.306073"
+      "expired": true,
+      "posted_at": "2026-11-09T02:01:09.306073",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08FW1GJ4F",
@@ -583,8 +630,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-08T20:51:24.203196"
+      "expired": true,
+      "posted_at": "2026-11-08T20:51:24.203196",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0B6Y3FNV7",
@@ -607,8 +655,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-08T20:32:02.628139"
+      "expired": true,
+      "posted_at": "2026-11-08T20:32:02.628139",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B01LNA2MQK",
@@ -631,8 +680,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T19:46:07.921368"
+      "expired": true,
+      "posted_at": "2026-11-08T19:46:07.921368",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B07VKM2HR5",
@@ -655,8 +705,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-08T19:33:39.252719"
+      "expired": true,
+      "posted_at": "2026-11-08T19:33:39.252719",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08C5GFQYF",
@@ -679,8 +730,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T19:20:08.912919"
+      "expired": true,
+      "posted_at": "2026-11-08T19:20:08.912919",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08M4QF7V9",
@@ -703,8 +755,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T17:58:26.591296"
+      "expired": true,
+      "posted_at": "2026-11-08T17:58:26.591296",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B000LQUA6M",
@@ -727,8 +780,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-08T17:46:57.648873"
+      "expired": true,
+      "posted_at": "2026-11-08T17:46:57.648873",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B09S6M7JQJ",
@@ -751,8 +805,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-08T17:14:29.262741"
+      "expired": true,
+      "posted_at": "2026-11-08T17:14:29.262741",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08C2GNX2H",
@@ -775,8 +830,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T16:46:25.011659"
+      "expired": true,
+      "posted_at": "2026-11-08T16:46:25.011659",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B006QHB88O",
@@ -799,8 +855,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-08T10:30:23.831921"
+      "expired": true,
+      "posted_at": "2026-11-08T10:30:23.831921",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0192UNUGO",
@@ -823,8 +880,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T15:52:36.938824"
+      "expired": true,
+      "posted_at": "2026-11-08T15:52:36.938824",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08LPB2958",
@@ -847,8 +905,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T14:43:26.255931"
+      "expired": true,
+      "posted_at": "2026-11-08T14:43:26.255931",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0G48KWP3C",
@@ -871,8 +930,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-08T14:32:09.106371"
+      "expired": true,
+      "posted_at": "2026-11-08T14:32:09.106371",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0F7Y54PJX",
@@ -895,8 +955,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T14:27:01.304921"
+      "expired": true,
+      "posted_at": "2026-11-08T14:27:01.304921",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DDHM6D3L",
@@ -919,8 +980,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-08T14:26:55.443359"
+      "expired": true,
+      "posted_at": "2026-11-08T14:26:55.443359",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     }
   ]
 }
