@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-12T16:31:49.336933",
+  "updated_at": "2026-11-12T19:22:10.083443",
   "stats": {
-    "total_deals": 40,
-    "active_deals": 6,
+    "total_deals": 41,
+    "active_deals": 7,
     "expired_deals": 34,
-    "avg_discount": "64%",
+    "avg_discount": "60%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,12 +59,37 @@
   ],
   "deals": [
     {
+      "asin": "B0C1S894S3",
+      "title": "Wakefit 100% Waterproof Premium Terry Cotton Mattress",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹894",
+      "deal_price_num": 894,
+      "original_price": "₹1,410",
+      "discount": "37% OFF",
+      "discount_num": 37,
+      "image": "https://m.media-amazon.com/images/I/61sRf7oDELL.jpg",
+      "url": "https://amazon.in/dp/B0C1S894S3?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-12T19:22:07.744764",
+      "verified_at": "2026-11-12T19:22:10.083443"
+    },
+    {
       "asin": "B0DSHZLRQB",
       "title": "Ant Esports Prism Mouse Pad with Anti-fray",
       "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹119",
+      "deal_price": "₹129",
       "deal_price_num": 119,
       "original_price": "₹490",
       "discount": "76% OFF",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-12T11:50:55.342807"
+      "posted_at": "2026-11-12T11:50:55.342807",
+      "verified_at": "2026-11-12T19:22:10.083443"
     },
     {
       "asin": "B008FWZ5MS",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-12T03:31:13.476120"
+      "posted_at": "2026-11-12T03:31:13.476120",
+      "verified_at": "2026-11-12T19:22:10.083443"
     },
     {
       "asin": "B0BYTC95RD",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T22:54:07.287192"
+      "posted_at": "2026-11-11T22:54:07.287192",
+      "verified_at": "2026-11-12T19:22:10.083443"
     },
     {
       "asin": "B0H3KZ4VQR",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T16:26:14.547317"
+      "posted_at": "2026-11-11T16:26:14.547317",
+      "verified_at": "2026-11-12T19:22:10.083443"
     },
     {
       "asin": "B098NS6PVG",
@@ -224,7 +253,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T16:31:49.336585",
+      "posted_at": "2026-11-12T19:22:09.954935",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -250,7 +279,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T16:31:49.336596",
+      "posted_at": "2026-11-12T19:22:09.954946",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -276,7 +305,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T16:31:49.336603",
+      "posted_at": "2026-11-12T19:22:09.954953",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
