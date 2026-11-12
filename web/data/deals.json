@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-12T03:31:15.700558",
+  "updated_at": "2026-11-12T11:43:29.566625",
   "stats": {
     "total_deals": 39,
     "active_deals": 5,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-12T03:31:13.476120",
-      "verified_at": "2026-11-12T03:31:15.700558"
+      "posted_at": "2026-11-12T03:31:13.476120"
     },
     {
       "asin": "B0BYTC95RD",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T22:54:07.287192",
-      "verified_at": "2026-11-12T03:31:15.700558"
+      "posted_at": "2026-11-11T22:54:07.287192"
     },
     {
       "asin": "B0H3KZ4VQR",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T16:26:14.547317",
-      "verified_at": "2026-11-12T03:31:15.700558"
+      "posted_at": "2026-11-11T16:26:14.547317"
     },
     {
       "asin": "B098NS6PVG",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-11T21:45:14.874287",
-      "verified_at": "2026-11-12T03:31:15.700558"
+      "posted_at": "2026-11-11T21:45:14.874287"
     },
     {
       "asin": "B0D2R2MXXJ",
@@ -180,8 +176,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T21:45:09.540448",
-      "verified_at": "2026-11-12T03:31:15.700558"
+      "posted_at": "2026-11-11T21:45:09.540448"
     },
     {
       "asin": "AJ_LEVIS_SLIM_JEANS",
@@ -205,7 +200,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T03:31:15.562375",
+      "posted_at": "2026-11-12T11:43:29.566276",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -231,7 +226,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T03:31:15.562392",
+      "posted_at": "2026-11-12T11:43:29.566287",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -257,7 +252,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T03:31:15.562403",
+      "posted_at": "2026-11-12T11:43:29.566294",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
