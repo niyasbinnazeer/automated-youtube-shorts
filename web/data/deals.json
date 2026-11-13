@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-13T20:46:25.299260",
+  "updated_at": "2026-11-13T21:38:07.541357",
   "stats": {
-    "total_deals": 44,
+    "total_deals": 45,
     "active_deals": 10,
-    "expired_deals": 34,
-    "avg_discount": "61%",
+    "expired_deals": 35,
+    "avg_discount": "63%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0DSFTRX77",
+      "title": "Samsung Galaxy 45W Travel Adaptor",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹840",
+      "deal_price_num": 840,
+      "original_price": "₹3,500",
+      "discount": "76% OFF",
+      "discount_num": 76,
+      "image": "https://m.media-amazon.com/images/I/61bB+v8qJqL.jpg",
+      "url": "https://amazon.in/dp/B0DSFTRX77?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-13T21:38:05.351889",
+      "verified_at": "2026-11-13T21:38:07.541357"
+    },
+    {
       "asin": "B083C6XMKQ",
       "title": "Aliston Atom Kitchen Weight Machine 6 Months",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-13T15:33:39.962207"
+      "posted_at": "2026-11-13T15:33:39.962207",
+      "verified_at": "2026-11-13T21:38:07.541357"
     },
     {
       "asin": "B07WMS7TWB",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-13T07:18:23.635308"
+      "posted_at": "2026-11-13T07:18:23.635308",
+      "verified_at": "2026-11-13T21:38:07.541357"
     },
     {
       "asin": "B0CR6JQT6F",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-13T00:37:20.719305"
+      "posted_at": "2026-11-13T00:37:20.719305",
+      "verified_at": "2026-11-13T21:38:07.541357"
     },
     {
       "asin": "B0C1S894S3",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-12T19:22:07.744764"
+      "posted_at": "2026-11-12T19:22:07.744764",
+      "verified_at": "2026-11-13T21:38:07.541357"
     },
     {
       "asin": "B0DSHZLRQB",
@@ -227,30 +256,6 @@
       "posted_at": "2026-11-11T22:54:07.287192"
     },
     {
-      "asin": "B0H3KZ4VQR",
-      "title": "Pikkme Flip Cover for Motorola Moto G37",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹199",
-      "deal_price_num": 199,
-      "original_price": "₹990",
-      "discount": "80% OFF",
-      "discount_num": 80,
-      "image": "https://m.media-amazon.com/images/I/71tm+onvK+L.jpg",
-      "url": "https://amazon.in/dp/B0H3KZ4VQR?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-11T16:26:14.547317"
-    },
-    {
       "asin": "B098NS6PVG",
       "title": "Ambrane Unbreakable 3A Fast Charging 1.5m Braided",
       "store": "Amazon India",
@@ -299,6 +304,31 @@
       "posted_at": "2026-11-11T21:45:09.540448"
     },
     {
+      "asin": "B0H3KZ4VQR",
+      "title": "Pikkme Flip Cover for Motorola Moto G37",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹199",
+      "deal_price_num": 199,
+      "original_price": "₹990",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://m.media-amazon.com/images/I/71tm+onvK+L.jpg",
+      "url": "https://amazon.in/dp/B0H3KZ4VQR?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-11T16:26:14.547317",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
+    },
+    {
       "asin": "AJ_LEVIS_SLIM_JEANS",
       "title": "Levi's Men 511 Slim Fit Mid-Rise Clean Jeans",
       "store": "Ajio",
@@ -320,7 +350,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-13T20:46:25.298792",
+      "posted_at": "2026-11-13T21:38:07.430166",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -346,7 +376,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-13T20:46:25.298807",
+      "posted_at": "2026-11-13T21:38:07.430176",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -372,7 +402,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-13T20:46:25.298815",
+      "posted_at": "2026-11-13T21:38:07.430181",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
