@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-12T21:18:56.566698",
+  "updated_at": "2026-11-13T00:37:23.056232",
   "stats": {
-    "total_deals": 41,
-    "active_deals": 7,
+    "total_deals": 42,
+    "active_deals": 8,
     "expired_deals": 34,
-    "avg_discount": "60%",
+    "avg_discount": "62%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0CR6JQT6F",
+      "title": "Portronics Konnect X USB to Type C",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹150",
+      "deal_price_num": 150,
+      "original_price": "₹600",
+      "discount": "75% OFF",
+      "discount_num": 75,
+      "image": "https://m.media-amazon.com/images/I/71lJnttqcML.jpg",
+      "url": "https://amazon.in/dp/B0CR6JQT6F?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-13T00:37:20.719305",
+      "verified_at": "2026-11-13T00:37:23.056232"
+    },
+    {
       "asin": "B0C1S894S3",
       "title": "Wakefit 100% Waterproof Premium Terry Cotton Mattress",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-12T19:22:07.744764"
+      "posted_at": "2026-11-12T19:22:07.744764",
+      "verified_at": "2026-11-13T00:37:23.056232"
     },
     {
       "asin": "B0DSHZLRQB",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-12T11:50:55.342807"
+      "posted_at": "2026-11-12T11:50:55.342807",
+      "verified_at": "2026-11-13T00:37:23.056232"
     },
     {
       "asin": "B008FWZ5MS",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-12T03:31:13.476120"
+      "posted_at": "2026-11-12T03:31:13.476120",
+      "verified_at": "2026-11-13T00:37:23.056232"
     },
     {
       "asin": "B0BYTC95RD",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-11T22:54:07.287192"
+      "posted_at": "2026-11-11T22:54:07.287192",
+      "verified_at": "2026-11-13T00:37:23.056232"
     },
     {
       "asin": "B0H3KZ4VQR",
@@ -248,7 +277,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T21:18:56.566197",
+      "posted_at": "2026-11-13T00:37:22.833196",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -274,7 +303,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T21:18:56.566212",
+      "posted_at": "2026-11-13T00:37:22.833210",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -300,7 +329,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-12T21:18:56.566221",
+      "posted_at": "2026-11-13T00:37:22.833218",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
