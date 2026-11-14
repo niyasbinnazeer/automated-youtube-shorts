@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-14T15:15:00.456420",
+  "updated_at": "2026-11-14T19:57:26.569096",
   "stats": {
-    "total_deals": 48,
+    "total_deals": 49,
     "active_deals": 8,
-    "expired_deals": 40,
-    "avg_discount": "69%",
+    "expired_deals": 41,
+    "avg_discount": "70%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B08LHTJTBB",
+      "title": "Dyazo 6 Angles Adjustable Aluminum Ergonomic Foldable",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹349",
+      "deal_price_num": 349,
+      "original_price": "₹2,050",
+      "discount": "83% OFF",
+      "discount_num": 83,
+      "image": "https://m.media-amazon.com/images/I/61kBmC8NfGL.jpg",
+      "url": "https://amazon.in/dp/B08LHTJTBB?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-14T19:57:24.342182",
+      "verified_at": "2026-11-14T19:57:26.569096"
+    },
+    {
       "asin": "B0FRFXX2C3",
       "title": "KLOSIA Women's Rayon Printed Anarkali Kurta",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T15:14:58.288989",
-      "verified_at": "2026-11-14T15:15:00.456420"
+      "verified_at": "2026-11-14T19:57:26.569096"
     },
     {
       "asin": "B0DFCGB2D6",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T08:21:48.424917",
-      "verified_at": "2026-11-14T15:15:00.456420"
+      "verified_at": "2026-11-14T19:57:26.569096"
     },
     {
       "asin": "B07XCM6T4N",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T01:47:20.349688",
-      "verified_at": "2026-11-14T15:15:00.456420"
+      "verified_at": "2026-11-14T19:57:26.569096"
     },
     {
       "asin": "B0DSFTRX77",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-13T21:38:05.351889",
-      "verified_at": "2026-11-14T15:15:00.456420"
+      "verified_at": "2026-11-14T19:57:26.569096"
     },
     {
       "asin": "B083C6XMKQ",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-13T15:33:39.962207",
-      "verified_at": "2026-11-14T15:15:00.456420"
+      "posted_at": "2026-11-13T15:33:39.962207"
     },
     {
       "asin": "B07WMS7TWB",
@@ -252,8 +276,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-12T19:22:07.744764"
+      "expired": true,
+      "posted_at": "2026-11-12T19:22:07.744764",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DSHZLRQB",
@@ -427,7 +452,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T15:15:00.354222",
+      "posted_at": "2026-11-14T19:57:26.432729",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -453,7 +478,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T15:15:00.354231",
+      "posted_at": "2026-11-14T19:57:26.432740",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -479,7 +504,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T15:15:00.354238",
+      "posted_at": "2026-11-14T19:57:26.432746",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
