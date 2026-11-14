@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-13T21:38:07.541357",
+  "updated_at": "2026-11-14T01:47:22.665315",
   "stats": {
-    "total_deals": 45,
-    "active_deals": 10,
-    "expired_deals": 35,
+    "total_deals": 46,
+    "active_deals": 8,
+    "expired_deals": 38,
     "avg_discount": "63%",
     "coupons_active": 4
   },
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B07XCM6T4N",
+      "title": "STRIFF Adjustable Laptop Tabletop Stand Patented Riser",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹240",
+      "deal_price_num": 240,
+      "original_price": "₹1,500",
+      "discount": "84% OFF",
+      "discount_num": 84,
+      "image": "https://m.media-amazon.com/images/I/71Zf9uUp+GL.jpg",
+      "url": "https://amazon.in/dp/B07XCM6T4N?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-14T01:47:20.349688",
+      "verified_at": "2026-11-14T01:47:22.665315"
+    },
+    {
       "asin": "B0DSFTRX77",
       "title": "Samsung Galaxy 45W Travel Adaptor",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-13T21:38:05.351889",
-      "verified_at": "2026-11-13T21:38:07.541357"
+      "verified_at": "2026-11-14T01:47:22.665315"
     },
     {
       "asin": "B083C6XMKQ",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-13T15:33:39.962207",
-      "verified_at": "2026-11-13T21:38:07.541357"
+      "verified_at": "2026-11-14T01:47:22.665315"
     },
     {
       "asin": "B07WMS7TWB",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-13T07:18:23.635308",
-      "verified_at": "2026-11-13T21:38:07.541357"
+      "verified_at": "2026-11-14T01:47:22.665315"
     },
     {
       "asin": "B0CR6JQT6F",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-13T00:37:20.719305",
-      "verified_at": "2026-11-13T21:38:07.541357"
+      "verified_at": "2026-11-14T01:47:22.665315"
     },
     {
       "asin": "B0C1S894S3",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-12T19:22:07.744764",
-      "verified_at": "2026-11-13T21:38:07.541357"
+      "posted_at": "2026-11-12T19:22:07.744764"
     },
     {
       "asin": "B0DSHZLRQB",
@@ -252,8 +276,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-11T22:54:07.287192"
+      "expired": true,
+      "posted_at": "2026-11-11T22:54:07.287192",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B098NS6PVG",
@@ -276,8 +301,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-11T21:45:14.874287"
+      "expired": true,
+      "posted_at": "2026-11-11T21:45:14.874287",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0D2R2MXXJ",
@@ -300,8 +326,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-11T21:45:09.540448"
+      "expired": true,
+      "posted_at": "2026-11-11T21:45:09.540448",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0H3KZ4VQR",
@@ -350,7 +377,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-13T21:38:07.430166",
+      "posted_at": "2026-11-14T01:47:22.441260",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -376,7 +403,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-13T21:38:07.430176",
+      "posted_at": "2026-11-14T01:47:22.441274",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -402,7 +429,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-13T21:38:07.430181",
+      "posted_at": "2026-11-14T01:47:22.441282",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
