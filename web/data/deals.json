@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-14T14:43:37.112790",
+  "updated_at": "2026-11-14T15:15:00.456420",
   "stats": {
-    "total_deals": 47,
+    "total_deals": 48,
     "active_deals": 8,
-    "expired_deals": 39,
+    "expired_deals": 40,
     "avg_discount": "69%",
     "coupons_active": 4
   },
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0FRFXX2C3",
+      "title": "KLOSIA Women's Rayon Printed Anarkali Kurta",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹799",
+      "deal_price_num": 799,
+      "original_price": "₹2,950",
+      "discount": "73% OFF",
+      "discount_num": 73,
+      "image": "https://m.media-amazon.com/images/I/51JtGs04X7L.jpg",
+      "url": "https://amazon.in/dp/B0FRFXX2C3?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-14T15:14:58.288989",
+      "verified_at": "2026-11-14T15:15:00.456420"
+    },
+    {
       "asin": "B0DFCGB2D6",
       "title": "APFEN 27W Type C to Lightning Cable",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-14T08:21:48.424917"
+      "posted_at": "2026-11-14T08:21:48.424917",
+      "verified_at": "2026-11-14T15:15:00.456420"
     },
     {
       "asin": "B07XCM6T4N",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-14T01:47:20.349688"
+      "posted_at": "2026-11-14T01:47:20.349688",
+      "verified_at": "2026-11-14T15:15:00.456420"
     },
     {
       "asin": "B0DSFTRX77",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-13T21:38:05.351889"
+      "posted_at": "2026-11-13T21:38:05.351889",
+      "verified_at": "2026-11-14T15:15:00.456420"
     },
     {
       "asin": "B083C6XMKQ",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-13T15:33:39.962207"
+      "posted_at": "2026-11-13T15:33:39.962207",
+      "verified_at": "2026-11-14T15:15:00.456420"
     },
     {
       "asin": "B07WMS7TWB",
@@ -247,8 +276,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-12T11:50:55.342807"
+      "expired": true,
+      "posted_at": "2026-11-12T11:50:55.342807",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B008FWZ5MS",
@@ -397,7 +427,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T14:43:37.112316",
+      "posted_at": "2026-11-14T15:15:00.354222",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -423,7 +453,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T14:43:37.112330",
+      "posted_at": "2026-11-14T15:15:00.354231",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -449,7 +479,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T14:43:37.112338",
+      "posted_at": "2026-11-14T15:15:00.354238",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
