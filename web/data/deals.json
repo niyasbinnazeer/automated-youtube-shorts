@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-15T17:31:02.428874",
+  "updated_at": "2026-11-15T22:05:46.441807",
   "stats": {
-    "total_deals": 53,
+    "total_deals": 54,
     "active_deals": 9,
-    "expired_deals": 44,
-    "avg_discount": "73%",
+    "expired_deals": 45,
+    "avg_discount": "75%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0H74D986X",
+      "title": "DOCTOR HEALTH SUPER SOFT Women’s Orthopedic Soft",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹598",
+      "deal_price_num": 598,
+      "original_price": "₹2,490",
+      "discount": "76% OFF",
+      "discount_num": 76,
+      "image": "https://m.media-amazon.com/images/I/71HJPMhPOTL.jpg",
+      "url": "https://amazon.in/dp/B0H74D986X?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-15T22:05:44.193599",
+      "verified_at": "2026-11-15T22:05:46.441807"
+    },
+    {
       "asin": "B097JJ2CK6",
       "title": "Safari Omega spacious/large laptop backpack with Raincover",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T17:31:00.219088",
-      "verified_at": "2026-11-15T17:31:02.428874"
+      "verified_at": "2026-11-15T22:05:46.441807"
     },
     {
       "asin": "B01DGVKBC6",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-15T10:46:09.420624",
-      "verified_at": "2026-11-15T17:31:02.428874"
+      "verified_at": "2026-11-15T22:05:46.441807"
     },
     {
       "asin": "B0GX9G9SR9",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T03:04:58.577051",
-      "verified_at": "2026-11-15T17:31:02.428874"
+      "verified_at": "2026-11-15T22:05:46.441807"
     },
     {
       "asin": "B0D78XSMSM",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T23:36:54.713203",
-      "verified_at": "2026-11-15T17:31:02.428874"
+      "verified_at": "2026-11-15T22:05:46.441807"
     },
     {
       "asin": "B08LHTJTBB",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-14T19:57:24.342182",
-      "verified_at": "2026-11-15T17:31:02.428874"
+      "posted_at": "2026-11-14T19:57:24.342182"
     },
     {
       "asin": "B0FRFXX2C3",
@@ -276,8 +300,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-13T21:38:05.351889"
+      "expired": true,
+      "posted_at": "2026-11-13T21:38:05.351889",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B083C6XMKQ",
@@ -551,7 +576,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T17:31:02.296602",
+      "posted_at": "2026-11-15T22:05:46.283784",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -577,7 +602,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T17:31:02.296613",
+      "posted_at": "2026-11-15T22:05:46.283794",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -603,7 +628,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T17:31:02.296619",
+      "posted_at": "2026-11-15T22:05:46.283800",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
