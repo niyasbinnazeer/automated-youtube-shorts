@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-15T10:46:11.637831",
+  "updated_at": "2026-11-15T17:31:02.428874",
   "stats": {
-    "total_deals": 52,
+    "total_deals": 53,
     "active_deals": 9,
-    "expired_deals": 43,
-    "avg_discount": "72%",
+    "expired_deals": 44,
+    "avg_discount": "73%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B097JJ2CK6",
+      "title": "Safari Omega spacious/large laptop backpack with Raincover",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹759",
+      "deal_price_num": 759,
+      "original_price": "₹3,450",
+      "discount": "78% OFF",
+      "discount_num": 78,
+      "image": "https://m.media-amazon.com/images/I/71maWXZscfL.jpg",
+      "url": "https://amazon.in/dp/B097JJ2CK6?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-15T17:31:00.219088",
+      "verified_at": "2026-11-15T17:31:02.428874"
+    },
+    {
       "asin": "B01DGVKBC6",
       "title": "FEDUS Cat6 Ethernet Cable",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-15T10:46:09.420624",
-      "verified_at": "2026-11-15T10:46:11.637831"
+      "verified_at": "2026-11-15T17:31:02.428874"
     },
     {
       "asin": "B0GX9G9SR9",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T03:04:58.577051",
-      "verified_at": "2026-11-15T10:46:11.637831"
+      "verified_at": "2026-11-15T17:31:02.428874"
     },
     {
       "asin": "B0D78XSMSM",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T23:36:54.713203",
-      "verified_at": "2026-11-15T10:46:11.637831"
+      "verified_at": "2026-11-15T17:31:02.428874"
     },
     {
       "asin": "B08LHTJTBB",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T19:57:24.342182",
-      "verified_at": "2026-11-15T10:46:11.637831"
+      "verified_at": "2026-11-15T17:31:02.428874"
     },
     {
       "asin": "B0FRFXX2C3",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-14T15:14:58.288989",
-      "verified_at": "2026-11-15T10:46:11.637831"
+      "posted_at": "2026-11-14T15:14:58.288989"
     },
     {
       "asin": "B0DFCGB2D6",
@@ -276,8 +300,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-13T15:33:39.962207"
+      "expired": true,
+      "posted_at": "2026-11-13T15:33:39.962207",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B07WMS7TWB",
@@ -526,7 +551,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T10:46:11.503990",
+      "posted_at": "2026-11-15T17:31:02.296602",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -552,7 +577,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T10:46:11.504022",
+      "posted_at": "2026-11-15T17:31:02.296613",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -578,7 +603,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T10:46:11.504029",
+      "posted_at": "2026-11-15T17:31:02.296619",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
