@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-14T23:36:56.936897",
+  "updated_at": "2026-11-15T03:05:00.772085",
   "stats": {
-    "total_deals": 50,
+    "total_deals": 51,
     "active_deals": 9,
-    "expired_deals": 41,
-    "avg_discount": "74%",
+    "expired_deals": 42,
+    "avg_discount": "75%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0GX9G9SR9",
+      "title": "Pikkme Flip Cover for Mi Redmi A7",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹199",
+      "deal_price_num": 199,
+      "original_price": "₹990",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://m.media-amazon.com/images/I/71NFuKuibdL.jpg",
+      "url": "https://amazon.in/dp/B0GX9G9SR9?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-15T03:04:58.577051",
+      "verified_at": "2026-11-15T03:05:00.772085"
+    },
+    {
       "asin": "B0D78XSMSM",
       "title": "pTron Bassbuds Astra in-Ear TWS Earbuds",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T23:36:54.713203",
-      "verified_at": "2026-11-14T23:36:56.936897"
+      "verified_at": "2026-11-15T03:05:00.772085"
     },
     {
       "asin": "B08LHTJTBB",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T19:57:24.342182",
-      "verified_at": "2026-11-14T23:36:56.936897"
+      "verified_at": "2026-11-15T03:05:00.772085"
     },
     {
       "asin": "B0FRFXX2C3",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T15:14:58.288989",
-      "verified_at": "2026-11-14T23:36:56.936897"
+      "verified_at": "2026-11-15T03:05:00.772085"
     },
     {
       "asin": "B0DFCGB2D6",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T08:21:48.424917",
-      "verified_at": "2026-11-14T23:36:56.936897"
+      "verified_at": "2026-11-15T03:05:00.772085"
     },
     {
       "asin": "B07XCM6T4N",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-14T01:47:20.349688",
-      "verified_at": "2026-11-14T23:36:56.936897"
+      "posted_at": "2026-11-14T01:47:20.349688"
     },
     {
       "asin": "B0DSFTRX77",
@@ -276,8 +300,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-13T00:37:20.719305"
+      "expired": true,
+      "posted_at": "2026-11-13T00:37:20.719305",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0C1S894S3",
@@ -476,7 +501,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T23:36:56.799724",
+      "posted_at": "2026-11-15T03:05:00.660832",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -502,7 +527,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T23:36:56.799735",
+      "posted_at": "2026-11-15T03:05:00.660841",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -528,7 +553,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-14T23:36:56.799741",
+      "posted_at": "2026-11-15T03:05:00.660847",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
