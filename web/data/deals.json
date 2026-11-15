@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-15T03:05:00.772085",
+  "updated_at": "2026-11-15T10:46:11.637831",
   "stats": {
-    "total_deals": 51,
+    "total_deals": 52,
     "active_deals": 9,
-    "expired_deals": 42,
-    "avg_discount": "75%",
+    "expired_deals": 43,
+    "avg_discount": "72%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B01DGVKBC6",
+      "title": "FEDUS Cat6 Ethernet Cable",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹289",
+      "deal_price_num": 289,
+      "original_price": "₹490",
+      "discount": "42% OFF",
+      "discount_num": 42,
+      "image": "https://m.media-amazon.com/images/I/81sGkqckhDL.jpg",
+      "url": "https://amazon.in/dp/B01DGVKBC6?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-15T10:46:09.420624",
+      "verified_at": "2026-11-15T10:46:11.637831"
+    },
+    {
       "asin": "B0GX9G9SR9",
       "title": "Pikkme Flip Cover for Mi Redmi A7",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T03:04:58.577051",
-      "verified_at": "2026-11-15T03:05:00.772085"
+      "verified_at": "2026-11-15T10:46:11.637831"
     },
     {
       "asin": "B0D78XSMSM",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T23:36:54.713203",
-      "verified_at": "2026-11-15T03:05:00.772085"
+      "verified_at": "2026-11-15T10:46:11.637831"
     },
     {
       "asin": "B08LHTJTBB",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T19:57:24.342182",
-      "verified_at": "2026-11-15T03:05:00.772085"
+      "verified_at": "2026-11-15T10:46:11.637831"
     },
     {
       "asin": "B0FRFXX2C3",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-14T15:14:58.288989",
-      "verified_at": "2026-11-15T03:05:00.772085"
+      "verified_at": "2026-11-15T10:46:11.637831"
     },
     {
       "asin": "B0DFCGB2D6",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-14T08:21:48.424917",
-      "verified_at": "2026-11-15T03:05:00.772085"
+      "posted_at": "2026-11-14T08:21:48.424917"
     },
     {
       "asin": "B07XCM6T4N",
@@ -276,8 +300,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-13T07:18:23.635308"
+      "expired": true,
+      "posted_at": "2026-11-13T07:18:23.635308",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0CR6JQT6F",
@@ -501,7 +526,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T03:05:00.660832",
+      "posted_at": "2026-11-15T10:46:11.503990",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -527,7 +552,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T03:05:00.660841",
+      "posted_at": "2026-11-15T10:46:11.504022",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -553,7 +578,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T03:05:00.660847",
+      "posted_at": "2026-11-15T10:46:11.504029",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
