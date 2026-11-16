@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-15T22:05:46.441807",
+  "updated_at": "2026-11-16T01:59:50.518952",
   "stats": {
-    "total_deals": 54,
+    "total_deals": 55,
     "active_deals": 9,
-    "expired_deals": 45,
-    "avg_discount": "75%",
+    "expired_deals": 46,
+    "avg_discount": "71%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0CNW8YPK4",
+      "title": "Ganesh Spark Gas Lighter for Kitchen Use",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹69",
+      "deal_price_num": 69,
+      "original_price": "₹100",
+      "discount": "32% OFF",
+      "discount_num": 32,
+      "image": "https://m.media-amazon.com/images/I/61A2OYtJ3OL.jpg",
+      "url": "https://amazon.in/dp/B0CNW8YPK4?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-16T01:59:48.199001",
+      "verified_at": "2026-11-16T01:59:50.518952"
+    },
+    {
       "asin": "B0H74D986X",
       "title": "DOCTOR HEALTH SUPER SOFT Women’s Orthopedic Soft",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T22:05:44.193599",
-      "verified_at": "2026-11-15T22:05:46.441807"
+      "verified_at": "2026-11-16T01:59:50.518952"
     },
     {
       "asin": "B097JJ2CK6",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T17:31:00.219088",
-      "verified_at": "2026-11-15T22:05:46.441807"
+      "verified_at": "2026-11-16T01:59:50.518952"
     },
     {
       "asin": "B01DGVKBC6",
@@ -131,7 +156,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-15T10:46:09.420624",
-      "verified_at": "2026-11-15T22:05:46.441807"
+      "verified_at": "2026-11-16T01:59:50.518952"
     },
     {
       "asin": "B0GX9G9SR9",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T03:04:58.577051",
-      "verified_at": "2026-11-15T22:05:46.441807"
+      "verified_at": "2026-11-16T01:59:50.518952"
     },
     {
       "asin": "B0D78XSMSM",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-14T23:36:54.713203",
-      "verified_at": "2026-11-15T22:05:46.441807"
+      "posted_at": "2026-11-14T23:36:54.713203"
     },
     {
       "asin": "B08LHTJTBB",
@@ -276,8 +300,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-14T01:47:20.349688"
+      "expired": true,
+      "posted_at": "2026-11-14T01:47:20.349688",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DSFTRX77",
@@ -576,7 +601,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T22:05:46.283784",
+      "posted_at": "2026-11-16T01:59:50.305024",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -602,7 +627,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T22:05:46.283794",
+      "posted_at": "2026-11-16T01:59:50.305038",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -628,7 +653,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-15T22:05:46.283800",
+      "posted_at": "2026-11-16T01:59:50.305046",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
