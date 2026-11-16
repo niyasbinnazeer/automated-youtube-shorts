@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-16T09:08:31.964008",
+  "updated_at": "2026-11-16T19:32:54.302620",
   "stats": {
-    "total_deals": 56,
+    "total_deals": 57,
     "active_deals": 9,
-    "expired_deals": 47,
-    "avg_discount": "67%",
+    "expired_deals": 48,
+    "avg_discount": "65%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B09BFV96TS",
+      "title": "Dyazo Water Resistant Laptop Sleeve/Laptop case/laptop cover",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹299",
+      "deal_price_num": 299,
+      "original_price": "₹990",
+      "discount": "70% OFF",
+      "discount_num": 70,
+      "image": "https://m.media-amazon.com/images/I/81R79IThsCL.jpg",
+      "url": "https://amazon.in/dp/B09BFV96TS?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-16T19:32:52.135320",
+      "verified_at": "2026-11-16T19:32:54.302620"
+    },
+    {
       "asin": "B0CQRNWJM2",
       "title": "ZEBRONICS Blanc Slim Wireless Mouse with Rechargeable",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-16T09:08:29.791512",
-      "verified_at": "2026-11-16T09:08:31.964008"
+      "verified_at": "2026-11-16T19:32:54.302620"
     },
     {
       "asin": "B0CNW8YPK4",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-16T01:59:48.199001",
-      "verified_at": "2026-11-16T09:08:31.964008"
+      "verified_at": "2026-11-16T19:32:54.302620"
     },
     {
       "asin": "B0H74D986X",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T22:05:44.193599",
-      "verified_at": "2026-11-16T09:08:31.964008"
+      "verified_at": "2026-11-16T19:32:54.302620"
     },
     {
       "asin": "B097JJ2CK6",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T17:31:00.219088",
-      "verified_at": "2026-11-16T09:08:31.964008"
+      "verified_at": "2026-11-16T19:32:54.302620"
     },
     {
       "asin": "B01DGVKBC6",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-15T10:46:09.420624",
-      "verified_at": "2026-11-16T09:08:31.964008"
+      "posted_at": "2026-11-15T10:46:09.420624"
     },
     {
       "asin": "B0GX9G9SR9",
@@ -276,8 +300,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-14T15:14:58.288989"
+      "expired": true,
+      "posted_at": "2026-11-14T15:14:58.288989",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DFCGB2D6",
@@ -626,7 +651,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-16T09:08:31.865003",
+      "posted_at": "2026-11-16T19:32:54.201890",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -652,7 +677,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-16T09:08:31.865012",
+      "posted_at": "2026-11-16T19:32:54.201898",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -678,7 +703,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-16T09:08:31.865016",
+      "posted_at": "2026-11-16T19:32:54.201903",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
