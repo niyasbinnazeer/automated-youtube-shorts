@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-17T19:50:20.468624",
+  "updated_at": "2026-11-17T22:01:11.421799",
   "stats": {
     "total_deals": 61,
     "active_deals": 7,
     "expired_deals": 54,
-    "avg_discount": "62%",
+    "avg_discount": "60%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-17T19:50:18.157271",
-      "verified_at": "2026-11-17T19:50:20.468624"
+      "posted_at": "2026-11-17T19:50:18.157271"
     },
     {
       "asin": "B0DWK2B887",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T11:08:49.522690",
-      "verified_at": "2026-11-17T19:50:20.468624"
+      "posted_at": "2026-11-17T11:08:49.522690"
     },
     {
       "asin": "B0CQJZD55X",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T02:37:59.224007",
-      "verified_at": "2026-11-17T19:50:20.468624"
+      "posted_at": "2026-11-17T02:37:59.224007"
     },
     {
       "asin": "B09BFV96TS",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-16T19:32:52.135320",
-      "verified_at": "2026-11-17T19:50:20.468624"
+      "posted_at": "2026-11-16T19:32:52.135320"
     },
     {
       "asin": "B0CQRNWJM2",
@@ -180,8 +176,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-16T09:08:29.791512",
-      "verified_at": "2026-11-17T19:50:20.468624"
+      "posted_at": "2026-11-16T09:08:29.791512"
     },
     {
       "asin": "B0CNW8YPK4",
@@ -232,31 +227,6 @@
       "posted_at": "2026-11-15T22:05:44.193599"
     },
     {
-      "asin": "B097JJ2CK6",
-      "title": "Safari Omega spacious/large laptop backpack with Raincover",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹759",
-      "deal_price_num": 759,
-      "original_price": "₹3,450",
-      "discount": "78% OFF",
-      "discount_num": 78,
-      "image": "https://m.media-amazon.com/images/I/71maWXZscfL.jpg",
-      "url": "https://amazon.in/dp/B097JJ2CK6?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-15T17:31:00.219088",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "MY_43352178",
       "title": "SnapUp Elite Bluetooth Calling Smart Watch",
       "store": "Myntra",
@@ -281,6 +251,31 @@
       "posted_at": "2026-11-17T08:44:38.214488",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-17T11:08:51.698622"
+    },
+    {
+      "asin": "B097JJ2CK6",
+      "title": "Safari Omega spacious/large laptop backpack with Raincover",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹759",
+      "deal_price_num": 759,
+      "original_price": "₹3,450",
+      "discount": "78% OFF",
+      "discount_num": 78,
+      "image": "https://m.media-amazon.com/images/I/71maWXZscfL.jpg",
+      "url": "https://amazon.in/dp/B097JJ2CK6?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-15T17:31:00.219088",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B01DGVKBC6",
@@ -754,7 +749,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T19:50:20.275651",
+      "posted_at": "2026-11-17T22:01:11.421429",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -780,7 +775,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T19:50:20.275664",
+      "posted_at": "2026-11-17T22:01:11.421440",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -806,7 +801,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T19:50:20.275671",
+      "posted_at": "2026-11-17T22:01:11.421446",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
