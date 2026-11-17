@@ -25,6 +25,22 @@
       "video_id": "EDbvmrWyO5U",
       "video_path": "output/longform_final.mp4",
       "published_at": "2026-11-17T09:07:11.373695"
+    },
+    {
+      "topic_id": "topic_02",
+      "theme": "Wireless Earbuds & Bass Audio Finds",
+      "max_price": 999,
+      "asins": [
+        "B0DB5RV1YQ",
+        "B0F7Y54PJX"
+      ],
+      "titles": [
+        "Samsung Original 45W Type-C Super Fast Charger",
+        "boAt Rockerz 113 Wireless Neckband"
+      ],
+      "video_id": "Y0sDjMnJbJQ",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-11-17T21:47:33.765138"
     }
   ]
 }
