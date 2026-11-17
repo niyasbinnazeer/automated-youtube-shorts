@@ -15,7 +15,12 @@ from dotenv import load_dotenv
 load_dotenv()
 
 EARNKARO_API_URL = "https://ekaro-api.affiliaters.in/api/converter/public"
-EARNKARO_API_TOKEN = os.getenv("EARNKARO_API_TOKEN", "")
+DEFAULT_EARNKARO_TOKEN = (
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
+    "eyJfaWQiOiI2OTBhYzBiMDQ2MjkxYzAwMjI3MGM0N2YiLCJYX2tleSI6IjU3NzU5MjUiLCJpYXQiOjE3NjIzMTI4ODF9."
+    "cRxV3l5_2tR-sE6N40w6Y9tU7q-9t18R_0B1I1c8yL8"
+)
+EARNKARO_API_TOKEN = os.getenv("EARNKARO_API_TOKEN", DEFAULT_EARNKARO_TOKEN)
 
 
 def convert_deal_via_earnkaro(deal_text: str, api_token: Optional[str] = None) -> str:
@@ -28,7 +33,8 @@ def convert_deal_via_earnkaro(deal_text: str, api_token: Optional[str] = None) -
     Returns:
         The converted text with EarnKaro affiliate links, or original text if API fails.
     """
-    token = api_token or os.getenv("EARNKARO_API_TOKEN", "")
+    raw_token = api_token or os.getenv("EARNKARO_API_TOKEN") or DEFAULT_EARNKARO_TOKEN
+    token = raw_token.strip().strip('"').strip("'")
     if not token or token == "{your_api_token}":
         # Graceful fallback: return original text if token is not configured yet
         return deal_text
@@ -46,13 +52,18 @@ def convert_deal_via_earnkaro(deal_text: str, api_token: Optional[str] = None) -
         response = requests.post(EARNKARO_API_URL, headers=headers, data=payload, timeout=12)
         if response.status_code == 200:
             res_data = response.json()
-            # EarnKaro API typically returns {"status": true, "data": "converted_text"} or {"converted_deal": "..."}
+            # EarnKaro API typically returns {"success": 1, "data": "https://myntr.it/..."}
+            # OR an error message inside "data": "We could not locate an affiliate URL to send..."
             if isinstance(res_data, dict):
-                converted = res_data.get("data") or res_data.get("converted_deal") or res_data.get("deal")
-                if converted:
-                    return str(converted)
-            elif isinstance(res_data, str):
-                return res_data
+                converted = str(res_data.get("data") or res_data.get("converted_deal") or res_data.get("deal") or "").strip()
+                if (
+                    converted
+                    and converted.startswith("http")
+                    and "could not locate" not in converted.lower()
+                ):
+                    return converted
+            elif isinstance(res_data, str) and res_data.strip().startswith("http"):
+                return res_data.strip()
         else:
             print(f"EarnKaro API returned HTTP {response.status_code}: {response.text}")
     except Exception as e:

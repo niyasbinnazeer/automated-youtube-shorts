@@ -178,8 +178,18 @@ def get_authenticated_service(
 
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
+            try:
+                creds.refresh(Request())
+            except Exception as ref_err:
+                if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
+                    raise RuntimeError(
+                        f"YouTube OAuth refresh token failed ({ref_err}). "
+                        "Please re-authorize locally and update YOUTUBE_TOKEN_BASE64 in GitHub Secrets."
+                    )
+                print(f"⚠️ Saved YouTube token expired/revoked ({ref_err}). Re-authorizing via browser...")
+                creds = None
+
+        if not creds or not creds.valid:
             if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
                 raise RuntimeError(
                     "YouTube OAuth credentials missing or unauthenticated in CI runner. "
@@ -188,7 +198,7 @@ def get_authenticated_service(
             print("\n🔑 Launching browser for YouTube OAuth authorization...")
             print("Please select your YouTube account/channel and grant permission.")
             flow = InstalledAppFlow.from_client_secrets_file(client_secrets_file, SCOPES)
-            creds = flow.run_local_server(port=0)
+            creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
         with open(token_pickle_file, "wb") as token:
             pickle.dump(creds, token)
         print("✓ Successfully authenticated! Credentials saved to token.pickle.")

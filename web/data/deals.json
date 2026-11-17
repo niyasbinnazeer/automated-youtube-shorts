@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-17T02:38:01.445769",
+  "updated_at": "2026-11-17T08:44:41.391287",
   "stats": {
-    "total_deals": 58,
-    "active_deals": 8,
+    "total_deals": 59,
+    "active_deals": 9,
     "expired_deals": 50,
     "avg_discount": "65%",
     "coupons_active": 4
@@ -59,6 +59,30 @@
   ],
   "deals": [
     {
+      "asin": "MY_43352178",
+      "title": "SnapUp Elite Bluetooth Calling Smart Watch",
+      "store": "Myntra",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,249",
+      "deal_price_num": 1249,
+      "original_price": "₹11,999",
+      "discount": "90% OFF",
+      "discount_num": 90,
+      "image": "https://assets.myntassets.com/assets/images/2026/JUNE/23/rzo2gY4S_a06675ca2fb74ba495c8b4f73e53f786.jpg",
+      "url": "https://myntr.it/CwqLz3L",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Myntra Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-17T08:44:38.214488"
+    },
+    {
       "asin": "B0CQJZD55X",
       "title": "Noise Buds VS104 Max ANC Earbuds",
       "store": "Amazon India",
@@ -80,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T02:37:59.224007",
-      "verified_at": "2026-11-17T02:38:01.445769"
+      "posted_at": "2026-11-17T02:37:59.224007"
     },
     {
       "asin": "B09BFV96TS",
@@ -105,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-16T19:32:52.135320",
-      "verified_at": "2026-11-17T02:38:01.445769"
+      "posted_at": "2026-11-16T19:32:52.135320"
     },
     {
       "asin": "B0CQRNWJM2",
@@ -130,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-16T09:08:29.791512",
-      "verified_at": "2026-11-17T02:38:01.445769"
+      "posted_at": "2026-11-16T09:08:29.791512"
     },
     {
       "asin": "B0CNW8YPK4",
@@ -155,8 +176,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-16T01:59:48.199001",
-      "verified_at": "2026-11-17T02:38:01.445769"
+      "posted_at": "2026-11-16T01:59:48.199001"
     },
     {
       "asin": "B0H74D986X",
@@ -180,8 +200,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-15T22:05:44.193599",
-      "verified_at": "2026-11-17T02:38:01.445769"
+      "posted_at": "2026-11-15T22:05:44.193599"
     },
     {
       "asin": "B097JJ2CK6",
@@ -677,7 +696,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T02:38:01.308816",
+      "posted_at": "2026-11-17T08:44:41.391063",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -703,7 +722,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T02:38:01.308827",
+      "posted_at": "2026-11-17T08:44:41.391070",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -729,7 +748,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T02:38:01.308833",
+      "posted_at": "2026-11-17T08:44:41.391074",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },

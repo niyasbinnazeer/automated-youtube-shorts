@@ -1,0 +1,95 @@
+name: Autonomous Daily 16x9 Long-Form Compilation Publisher
+
+on:
+  schedule:
+    # Runs once daily at peak evening YouTube viewing hours:
+    # 13:00 UTC = 06:30 PM IST
+    - cron: '0 13 * * *'
+  workflow_dispatch: # Allows manual 1-click trigger anytime from GitHub Actions tab
+    inputs:
+      theme:
+        description: 'Compilation theme (leave "auto" for 32-day non-repeating rotation)'
+        required: false
+        default: 'auto'
+      max_price:
+        description: 'Max price ceiling in INR (leave "0" to use topic default)'
+        required: false
+        default: '0'
+      style:
+        description: 'Script style (hinglish or english)'
+        required: false
+        default: 'hinglish'
+
+concurrency:
+  group: "youtube-longform-publisher"
+  cancel-in-progress: false
+
+jobs:
+  produce-and-publish-longform:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install System Dependencies (FFmpeg & Fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-montserrat
+
+      - name: Install Python Requirements
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore & Verify YouTube OAuth Credentials
+        run: |
+          if [ -n "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" ]; then
+            echo "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" > client_secrets.json
+            echo "✓ Restored client_secrets.json"
+          else
+            echo "⚠️ Warning: YOUTUBE_CLIENT_SECRETS secret is not set"
+          fi
+
+          if [ -n "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" ]; then
+            echo "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" | base64 -d > token.pickle
+            echo "✓ Restored token.pickle"
+          else
+            echo "⚠️ Warning: YOUTUBE_TOKEN_BASE64 secret is not set"
+          fi
+
+      - name: Execute Autonomous 16:9 Long-Form Compilation Pipeline (Public)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG || 'dealcircuit08-21' }}
+          EARNKARO_API_TOKEN: ${{ secrets.EARNKARO_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '9112878145:AAFIX9uaOFtaa2ghk2bTqBGcqe7e38kgpdg' }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@DealCircuitDaily' }}
+          DEALS_WEBSITE_LINK: "https://dealcircuit.in"
+        run: |
+          THEME="${{ github.event.inputs.theme }}"
+          [ -z "$THEME" ] && THEME="auto"
+          MAX_PRICE="${{ github.event.inputs.max_price }}"
+          [ -z "$MAX_PRICE" ] && MAX_PRICE="0"
+          STYLE="${{ github.event.inputs.style }}"
+          [ -z "$STYLE" ] && STYLE="hinglish"
+          python run_longform.py --theme "$THEME" --max-price "$MAX_PRICE" --style "$STYLE" --upload --privacy public
+
+      - name: Commit & Push Updated Long-Form History (Resilient Retry Loop)
+        run: |
+          git config --global user.name "Autonomous Longform Bot"
+          git config --global user.email "bot@dealcircuit.daily"
+          git add data/longform_history.json || true
+          git commit -m "Auto-update long-form episode history" || echo "No changes to commit"
+          for i in 1 2 3; do
+            git pull --rebase -X ours origin main && git push origin main && break
+            sleep 3
+          done

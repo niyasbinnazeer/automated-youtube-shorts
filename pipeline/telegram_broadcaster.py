@@ -140,11 +140,12 @@ def format_telegram_caption(deal: Dict[str, Any], channel_username: str = "", st
 
     # Detect store label for dynamic CTA button
     clean_lower = clean_url.lower()
-    if "fktr.in" in clean_lower or "flipkart" in clean_lower:
+    explicit_store = str(deal.get("store") or "").upper()
+    if "FLIPKART" in explicit_store or "fktr.in" in clean_lower or "flipkart" in clean_lower:
         store_btn = "FLIPKART"
-    elif "myntr.it" in clean_lower or "myntra" in clean_lower:
+    elif "MYNTRA" in explicit_store or "myntr.it" in clean_lower or "myntra" in clean_lower:
         store_btn = "MYNTRA"
-    elif "ajiio.in" in clean_lower or "ajio" in clean_lower:
+    elif "AJIO" in explicit_store or "ajiio.in" in clean_lower or "ajio" in clean_lower:
         store_btn = "AJIO"
     else:
         store_btn = "AMAZON"
@@ -394,12 +395,32 @@ def broadcast_deals_batch(
     print(f"\n📡 Initiating Telegram Deals Sweep (Limit: {limit}, Min Discount: {min_discount}%)...")
     print(f"Previously broadcasted ASINs in history: {len(history)}")
 
+    broadcasted_count = 0
+
+    # Automatic Omni-Store Rotation: If the last 2 posted deals were Amazon (or limit >= 2),
+    # broadcast 1 EarnKaro partner deal (Myntra / Flipkart / Ajio) first so Telegram has a real multi-store mix!
+    recent_stores = [str(v.get("store", "Amazon")).lower() for v in list(history.values())[-2:]]
+    should_post_multistore = (limit >= 2) or (len(recent_stores) == 2 and all("amazon" in s for s in recent_stores))
+    if should_post_multistore:
+        try:
+            from pipeline.multistore_deals import broadcast_fresh_multistore_deals
+            ms_posted = broadcast_fresh_multistore_deals(
+                limit=1,
+                min_discount=max(35, min_discount),
+                dry_run=dry_run,
+            )
+            if ms_posted > 0:
+                broadcasted_count += ms_posted
+                history = load_telegram_history()
+        except Exception as e:
+            print(f"   [Multi-Store Rotation Note] {e}")
+
+    if broadcasted_count >= limit:
+        print(f"\n✓ Telegram Sweep Completed: {broadcasted_count} deal(s) broadcasted (EarnKaro Multi-Store).")
+        return broadcasted_count
+
     raw_candidates = scrape_candidate_asins(limit=120, hubs=OMNI_DEAL_HUBS)
     candidates = [a for a in raw_candidates if a not in history]
-
-    print(f"Discovered {len(candidates)} new candidates across ALL departments not yet broadcasted.")
-
-    broadcasted_count = 0
     for asin in candidates:
         if broadcasted_count >= limit:
             break

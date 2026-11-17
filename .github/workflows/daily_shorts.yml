@@ -67,8 +67,10 @@ jobs:
       - name: Execute Autonomous Shorts Pipeline (Public)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG || 'dealcircuit08-21' }}
           EARNKARO_API_TOKEN: ${{ secrets.EARNKARO_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '9112878145:AAFIX9uaOFtaa2ghk2bTqBGcqe7e38kgpdg' }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@DealCircuitDaily' }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
           DEFAULT_CTA_MODE: description
           DEALS_WEBSITE_LINK: "https://dealcircuit.in"
@@ -76,12 +78,14 @@ jobs:
           python run_pipeline.py --privacy public
           python -m pipeline.sync_website
 
-      - name: Commit & Push Updated History and Tracker
+      - name: Commit & Push Updated History and Tracker (Resilient Retry Loop)
         run: |
           git config --global user.name "Autonomous Shorts Bot"
           git config --global user.email "bot@dealcircuit.daily"
           git add data/history.json data/tagging_tracker.csv data/tagging_tracker.md web/data/deals.json web/sitemap.xml
           git commit -m "Auto-update deal history & tracker" || echo "No changes to commit"
-          git pull --rebase origin main || true
-          git push || echo "Push skipped, will sync next run"
+          for i in 1 2 3; do
+            git pull --rebase -X ours origin main && git push origin main && break
+            sleep 3
+          done
 

@@ -35,12 +35,13 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Broadcast Flash Deals to Telegram
+      - name: Broadcast Flash Deals to Telegram (Amazon + EarnKaro Multi-Store)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '9112878145:AAFIX9uaOFtaa2ghk2bTqBGcqe7e38kgpdg' }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@DealCircuitDaily' }}
           AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG || 'dealcircuit08-21' }}
           EARNKARO_API_TOKEN: ${{ secrets.EARNKARO_API_TOKEN }}
+          EARNKARO_USER_ID: ${{ secrets.EARNKARO_USER_ID || '5775925' }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
         run: |
           LIMIT="${{ github.event.inputs.limit }}"
@@ -57,12 +58,14 @@ jobs:
         run: |
           python -m pipeline.verify_deals
 
-      - name: Commit & Push Updated Broadcast History and Web Catalog
+      - name: Commit & Push Updated Broadcast History and Web Catalog (Resilient Retry Loop)
         run: |
           git config --global user.name "DealCircuit Telegram Bot"
           git config --global user.email "bot@dealcircuit.daily"
           git add data/telegram_history.json web/data/deals.json web/sitemap.xml
           git commit -m "chore: record broadcasted telegram deals & sync web catalog" || echo "No changes to commit"
-          git pull --rebase origin main || true
-          git push || echo "Push skipped, will sync next run"
+          for i in 1 2 3; do
+            git pull --rebase -X ours origin main && git push origin main && break
+            sleep 3
+          done
 
