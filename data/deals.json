@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-17T09:08:37.001199",
+  "updated_at": "2026-11-17T11:08:51.698622",
   "stats": {
-    "total_deals": 59,
-    "active_deals": 9,
-    "expired_deals": 50,
-    "avg_discount": "65%",
+    "total_deals": 60,
+    "active_deals": 7,
+    "expired_deals": 53,
+    "avg_discount": "66%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,28 +59,29 @@
   ],
   "deals": [
     {
-      "asin": "MY_43352178",
-      "title": "SnapUp Elite Bluetooth Calling Smart Watch",
-      "store": "Myntra",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹1,249",
-      "deal_price_num": 1249,
-      "original_price": "₹11,999",
-      "discount": "90% OFF",
-      "discount_num": 90,
-      "image": "https://assets.myntassets.com/assets/images/2026/JUNE/23/rzo2gY4S_a06675ca2fb74ba495c8b4f73e53f786.jpg",
-      "url": "https://myntr.it/CwqLz3L",
+      "asin": "B0DWK2B887",
+      "title": "KOTTY Mens Regular Fit",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹380",
+      "deal_price_num": 380,
+      "original_price": "₹2,000",
+      "discount": "81% OFF",
+      "discount_num": 81,
+      "image": "https://m.media-amazon.com/images/I/61dFcpPdJkL.jpg",
+      "url": "https://amazon.in/dp/B0DWK2B887?tag=dealcircuit08-21",
       "badge": "FLASH LOOT",
       "features": [
-        "Verified Myntra Authentic Item",
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
         "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T08:44:38.214488"
+      "posted_at": "2026-11-17T11:08:49.522690",
+      "verified_at": "2026-11-17T11:08:51.698622"
     },
     {
       "asin": "B0CQJZD55X",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T02:37:59.224007"
+      "posted_at": "2026-11-17T02:37:59.224007",
+      "verified_at": "2026-11-17T11:08:51.698622"
     },
     {
       "asin": "B09BFV96TS",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-16T19:32:52.135320"
+      "posted_at": "2026-11-16T19:32:52.135320",
+      "verified_at": "2026-11-17T11:08:51.698622"
     },
     {
       "asin": "B0CQRNWJM2",
@@ -152,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-16T09:08:29.791512"
+      "posted_at": "2026-11-16T09:08:29.791512",
+      "verified_at": "2026-11-17T11:08:51.698622"
     },
     {
       "asin": "B0CNW8YPK4",
@@ -227,6 +231,32 @@
       "posted_at": "2026-11-15T17:31:00.219088"
     },
     {
+      "asin": "MY_43352178",
+      "title": "SnapUp Elite Bluetooth Calling Smart Watch",
+      "store": "Myntra",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,249",
+      "deal_price_num": 1249,
+      "original_price": "₹11,999",
+      "discount": "90% OFF",
+      "discount_num": 90,
+      "image": "https://assets.myntassets.com/assets/images/2026/JUNE/23/rzo2gY4S_a06675ca2fb74ba495c8b4f73e53f786.jpg",
+      "url": "https://myntr.it/CwqLz3L",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Myntra Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-17T08:44:38.214488",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-17T11:08:51.698622"
+    },
+    {
       "asin": "B01DGVKBC6",
       "title": "FEDUS Cat6 Ethernet Cable",
       "store": "Amazon India",
@@ -247,8 +277,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-15T10:46:09.420624"
+      "expired": true,
+      "posted_at": "2026-11-15T10:46:09.420624",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0GX9G9SR9",
@@ -271,8 +302,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-15T03:04:58.577051"
+      "expired": true,
+      "posted_at": "2026-11-15T03:04:58.577051",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0D78XSMSM",
@@ -696,7 +728,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T09:08:37.001003",
+      "posted_at": "2026-11-17T11:08:51.592113",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -722,7 +754,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T09:08:37.001009",
+      "posted_at": "2026-11-17T11:08:51.592121",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -748,7 +780,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T09:08:37.001013",
+      "posted_at": "2026-11-17T11:08:51.592125",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
