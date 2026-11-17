@@ -15,7 +15,9 @@ jobs:
   produce-and-publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Allows committing updated history and tracker back to repo
+      contents: write
+      pages: write
+      id-token: write
 
     steps:
       - name: Checkout Code Repository
@@ -88,4 +90,15 @@ jobs:
             git pull --rebase -X ours origin main && git push origin main && break
             sleep 3
           done
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './web'
+
+      - name: Deploy Updated Web Catalog to GitHub Pages
+        uses: actions/deploy-pages@v4
 
