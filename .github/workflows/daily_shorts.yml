@@ -91,14 +91,11 @@ jobs:
             sleep 3
           done
 
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Publish Updated ./web to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: './web'
-
-      - name: Deploy Updated Web Catalog to GitHub Pages
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./web
+          publish_branch: gh-pages
+          cname: dealcircuit.in
 
