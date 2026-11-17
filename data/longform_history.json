@@ -1,0 +1,30 @@
+{
+  "episodes": [
+    {
+      "topic_id": "topic_01",
+      "theme": "Useful Everyday Tech Gadgets",
+      "max_price": 499,
+      "asins": [
+        "B0DDHM6D3L",
+        "B0G48KWP3C",
+        "B0CR6JQT6F",
+        "B09YDFK58H",
+        "B0B5LW5DFQ",
+        "B0B7J7NF7Z",
+        "B0D78XSMSM"
+      ],
+      "titles": [
+        "Portronics Conch Theta C in Ear Type",
+        "boAt BassHeads 210 Wired Earphones with 10mm",
+        "Portronics Konnect X USB to Type C",
+        "Portronics Toad 23 Wireless Optical Mouse",
+        "Noise Pulse Go Buzz Smart Watch with Advanced",
+        "Ambrane Unbreakable 60W Type-C PD Cable",
+        "pTron Bassbuds Astra in-Ear TWS Earbuds"
+      ],
+      "video_id": "EDbvmrWyO5U",
+      "video_path": "output/longform_final.mp4",
+      "published_at": "2026-11-17T09:07:11.373695"
+    }
+  ]
+}
