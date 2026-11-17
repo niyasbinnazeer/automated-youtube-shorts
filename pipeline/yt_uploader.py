@@ -166,7 +166,10 @@ def get_authenticated_service(
     from google.auth.transport.requests import Request
     from googleapiclient.discovery import build
 
-    SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+    SCOPES = [
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube.force-ssl",
+    ]
     creds = None
 
     if Path(token_pickle_file).exists():
@@ -174,6 +177,12 @@ def get_authenticated_service(
             with open(token_pickle_file, "rb") as token:
                 creds = pickle.load(token)
         except Exception:
+            creds = None
+
+    # Check if existing credentials lack youtube.force-ssl (required for posting comments & custom thumbnails)
+    if creds and getattr(creds, "scopes", None):
+        if "https://www.googleapis.com/auth/youtube.force-ssl" not in creds.scopes and not (os.getenv("CI") or os.getenv("GITHUB_ACTIONS")):
+            print("ℹ️ Upgrading OAuth token to include youtube.force-ssl (for auto-comments & custom thumbnails)...")
             creds = None
 
     if not creds or not creds.valid:
