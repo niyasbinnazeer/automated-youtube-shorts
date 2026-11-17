@@ -1,0 +1,26 @@
+{
+  "name": "DealCircuit | Live Loot Deals & Coupons",
+  "short_name": "DealCircuit",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#10B981",
+  "description": "Discover 24/7 verified Amazon India price drops, flash loot deals, and exclusive coupons.",
+  "orientation": "portrait-primary",
+  "categories": ["shopping", "deals", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
