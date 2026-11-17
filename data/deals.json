@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-17T17:18:06.882161",
+  "updated_at": "2026-11-17T19:50:20.468624",
   "stats": {
-    "total_deals": 60,
+    "total_deals": 61,
     "active_deals": 7,
-    "expired_deals": 53,
-    "avg_discount": "65%",
+    "expired_deals": 54,
+    "avg_discount": "62%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0D12F6VPN",
+      "title": "Colgate Total 300gm Advanced Health Anti-Germ Toothpaste",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹233",
+      "deal_price_num": 233,
+      "original_price": "₹400",
+      "discount": "42% OFF",
+      "discount_num": 42,
+      "image": "https://m.media-amazon.com/images/I/616Kir3viVL.jpg",
+      "url": "https://amazon.in/dp/B0D12F6VPN?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-17T19:50:18.157271",
+      "verified_at": "2026-11-17T19:50:20.468624"
+    },
+    {
       "asin": "B0DWK2B887",
       "title": "KOTTY Mens Regular Fit",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T11:08:49.522690"
+      "posted_at": "2026-11-17T11:08:49.522690",
+      "verified_at": "2026-11-17T19:50:20.468624"
     },
     {
       "asin": "B0CQJZD55X",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T02:37:59.224007"
+      "posted_at": "2026-11-17T02:37:59.224007",
+      "verified_at": "2026-11-17T19:50:20.468624"
     },
     {
       "asin": "B09BFV96TS",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-16T19:32:52.135320"
+      "posted_at": "2026-11-16T19:32:52.135320",
+      "verified_at": "2026-11-17T19:50:20.468624"
     },
     {
       "asin": "B0CQRNWJM2",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-16T09:08:29.791512"
+      "posted_at": "2026-11-16T09:08:29.791512",
+      "verified_at": "2026-11-17T19:50:20.468624"
     },
     {
       "asin": "B0CNW8YPK4",
@@ -223,8 +252,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-15T17:31:00.219088"
+      "expired": true,
+      "posted_at": "2026-11-15T17:31:00.219088",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "MY_43352178",
@@ -724,7 +754,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T17:18:06.881698",
+      "posted_at": "2026-11-17T19:50:20.275651",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -750,7 +780,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T17:18:06.881711",
+      "posted_at": "2026-11-17T19:50:20.275664",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -776,7 +806,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T17:18:06.881719",
+      "posted_at": "2026-11-17T19:50:20.275671",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
