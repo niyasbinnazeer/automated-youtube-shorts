@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-16T19:32:54.302620",
+  "updated_at": "2026-11-17T02:38:01.445769",
   "stats": {
-    "total_deals": 57,
-    "active_deals": 9,
-    "expired_deals": 48,
+    "total_deals": 58,
+    "active_deals": 8,
+    "expired_deals": 50,
     "avg_discount": "65%",
     "coupons_active": 4
   },
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0CQJZD55X",
+      "title": "Noise Buds VS104 Max ANC Earbuds",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,299",
+      "deal_price_num": 1299,
+      "original_price": "₹4,990",
+      "discount": "74% OFF",
+      "discount_num": 74,
+      "image": "https://m.media-amazon.com/images/I/51+e7yrgPpL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0CQJZD55X?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-17T02:37:59.224007",
+      "verified_at": "2026-11-17T02:38:01.445769"
+    },
+    {
       "asin": "B09BFV96TS",
       "title": "Dyazo Water Resistant Laptop Sleeve/Laptop case/laptop cover",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-16T19:32:52.135320",
-      "verified_at": "2026-11-16T19:32:54.302620"
+      "verified_at": "2026-11-17T02:38:01.445769"
     },
     {
       "asin": "B0CQRNWJM2",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-16T09:08:29.791512",
-      "verified_at": "2026-11-16T19:32:54.302620"
+      "verified_at": "2026-11-17T02:38:01.445769"
     },
     {
       "asin": "B0CNW8YPK4",
@@ -131,7 +156,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-16T01:59:48.199001",
-      "verified_at": "2026-11-16T19:32:54.302620"
+      "verified_at": "2026-11-17T02:38:01.445769"
     },
     {
       "asin": "B0H74D986X",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-15T22:05:44.193599",
-      "verified_at": "2026-11-16T19:32:54.302620"
+      "verified_at": "2026-11-17T02:38:01.445769"
     },
     {
       "asin": "B097JJ2CK6",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-15T17:31:00.219088",
-      "verified_at": "2026-11-16T19:32:54.302620"
+      "posted_at": "2026-11-15T17:31:00.219088"
     },
     {
       "asin": "B01DGVKBC6",
@@ -252,8 +276,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-14T23:36:54.713203"
+      "expired": true,
+      "posted_at": "2026-11-14T23:36:54.713203",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08LHTJTBB",
@@ -276,8 +301,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-14T19:57:24.342182"
+      "expired": true,
+      "posted_at": "2026-11-14T19:57:24.342182",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0FRFXX2C3",
@@ -651,7 +677,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-16T19:32:54.201890",
+      "posted_at": "2026-11-17T02:38:01.308816",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -677,7 +703,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-16T19:32:54.201898",
+      "posted_at": "2026-11-17T02:38:01.308827",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -703,7 +729,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-16T19:32:54.201903",
+      "posted_at": "2026-11-17T02:38:01.308833",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
