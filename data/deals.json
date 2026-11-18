@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-17T22:01:11.421799",
+  "updated_at": "2026-11-18T01:58:25.541517",
   "stats": {
-    "total_deals": 61,
-    "active_deals": 7,
-    "expired_deals": 54,
-    "avg_discount": "60%",
+    "total_deals": 62,
+    "active_deals": 6,
+    "expired_deals": 56,
+    "avg_discount": "58%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-17T19:50:18.157271"
+      "posted_at": "2026-11-17T19:50:18.157271",
+      "verified_at": "2026-11-18T01:58:25.541517"
     },
     {
       "asin": "B0DWK2B887",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T11:08:49.522690"
+      "posted_at": "2026-11-17T11:08:49.522690",
+      "verified_at": "2026-11-18T01:58:25.541517"
     },
     {
       "asin": "B0CQJZD55X",
@@ -112,7 +114,7 @@
       "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Audio",
-      "deal_price": "₹1,299",
+      "deal_price": "₹999",
       "deal_price_num": 1299,
       "original_price": "₹4,990",
       "discount": "74% OFF",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T02:37:59.224007"
+      "posted_at": "2026-11-17T02:37:59.224007",
+      "verified_at": "2026-11-18T01:58:25.541517"
     },
     {
       "asin": "B09BFV96TS",
@@ -136,7 +139,7 @@
       "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹299",
+      "deal_price": "₹279",
       "deal_price_num": 299,
       "original_price": "₹990",
       "discount": "70% OFF",
@@ -152,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-16T19:32:52.135320"
+      "posted_at": "2026-11-16T19:32:52.135320",
+      "verified_at": "2026-11-18T01:58:25.541517"
     },
     {
       "asin": "B0CQRNWJM2",
@@ -203,6 +207,32 @@
       "posted_at": "2026-11-16T01:59:48.199001"
     },
     {
+      "asin": "FK_TMRHQ826VT7TSFMB",
+      "title": "VEGA Alpha Edge Beard Groomer for Men with 4 Comb, USB C-Type Charger (VHTH-45) Trimmer 90 min  Runtime 4 Length Settings",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹599",
+      "deal_price_num": 599,
+      "original_price": "₹1,099",
+      "discount": "45% OFF",
+      "discount_num": 45,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/l/m/x/-original-imahqhjj3prx3ts3.jpeg?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/vega-alpha-edge-beard-groomer-men-4-comb-usb-c-type-charger-vhth-45-trimmer-90-min-runtime-length-settings/p/itmf6f9f881f4006",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-18T01:58:20.852462",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-18T01:58:25.541517"
+    },
+    {
       "asin": "B0H74D986X",
       "title": "DOCTOR HEALTH SUPER SOFT Women’s Orthopedic Soft",
       "store": "Amazon India",
@@ -223,8 +253,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-15T22:05:44.193599"
+      "expired": true,
+      "posted_at": "2026-11-15T22:05:44.193599",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "MY_43352178",
@@ -749,7 +780,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T22:01:11.421429",
+      "posted_at": "2026-11-18T01:58:25.430685",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -775,7 +806,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T22:01:11.421440",
+      "posted_at": "2026-11-18T01:58:25.430694",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -801,7 +832,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-17T22:01:11.421446",
+      "posted_at": "2026-11-18T01:58:25.430699",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
