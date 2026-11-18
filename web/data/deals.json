@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-18T16:54:24.390981",
+  "updated_at": "2026-11-18T18:31:29.492534",
   "stats": {
-    "total_deals": 63,
-    "active_deals": 5,
+    "total_deals": 64,
+    "active_deals": 6,
     "expired_deals": 58,
-    "avg_discount": "60%",
+    "avg_discount": "64%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0BDG16KVN",
+      "title": "ALYNE Saree Shapewear Petticoat for Women",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹259",
+      "deal_price_num": 259,
+      "original_price": "₹1,520",
+      "discount": "83% OFF",
+      "discount_num": 83,
+      "image": "https://m.media-amazon.com/images/I/51EP887WiRL.jpg",
+      "url": "https://amazon.in/dp/B0BDG16KVN?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-18T18:31:27.275125",
+      "verified_at": "2026-11-18T18:31:29.492534"
+    },
+    {
       "asin": "B0GK18G4V8",
       "title": "RE' EQUIL Ultra Matte Dry Touch Sunscreen",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-18T09:46:10.608431"
+      "posted_at": "2026-11-18T09:46:10.608431",
+      "verified_at": "2026-11-18T18:31:29.492534"
     },
     {
       "asin": "B0D12F6VPN",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-17T19:50:18.157271"
+      "posted_at": "2026-11-17T19:50:18.157271",
+      "verified_at": "2026-11-18T18:31:29.492534"
     },
     {
       "asin": "B0DWK2B887",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T11:08:49.522690"
+      "posted_at": "2026-11-17T11:08:49.522690",
+      "verified_at": "2026-11-18T18:31:29.492534"
     },
     {
       "asin": "B0CQJZD55X",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T02:37:59.224007"
+      "posted_at": "2026-11-17T02:37:59.224007",
+      "verified_at": "2026-11-18T18:31:29.492534"
     },
     {
       "asin": "B09BFV96TS",
@@ -802,7 +831,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T16:54:24.390591",
+      "posted_at": "2026-11-18T18:31:29.355958",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -828,7 +857,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T16:54:24.390602",
+      "posted_at": "2026-11-18T18:31:29.355969",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -854,7 +883,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T16:54:24.390608",
+      "posted_at": "2026-11-18T18:31:29.355975",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
