@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-18T09:46:12.863623",
+  "updated_at": "2026-11-18T12:07:02.957699",
   "stats": {
     "total_deals": 63,
     "active_deals": 5,
     "expired_deals": 58,
-    "avg_discount": "54%",
+    "avg_discount": "60%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-18T09:46:10.608431",
-      "verified_at": "2026-11-18T09:46:12.863623"
+      "posted_at": "2026-11-18T09:46:10.608431"
     },
     {
       "asin": "B0D12F6VPN",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-17T19:50:18.157271",
-      "verified_at": "2026-11-18T09:46:12.863623"
+      "posted_at": "2026-11-17T19:50:18.157271"
     },
     {
       "asin": "B0DWK2B887",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T11:08:49.522690",
-      "verified_at": "2026-11-18T09:46:12.863623"
+      "posted_at": "2026-11-17T11:08:49.522690"
     },
     {
       "asin": "B0CQJZD55X",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T02:37:59.224007",
-      "verified_at": "2026-11-18T09:46:12.863623"
+      "posted_at": "2026-11-17T02:37:59.224007"
     },
     {
       "asin": "B09BFV96TS",
@@ -180,58 +176,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-16T19:32:52.135320",
-      "verified_at": "2026-11-18T09:46:12.863623"
-    },
-    {
-      "asin": "B0CQRNWJM2",
-      "title": "ZEBRONICS Blanc Slim Wireless Mouse with Rechargeable",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹429",
-      "deal_price_num": 429,
-      "original_price": "₹790",
-      "discount": "46% OFF",
-      "discount_num": 46,
-      "image": "https://m.media-amazon.com/images/I/51vMo-pHZ5L.jpg",
-      "url": "https://amazon.in/dp/B0CQRNWJM2?tag=dealcircuit08-21",
-      "badge": "LOOT DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-11-16T09:08:29.791512",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
-      "asin": "B0CNW8YPK4",
-      "title": "Ganesh Spark Gas Lighter for Kitchen Use",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹69",
-      "deal_price_num": 69,
-      "original_price": "₹100",
-      "discount": "32% OFF",
-      "discount_num": 32,
-      "image": "https://m.media-amazon.com/images/I/61A2OYtJ3OL.jpg",
-      "url": "https://amazon.in/dp/B0CNW8YPK4?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-11-16T01:59:48.199001",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-16T19:32:52.135320"
     },
     {
       "asin": "FK_TMRHQ826VT7TSFMB",
@@ -284,6 +229,56 @@
       "posted_at": "2026-11-17T08:44:38.214488",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-17T11:08:51.698622"
+    },
+    {
+      "asin": "B0CQRNWJM2",
+      "title": "ZEBRONICS Blanc Slim Wireless Mouse with Rechargeable",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹429",
+      "deal_price_num": 429,
+      "original_price": "₹790",
+      "discount": "46% OFF",
+      "discount_num": 46,
+      "image": "https://m.media-amazon.com/images/I/51vMo-pHZ5L.jpg",
+      "url": "https://amazon.in/dp/B0CQRNWJM2?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-16T09:08:29.791512",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
+    },
+    {
+      "asin": "B0CNW8YPK4",
+      "title": "Ganesh Spark Gas Lighter for Kitchen Use",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹69",
+      "deal_price_num": 69,
+      "original_price": "₹100",
+      "discount": "32% OFF",
+      "discount_num": 32,
+      "image": "https://m.media-amazon.com/images/I/61A2OYtJ3OL.jpg",
+      "url": "https://amazon.in/dp/B0CNW8YPK4?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-16T01:59:48.199001",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0H74D986X",
@@ -807,7 +802,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T09:46:12.707073",
+      "posted_at": "2026-11-18T12:07:02.957367",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -833,7 +828,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T09:46:12.707084",
+      "posted_at": "2026-11-18T12:07:02.957376",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -859,7 +854,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T09:46:12.707090",
+      "posted_at": "2026-11-18T12:07:02.957381",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
