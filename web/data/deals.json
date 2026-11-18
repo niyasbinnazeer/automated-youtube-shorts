@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-18T01:58:25.541517",
+  "updated_at": "2026-11-18T09:46:12.863623",
   "stats": {
-    "total_deals": 62,
-    "active_deals": 6,
-    "expired_deals": 56,
-    "avg_discount": "58%",
+    "total_deals": 63,
+    "active_deals": 5,
+    "expired_deals": 58,
+    "avg_discount": "54%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0GK18G4V8",
+      "title": "RE' EQUIL Ultra Matte Dry Touch Sunscreen",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹98",
+      "deal_price_num": 98,
+      "original_price": "₹150",
+      "discount": "35% OFF",
+      "discount_num": 35,
+      "image": "https://m.media-amazon.com/images/I/41ck8CmeVXL.jpg",
+      "url": "https://amazon.in/dp/B0GK18G4V8?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-18T09:46:10.608431",
+      "verified_at": "2026-11-18T09:46:12.863623"
+    },
+    {
       "asin": "B0D12F6VPN",
       "title": "Colgate Total 300gm Advanced Health Anti-Germ Toothpaste",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-17T19:50:18.157271",
-      "verified_at": "2026-11-18T01:58:25.541517"
+      "verified_at": "2026-11-18T09:46:12.863623"
     },
     {
       "asin": "B0DWK2B887",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-17T11:08:49.522690",
-      "verified_at": "2026-11-18T01:58:25.541517"
+      "verified_at": "2026-11-18T09:46:12.863623"
     },
     {
       "asin": "B0CQJZD55X",
@@ -114,7 +139,7 @@
       "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Audio",
-      "deal_price": "₹999",
+      "deal_price": "₹1,299",
       "deal_price_num": 1299,
       "original_price": "₹4,990",
       "discount": "74% OFF",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-17T02:37:59.224007",
-      "verified_at": "2026-11-18T01:58:25.541517"
+      "verified_at": "2026-11-18T09:46:12.863623"
     },
     {
       "asin": "B09BFV96TS",
@@ -139,7 +164,7 @@
       "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹279",
+      "deal_price": "₹299",
       "deal_price_num": 299,
       "original_price": "₹990",
       "discount": "70% OFF",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-16T19:32:52.135320",
-      "verified_at": "2026-11-18T01:58:25.541517"
+      "verified_at": "2026-11-18T09:46:12.863623"
     },
     {
       "asin": "B0CQRNWJM2",
@@ -179,8 +204,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-16T09:08:29.791512"
+      "expired": true,
+      "posted_at": "2026-11-16T09:08:29.791512",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0CNW8YPK4",
@@ -203,8 +229,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-16T01:59:48.199001"
+      "expired": true,
+      "posted_at": "2026-11-16T01:59:48.199001",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHQ826VT7TSFMB",
@@ -233,31 +260,6 @@
       "expired_at": "2026-11-18T01:58:25.541517"
     },
     {
-      "asin": "B0H74D986X",
-      "title": "DOCTOR HEALTH SUPER SOFT Women’s Orthopedic Soft",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹598",
-      "deal_price_num": 598,
-      "original_price": "₹2,490",
-      "discount": "76% OFF",
-      "discount_num": 76,
-      "image": "https://m.media-amazon.com/images/I/71HJPMhPOTL.jpg",
-      "url": "https://amazon.in/dp/B0H74D986X?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-15T22:05:44.193599",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "MY_43352178",
       "title": "SnapUp Elite Bluetooth Calling Smart Watch",
       "store": "Myntra",
@@ -282,6 +284,31 @@
       "posted_at": "2026-11-17T08:44:38.214488",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-17T11:08:51.698622"
+    },
+    {
+      "asin": "B0H74D986X",
+      "title": "DOCTOR HEALTH SUPER SOFT Women’s Orthopedic Soft",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹598",
+      "deal_price_num": 598,
+      "original_price": "₹2,490",
+      "discount": "76% OFF",
+      "discount_num": 76,
+      "image": "https://m.media-amazon.com/images/I/71HJPMhPOTL.jpg",
+      "url": "https://amazon.in/dp/B0H74D986X?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-15T22:05:44.193599",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B097JJ2CK6",
@@ -780,7 +807,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T01:58:25.430685",
+      "posted_at": "2026-11-18T09:46:12.707073",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -806,7 +833,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T01:58:25.430694",
+      "posted_at": "2026-11-18T09:46:12.707084",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -832,7 +859,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T01:58:25.430699",
+      "posted_at": "2026-11-18T09:46:12.707090",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
