@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-18T21:43:45.299457",
+  "updated_at": "2026-11-19T00:44:56.129502",
   "stats": {
-    "total_deals": 64,
-    "active_deals": 6,
-    "expired_deals": 58,
-    "avg_discount": "64%",
+    "total_deals": 65,
+    "active_deals": 5,
+    "expired_deals": 60,
+    "avg_discount": "63%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-18T18:31:27.275125"
+      "posted_at": "2026-11-18T18:31:27.275125",
+      "verified_at": "2026-11-19T00:44:56.129502"
     },
     {
       "asin": "B0GK18G4V8",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-18T09:46:10.608431"
+      "posted_at": "2026-11-18T09:46:10.608431",
+      "verified_at": "2026-11-19T00:44:56.129502"
     },
     {
       "asin": "B0D12F6VPN",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-17T19:50:18.157271"
+      "posted_at": "2026-11-17T19:50:18.157271",
+      "verified_at": "2026-11-19T00:44:56.129502"
     },
     {
       "asin": "B0DWK2B887",
@@ -152,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-17T11:08:49.522690"
+      "posted_at": "2026-11-17T11:08:49.522690",
+      "verified_at": "2026-11-19T00:44:56.129502"
     },
     {
       "asin": "B0CQJZD55X",
@@ -179,6 +183,32 @@
       "posted_at": "2026-11-17T02:37:59.224007"
     },
     {
+      "asin": "FK_PWBHQ6TBXKMBEC3J",
+      "title": "Portronics 20000 mAh 22.5 W Compact Power Bank",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,299",
+      "deal_price_num": 1299,
+      "original_price": "₹3,499",
+      "discount": "62% OFF",
+      "discount_num": 62,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/z/h/c/luxcell-b-20k-20000-por-3508-portronics-original-imahq6tbdxr7npfc.jpeg?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/portronics-20000-mah-22-5-w-compact-power-bank/p/itmdcd2d4d089e24",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-19T00:44:51.898713",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-19T00:44:56.129502"
+    },
+    {
       "asin": "B09BFV96TS",
       "title": "Dyazo Water Resistant Laptop Sleeve/Laptop case/laptop cover",
       "store": "Amazon India",
@@ -199,8 +229,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-16T19:32:52.135320"
+      "expired": true,
+      "posted_at": "2026-11-16T19:32:52.135320",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHQ826VT7TSFMB",
@@ -826,7 +857,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T21:43:45.298980",
+      "posted_at": "2026-11-19T00:44:55.935970",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -852,7 +883,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T21:43:45.298993",
+      "posted_at": "2026-11-19T00:44:55.935983",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -878,7 +909,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-18T21:43:45.299002",
+      "posted_at": "2026-11-19T00:44:55.935992",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
