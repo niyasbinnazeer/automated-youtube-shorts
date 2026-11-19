@@ -41,6 +41,22 @@
       "video_id": "Y0sDjMnJbJQ",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-11-17T21:47:33.765138"
+    },
+    {
+      "topic_id": "topic_03",
+      "theme": "Work From Home Desk Setup Upgrades",
+      "max_price": 799,
+      "asins": [
+        "B01DEWVZ2C",
+        "B0GDTRYXYF"
+      ],
+      "titles": [
+        "JBL C100SI Wired In Ear Headphones",
+        "HAMMER Airflow Neo Earbuds with 80H Playtime"
+      ],
+      "video_id": "WiqtUt26gwo",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-11-19T21:27:57.450558"
     }
   ]
 }
