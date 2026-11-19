@@ -707,5 +707,32 @@
     "price": "₹199",
     "discount": "80% OFF",
     "image": "https://m.media-amazon.com/images/I/71rWAsKgNlL.jpg"
+  },
+  "FK_SMWHPHCAHQVG4FJG": {
+    "asin": "FK_SMWHPHCAHQVG4FJG",
+    "title": "Pebble Viva Luxe Smartwatch with Bluetooth Calling, HD Display & Health Tracking Smartwatch",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Wearables",
+    "deal_price": "₹3,499",
+    "deal_price_num": 3499,
+    "original_price": "₹6,299",
+    "discount": "44% OFF",
+    "discount_num": 44,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/i/u/a/-original-imahrjpvb82fypzs.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/i/u/a/-original-imahrjpvb82fypzs.jpeg?q=85",
+    "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/pebble-viva-luxe-smartwatch-bluetooth-calling-hd-display-health-tracking/p/itm9c14ef6be7825",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 44% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-11-19T23:34:18.648612",
+    "timestamp": "2026-11-19T23:34:18.648660",
+    "price": "₹3,499"
   }
 }

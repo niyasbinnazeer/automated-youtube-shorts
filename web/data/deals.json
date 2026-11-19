@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-19T21:59:22.627645",
+  "updated_at": "2026-11-19T23:34:23.108964",
   "stats": {
-    "total_deals": 67,
-    "active_deals": 5,
-    "expired_deals": 62,
-    "avg_discount": "61%",
+    "total_deals": 68,
+    "active_deals": 4,
+    "expired_deals": 64,
+    "avg_discount": "58%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T17:04:53.497310"
+      "posted_at": "2026-11-19T17:04:53.497310",
+      "verified_at": "2026-11-19T23:34:23.108964"
     },
     {
       "asin": "B09J2T124D",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T07:58:23.568357"
+      "posted_at": "2026-11-19T07:58:23.568357",
+      "verified_at": "2026-11-19T23:34:23.108964"
     },
     {
       "asin": "B0BDG16KVN",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-18T18:31:27.275125"
+      "posted_at": "2026-11-18T18:31:27.275125",
+      "verified_at": "2026-11-19T23:34:23.108964"
     },
     {
       "asin": "B0GK18G4V8",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-18T09:46:10.608431"
+      "posted_at": "2026-11-18T09:46:10.608431",
+      "verified_at": "2026-11-19T23:34:23.108964"
+    },
+    {
+      "asin": "FK_SMWHPHCAHQVG4FJG",
+      "title": "Pebble Viva Luxe Smartwatch with Bluetooth Calling, HD Display & Health Tracking Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹3,499",
+      "deal_price_num": 3499,
+      "original_price": "₹6,299",
+      "discount": "44% OFF",
+      "discount_num": 44,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/i/u/a/-original-imahrjpvb82fypzs.jpeg?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/pebble-viva-luxe-smartwatch-bluetooth-calling-hd-display-health-tracking/p/itm9c14ef6be7825",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-19T23:34:18.648660",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-19T23:34:23.108964"
     },
     {
       "asin": "B0D12F6VPN",
@@ -175,8 +205,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-17T19:50:18.157271"
+      "expired": true,
+      "posted_at": "2026-11-17T19:50:18.157271",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBHQ6TBXKMBEC3J",
@@ -903,7 +934,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-19T21:59:22.626892",
+      "posted_at": "2026-11-19T23:34:22.982715",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -929,7 +960,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-19T21:59:22.626912",
+      "posted_at": "2026-11-19T23:34:22.982726",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -955,7 +986,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-19T21:59:22.626929",
+      "posted_at": "2026-11-19T23:34:22.982732",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
