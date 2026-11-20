@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-20T21:23:51.794513",
+  "updated_at": "2026-11-20T21:41:38.960501",
   "stats": {
     "total_deals": 71,
     "active_deals": 5,
     "expired_deals": 66,
-    "avg_discount": "75%",
+    "avg_discount": "74%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T21:23:47.400237",
-      "verified_at": "2026-11-20T21:23:51.794513"
+      "posted_at": "2026-11-20T21:23:47.400237"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337",
-      "verified_at": "2026-11-20T21:23:51.794513"
+      "posted_at": "2026-11-20T13:22:19.444337"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T04:18:43.687904",
-      "verified_at": "2026-11-20T21:23:51.794513"
+      "posted_at": "2026-11-20T04:18:43.687904"
     },
     {
       "asin": "B0CF1M3PF9",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T17:04:53.497310",
-      "verified_at": "2026-11-20T21:23:51.794513"
+      "posted_at": "2026-11-19T17:04:53.497310"
     },
     {
       "asin": "B09J2T124D",
@@ -180,33 +176,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T07:58:23.568357",
-      "verified_at": "2026-11-20T21:23:51.794513"
-    },
-    {
-      "asin": "B0BDG16KVN",
-      "title": "ALYNE Saree Shapewear Petticoat for Women",
-      "store": "Amazon India",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹259",
-      "deal_price_num": 259,
-      "original_price": "₹1,520",
-      "discount": "83% OFF",
-      "discount_num": 83,
-      "image": "https://m.media-amazon.com/images/I/51EP887WiRL.jpg",
-      "url": "https://amazon.in/dp/B0BDG16KVN?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-18T18:31:27.275125",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-19T07:58:23.568357"
     },
     {
       "asin": "FK_SMWHPHCAHQVG4FJG",
@@ -259,6 +229,31 @@
       "posted_at": "2026-11-19T00:44:51.898713",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-19T00:44:56.129502"
+    },
+    {
+      "asin": "B0BDG16KVN",
+      "title": "ALYNE Saree Shapewear Petticoat for Women",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹259",
+      "deal_price_num": 259,
+      "original_price": "₹1,520",
+      "discount": "83% OFF",
+      "discount_num": 83,
+      "image": "https://m.media-amazon.com/images/I/51EP887WiRL.jpg",
+      "url": "https://amazon.in/dp/B0BDG16KVN?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-18T18:31:27.275125",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0GK18G4V8",
@@ -1009,7 +1004,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T21:23:51.657508",
+      "posted_at": "2026-11-20T21:41:38.960159",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1035,7 +1030,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T21:23:51.657518",
+      "posted_at": "2026-11-20T21:41:38.960169",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1061,7 +1056,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T21:23:51.657524",
+      "posted_at": "2026-11-20T21:41:38.960175",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
