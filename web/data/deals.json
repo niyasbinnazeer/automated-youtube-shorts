@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-19T23:34:23.108964",
+  "updated_at": "2026-11-20T04:18:45.987708",
   "stats": {
-    "total_deals": 68,
-    "active_deals": 4,
+    "total_deals": 69,
+    "active_deals": 5,
     "expired_deals": 64,
-    "avg_discount": "58%",
+    "avg_discount": "69%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0CXDN7V9N",
+      "title": "STRIFF World Map Extended Gaming Mouse Pad",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹229",
+      "deal_price_num": 229,
+      "original_price": "₹1,270",
+      "discount": "82% OFF",
+      "discount_num": 82,
+      "image": "https://m.media-amazon.com/images/I/61s6d6BxW4L.jpg",
+      "url": "https://amazon.in/dp/B0CXDN7V9N?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-20T04:18:43.687904",
+      "verified_at": "2026-11-20T04:18:45.987708"
+    },
+    {
       "asin": "B0CF1M3PF9",
       "title": "Pikkme Flip Cover Leather Finish",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-19T17:04:53.497310",
-      "verified_at": "2026-11-19T23:34:23.108964"
+      "verified_at": "2026-11-20T04:18:45.987708"
     },
     {
       "asin": "B09J2T124D",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-19T07:58:23.568357",
-      "verified_at": "2026-11-19T23:34:23.108964"
+      "verified_at": "2026-11-20T04:18:45.987708"
     },
     {
       "asin": "B0BDG16KVN",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-18T18:31:27.275125",
-      "verified_at": "2026-11-19T23:34:23.108964"
+      "verified_at": "2026-11-20T04:18:45.987708"
     },
     {
       "asin": "B0GK18G4V8",
@@ -156,7 +181,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-18T09:46:10.608431",
-      "verified_at": "2026-11-19T23:34:23.108964"
+      "verified_at": "2026-11-20T04:18:45.987708"
     },
     {
       "asin": "FK_SMWHPHCAHQVG4FJG",
@@ -183,31 +208,6 @@
       "posted_at": "2026-11-19T23:34:18.648660",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-19T23:34:23.108964"
-    },
-    {
-      "asin": "B0D12F6VPN",
-      "title": "Colgate Total 300gm Advanced Health Anti-Germ Toothpaste",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹233",
-      "deal_price_num": 233,
-      "original_price": "₹400",
-      "discount": "42% OFF",
-      "discount_num": 42,
-      "image": "https://m.media-amazon.com/images/I/616Kir3viVL.jpg",
-      "url": "https://amazon.in/dp/B0D12F6VPN?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-11-17T19:50:18.157271",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBHQ6TBXKMBEC3J",
@@ -260,6 +260,31 @@
       "posted_at": "2026-11-18T01:58:20.852462",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-18T01:58:25.541517"
+    },
+    {
+      "asin": "B0D12F6VPN",
+      "title": "Colgate Total 300gm Advanced Health Anti-Germ Toothpaste",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹233",
+      "deal_price_num": 233,
+      "original_price": "₹400",
+      "discount": "42% OFF",
+      "discount_num": 42,
+      "image": "https://m.media-amazon.com/images/I/616Kir3viVL.jpg",
+      "url": "https://amazon.in/dp/B0D12F6VPN?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-17T19:50:18.157271",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DWK2B887",
@@ -934,7 +959,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-19T23:34:22.982715",
+      "posted_at": "2026-11-20T04:18:45.787230",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -960,7 +985,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-19T23:34:22.982726",
+      "posted_at": "2026-11-20T04:18:45.787243",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -986,7 +1011,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-19T23:34:22.982732",
+      "posted_at": "2026-11-20T04:18:45.787252",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
