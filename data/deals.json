@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-20T13:22:21.675957",
+  "updated_at": "2026-11-20T16:34:22.712018",
   "stats": {
     "total_deals": 70,
     "active_deals": 5,
     "expired_deals": 65,
-    "avg_discount": "67%",
+    "avg_discount": "74%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337",
-      "verified_at": "2026-11-20T13:22:21.675957"
+      "posted_at": "2026-11-20T13:22:19.444337"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T04:18:43.687904",
-      "verified_at": "2026-11-20T13:22:21.675957"
+      "posted_at": "2026-11-20T04:18:43.687904"
     },
     {
       "asin": "B0CF1M3PF9",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T17:04:53.497310",
-      "verified_at": "2026-11-20T13:22:21.675957"
+      "posted_at": "2026-11-19T17:04:53.497310"
     },
     {
       "asin": "B09J2T124D",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T07:58:23.568357",
-      "verified_at": "2026-11-20T13:22:21.675957"
+      "posted_at": "2026-11-19T07:58:23.568357"
     },
     {
       "asin": "B0BDG16KVN",
@@ -180,33 +176,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-18T18:31:27.275125",
-      "verified_at": "2026-11-20T13:22:21.675957"
-    },
-    {
-      "asin": "B0GK18G4V8",
-      "title": "RE' EQUIL Ultra Matte Dry Touch Sunscreen",
-      "store": "Amazon India",
-      "category": "beauty",
-      "category_label": "Beauty & Care",
-      "deal_price": "₹98",
-      "deal_price_num": 98,
-      "original_price": "₹150",
-      "discount": "35% OFF",
-      "discount_num": 35,
-      "image": "https://m.media-amazon.com/images/I/41ck8CmeVXL.jpg",
-      "url": "https://amazon.in/dp/B0GK18G4V8?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-11-18T09:46:10.608431",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-18T18:31:27.275125"
     },
     {
       "asin": "FK_SMWHPHCAHQVG4FJG",
@@ -259,6 +229,31 @@
       "posted_at": "2026-11-19T00:44:51.898713",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-19T00:44:56.129502"
+    },
+    {
+      "asin": "B0GK18G4V8",
+      "title": "RE' EQUIL Ultra Matte Dry Touch Sunscreen",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹98",
+      "deal_price_num": 98,
+      "original_price": "₹150",
+      "discount": "35% OFF",
+      "discount_num": 35,
+      "image": "https://m.media-amazon.com/images/I/41ck8CmeVXL.jpg",
+      "url": "https://amazon.in/dp/B0GK18G4V8?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-18T09:46:10.608431",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHQ826VT7TSFMB",
@@ -984,7 +979,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T13:22:21.540882",
+      "posted_at": "2026-11-20T16:34:22.711703",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1010,7 +1005,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T13:22:21.540893",
+      "posted_at": "2026-11-20T16:34:22.711712",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1036,7 +1031,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T13:22:21.540899",
+      "posted_at": "2026-11-20T16:34:22.711718",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
