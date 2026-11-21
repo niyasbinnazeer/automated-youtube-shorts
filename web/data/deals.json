@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-21T20:21:49.003687",
+  "updated_at": "2026-11-21T22:23:08.591905",
   "stats": {
-    "total_deals": 74,
-    "active_deals": 3,
+    "total_deals": 75,
+    "active_deals": 4,
     "expired_deals": 71,
-    "avg_discount": "66%",
+    "avg_discount": "68%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0FC2Y3XGV",
+      "title": "boAt Airdopes 219",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹999",
+      "deal_price_num": 999,
+      "original_price": "₹3,990",
+      "discount": "75% OFF",
+      "discount_num": 75,
+      "image": "https://m.media-amazon.com/images/I/71FOccCOQmL.jpg",
+      "url": "https://amazon.in/dp/B0FC2Y3XGV?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-21T22:23:06.359045",
+      "verified_at": "2026-11-21T22:23:08.591905"
+    },
+    {
       "asin": "B0BG8LZNYL",
       "title": "Portronics Toad One Bluetooth Mouse with 2.4",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-21T10:13:17.278484"
+      "posted_at": "2026-11-21T10:13:17.278484",
+      "verified_at": "2026-11-21T22:23:08.591905"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337"
+      "posted_at": "2026-11-20T13:22:19.444337",
+      "verified_at": "2026-11-21T22:23:08.591905"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T04:18:43.687904"
+      "posted_at": "2026-11-20T04:18:43.687904",
+      "verified_at": "2026-11-21T22:23:08.591905"
     },
     {
       "asin": "FK_TMRHZQPW6WV8DCMP",
@@ -1084,7 +1112,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T20:21:49.003401",
+      "posted_at": "2026-11-21T22:23:08.441416",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1110,7 +1138,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T20:21:49.003409",
+      "posted_at": "2026-11-21T22:23:08.441428",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1136,7 +1164,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T20:21:49.003414",
+      "posted_at": "2026-11-21T22:23:08.441435",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
