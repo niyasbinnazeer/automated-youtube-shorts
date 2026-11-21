@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-21T02:39:33.675720",
+  "updated_at": "2026-11-21T10:13:19.596442",
   "stats": {
-    "total_deals": 72,
+    "total_deals": 73,
     "active_deals": 5,
-    "expired_deals": 67,
-    "avg_discount": "72%",
+    "expired_deals": 68,
+    "avg_discount": "68%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0BG8LZNYL",
+      "title": "Portronics Toad One Bluetooth Mouse with 2.4",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹629",
+      "deal_price_num": 629,
+      "original_price": "₹1,490",
+      "discount": "58% OFF",
+      "discount_num": 58,
+      "image": "https://m.media-amazon.com/images/I/51hZtBRUFBL.jpg",
+      "url": "https://amazon.in/dp/B0BG8LZNYL?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-21T10:13:17.278484",
+      "verified_at": "2026-11-21T10:13:19.596442"
+    },
+    {
       "asin": "B0B7J7NF7Z",
       "title": "Ambrane Unbreakable 60W Fast Charging Cable",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-21T02:39:31.370982",
-      "verified_at": "2026-11-21T02:39:33.675720"
+      "verified_at": "2026-11-21T10:13:19.596442"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-20T13:22:19.444337",
-      "verified_at": "2026-11-21T02:39:33.675720"
+      "verified_at": "2026-11-21T10:13:19.596442"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-20T04:18:43.687904",
-      "verified_at": "2026-11-21T02:39:33.675720"
+      "verified_at": "2026-11-21T10:13:19.596442"
     },
     {
       "asin": "B0CF1M3PF9",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-19T17:04:53.497310",
-      "verified_at": "2026-11-21T02:39:33.675720"
+      "verified_at": "2026-11-21T10:13:19.596442"
     },
     {
       "asin": "B09J2T124D",
@@ -179,8 +204,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-19T07:58:23.568357"
+      "expired": true,
+      "posted_at": "2026-11-19T07:58:23.568357",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHNKBQHYNS6NP6",
@@ -1034,7 +1060,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T02:39:33.466289",
+      "posted_at": "2026-11-21T10:13:19.381311",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1060,7 +1086,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T02:39:33.466303",
+      "posted_at": "2026-11-21T10:13:19.381325",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1086,7 +1112,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T02:39:33.466311",
+      "posted_at": "2026-11-21T10:13:19.381333",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
