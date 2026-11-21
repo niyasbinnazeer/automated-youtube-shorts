@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-20T21:41:38.960501",
+  "updated_at": "2026-11-21T02:39:33.675720",
   "stats": {
-    "total_deals": 71,
+    "total_deals": 72,
     "active_deals": 5,
-    "expired_deals": 66,
-    "avg_discount": "74%",
+    "expired_deals": 67,
+    "avg_discount": "72%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,28 +59,29 @@
   ],
   "deals": [
     {
-      "asin": "FK_ACCHNKBQHYNS6NP6",
-      "title": "TRIGGR Luma One with Dual Pairing, 4-Mic ENC, 50H Battery, Ambient LED, Rubber Grip Bluetooth",
-      "store": "Flipkart",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹799",
-      "deal_price_num": 799,
-      "original_price": "₹4,999",
-      "discount": "84% OFF",
-      "discount_num": 84,
-      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/l/u/l/-original-imahzwf5ksdapekv.jpeg?q=85",
-      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/triggr-luma-one-dual-pairing-4-mic-enc-50h-battery-ambient-led-rubber-grip-bluetooth/p/itm4a3346b38ebaa",
-      "badge": "FLASH LOOT",
+      "asin": "B0B7J7NF7Z",
+      "title": "Ambrane Unbreakable 60W Fast Charging Cable",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹149",
+      "deal_price_num": 149,
+      "original_price": "₹400",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://m.media-amazon.com/images/I/61d+F8v-hBL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0B7J7NF7Z?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
       "features": [
-        "Verified Flipkart Authentic Item",
+        "Verified Amazon India Authentic Item",
         "Verified Price Crash",
         "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T21:23:47.400237"
+      "posted_at": "2026-11-21T02:39:31.370982",
+      "verified_at": "2026-11-21T02:39:33.675720"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337"
+      "posted_at": "2026-11-20T13:22:19.444337",
+      "verified_at": "2026-11-21T02:39:33.675720"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T04:18:43.687904"
+      "posted_at": "2026-11-20T04:18:43.687904",
+      "verified_at": "2026-11-21T02:39:33.675720"
     },
     {
       "asin": "B0CF1M3PF9",
@@ -152,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T17:04:53.497310"
+      "posted_at": "2026-11-19T17:04:53.497310",
+      "verified_at": "2026-11-21T02:39:33.675720"
     },
     {
       "asin": "B09J2T124D",
@@ -177,6 +181,32 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-19T07:58:23.568357"
+    },
+    {
+      "asin": "FK_ACCHNKBQHYNS6NP6",
+      "title": "TRIGGR Luma One with Dual Pairing, 4-Mic ENC, 50H Battery, Ambient LED, Rubber Grip Bluetooth",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹799",
+      "deal_price_num": 799,
+      "original_price": "₹4,999",
+      "discount": "84% OFF",
+      "discount_num": 84,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/l/u/l/-original-imahzwf5ksdapekv.jpeg?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/triggr-luma-one-dual-pairing-4-mic-enc-50h-battery-ambient-led-rubber-grip-bluetooth/p/itm4a3346b38ebaa",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-20T21:23:47.400237",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-21T02:39:33.675720"
     },
     {
       "asin": "FK_SMWHPHCAHQVG4FJG",
@@ -1004,7 +1034,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T21:41:38.960159",
+      "posted_at": "2026-11-21T02:39:33.466289",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1030,7 +1060,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T21:41:38.960169",
+      "posted_at": "2026-11-21T02:39:33.466303",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1056,7 +1086,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-20T21:41:38.960175",
+      "posted_at": "2026-11-21T02:39:33.466311",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
