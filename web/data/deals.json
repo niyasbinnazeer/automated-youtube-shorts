@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-21T10:13:19.596442",
+  "updated_at": "2026-11-21T11:38:32.591607",
   "stats": {
     "total_deals": 73,
     "active_deals": 5,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-21T10:13:17.278484",
-      "verified_at": "2026-11-21T10:13:19.596442"
+      "posted_at": "2026-11-21T10:13:17.278484"
     },
     {
       "asin": "B0B7J7NF7Z",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-21T02:39:31.370982",
-      "verified_at": "2026-11-21T10:13:19.596442"
+      "posted_at": "2026-11-21T02:39:31.370982"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337",
-      "verified_at": "2026-11-21T10:13:19.596442"
+      "posted_at": "2026-11-20T13:22:19.444337"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T04:18:43.687904",
-      "verified_at": "2026-11-21T10:13:19.596442"
+      "posted_at": "2026-11-20T04:18:43.687904"
     },
     {
       "asin": "B0CF1M3PF9",
@@ -180,33 +176,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-19T17:04:53.497310",
-      "verified_at": "2026-11-21T10:13:19.596442"
-    },
-    {
-      "asin": "B09J2T124D",
-      "title": "NutriPro Juicer Mixer Grinder Stainless Steel",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹1,599",
-      "deal_price_num": 1599,
-      "original_price": "₹4,990",
-      "discount": "68% OFF",
-      "discount_num": 68,
-      "image": "https://m.media-amazon.com/images/I/71rH4vEE4nL.jpg",
-      "url": "https://amazon.in/dp/B09J2T124D?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-19T07:58:23.568357",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-19T17:04:53.497310"
     },
     {
       "asin": "FK_ACCHNKBQHYNS6NP6",
@@ -259,6 +229,31 @@
       "posted_at": "2026-11-19T23:34:18.648660",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-19T23:34:23.108964"
+    },
+    {
+      "asin": "B09J2T124D",
+      "title": "NutriPro Juicer Mixer Grinder Stainless Steel",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹1,599",
+      "deal_price_num": 1599,
+      "original_price": "₹4,990",
+      "discount": "68% OFF",
+      "discount_num": 68,
+      "image": "https://m.media-amazon.com/images/I/71rH4vEE4nL.jpg",
+      "url": "https://amazon.in/dp/B09J2T124D?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-19T07:58:23.568357",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBHQ6TBXKMBEC3J",
@@ -1060,7 +1055,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T10:13:19.381311",
+      "posted_at": "2026-11-21T11:38:32.591324",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1086,7 +1081,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T10:13:19.381325",
+      "posted_at": "2026-11-21T11:38:32.591335",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1112,7 +1107,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T10:13:19.381333",
+      "posted_at": "2026-11-21T11:38:32.591340",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
