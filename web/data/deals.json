@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-21T17:31:06.790929",
+  "updated_at": "2026-11-21T20:21:49.003687",
   "stats": {
     "total_deals": 74,
     "active_deals": 3,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-21T10:13:17.278484",
-      "verified_at": "2026-11-21T17:31:06.790929"
+      "posted_at": "2026-11-21T10:13:17.278484"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337",
-      "verified_at": "2026-11-21T17:31:06.790929"
+      "posted_at": "2026-11-20T13:22:19.444337"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T04:18:43.687904",
-      "verified_at": "2026-11-21T17:31:06.790929"
+      "posted_at": "2026-11-20T04:18:43.687904"
     },
     {
       "asin": "FK_TMRHZQPW6WV8DCMP",
@@ -186,31 +183,6 @@
       "expired_at": "2026-11-21T17:31:06.790929"
     },
     {
-      "asin": "B0CF1M3PF9",
-      "title": "Pikkme Flip Cover Leather Finish",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹199",
-      "deal_price_num": 199,
-      "original_price": "₹990",
-      "discount": "80% OFF",
-      "discount_num": 80,
-      "image": "https://m.media-amazon.com/images/I/71rWAsKgNlL.jpg",
-      "url": "https://amazon.in/dp/B0CF1M3PF9?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-19T17:04:53.497310",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "FK_ACCHNKBQHYNS6NP6",
       "title": "TRIGGR Luma One with Dual Pairing, 4-Mic ENC, 50H Battery, Ambient LED, Rubber Grip Bluetooth",
       "store": "Flipkart",
@@ -261,6 +233,31 @@
       "posted_at": "2026-11-19T23:34:18.648660",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-19T23:34:23.108964"
+    },
+    {
+      "asin": "B0CF1M3PF9",
+      "title": "Pikkme Flip Cover Leather Finish",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹199",
+      "deal_price_num": 199,
+      "original_price": "₹990",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://m.media-amazon.com/images/I/71rWAsKgNlL.jpg",
+      "url": "https://amazon.in/dp/B0CF1M3PF9?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-19T17:04:53.497310",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B09J2T124D",
@@ -1087,7 +1084,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T17:31:06.632315",
+      "posted_at": "2026-11-21T20:21:49.003401",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1113,7 +1110,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T17:31:06.632325",
+      "posted_at": "2026-11-21T20:21:49.003409",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1139,7 +1136,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T17:31:06.632333",
+      "posted_at": "2026-11-21T20:21:49.003414",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
