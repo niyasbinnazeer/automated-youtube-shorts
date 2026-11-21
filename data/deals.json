@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-21T15:52:29.009951",
+  "updated_at": "2026-11-21T17:31:06.790929",
   "stats": {
-    "total_deals": 73,
-    "active_deals": 5,
-    "expired_deals": 68,
-    "avg_discount": "68%",
+    "total_deals": 74,
+    "active_deals": 3,
+    "expired_deals": 71,
+    "avg_discount": "66%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,31 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-21T10:13:17.278484"
-    },
-    {
-      "asin": "B0B7J7NF7Z",
-      "title": "Ambrane Unbreakable 60W Fast Charging Cable",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹149",
-      "deal_price_num": 149,
-      "original_price": "₹400",
-      "discount": "63% OFF",
-      "discount_num": 63,
-      "image": "https://m.media-amazon.com/images/I/61d+F8v-hBL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B0B7J7NF7Z?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-21T02:39:31.370982"
+      "posted_at": "2026-11-21T10:13:17.278484",
+      "verified_at": "2026-11-21T17:31:06.790929"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -128,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337"
+      "posted_at": "2026-11-20T13:22:19.444337",
+      "verified_at": "2026-11-21T17:31:06.790929"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -152,7 +130,60 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-20T04:18:43.687904"
+      "posted_at": "2026-11-20T04:18:43.687904",
+      "verified_at": "2026-11-21T17:31:06.790929"
+    },
+    {
+      "asin": "FK_TMRHZQPW6WV8DCMP",
+      "title": "HAVELLS Beard & Hair Trimmer|2-in-1 Special Blade|TypeC Fast Charge|BT4001 Trimmer 90 min  Runtime 7 Length Settings",
+      "store": "Flipkart",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹699",
+      "deal_price_num": 699,
+      "original_price": "₹1,595",
+      "discount": "56% OFF",
+      "discount_num": 56,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/r/1/r/-original-imahzy8xqyqshgbt.jpeg?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/havells-beard-hair-trimmer-2-in-1-special-blade-typec-fast-charge-bt4001-trimmer-90-min-runtime-7-length-settings/p/itmf6f0ee995ef43",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-21T17:31:02.434397",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-21T17:31:06.790929"
+    },
+    {
+      "asin": "B0B7J7NF7Z",
+      "title": "Ambrane Unbreakable 60W Fast Charging Cable",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹149",
+      "deal_price_num": 149,
+      "original_price": "₹400",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://m.media-amazon.com/images/I/61d+F8v-hBL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0B7J7NF7Z?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-21T02:39:31.370982",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-21T17:31:06.790929"
     },
     {
       "asin": "B0CF1M3PF9",
@@ -175,8 +206,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-19T17:04:53.497310"
+      "expired": true,
+      "posted_at": "2026-11-19T17:04:53.497310",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHNKBQHYNS6NP6",
@@ -1055,7 +1087,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T15:52:29.009492",
+      "posted_at": "2026-11-21T17:31:06.632315",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1081,7 +1113,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T15:52:29.009505",
+      "posted_at": "2026-11-21T17:31:06.632325",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1107,7 +1139,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-21T15:52:29.009514",
+      "posted_at": "2026-11-21T17:31:06.632333",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
