@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-22T10:02:26.199142",
+  "updated_at": "2026-11-22T11:52:38.047772",
   "stats": {
     "total_deals": 77,
     "active_deals": 4,
     "expired_deals": 73,
-    "avg_discount": "67%",
+    "avg_discount": "61%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-22T02:27:11.220233",
-      "verified_at": "2026-11-22T10:02:26.199142"
+      "posted_at": "2026-11-22T02:27:11.220233"
     },
     {
       "asin": "B0FC2Y3XGV",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-21T22:23:06.359045",
-      "verified_at": "2026-11-22T10:02:26.199142"
+      "posted_at": "2026-11-21T22:23:06.359045"
     },
     {
       "asin": "B0BG8LZNYL",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-21T10:13:17.278484",
-      "verified_at": "2026-11-22T10:02:26.199142"
+      "posted_at": "2026-11-21T10:13:17.278484"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337",
-      "verified_at": "2026-11-22T10:02:26.199142"
+      "posted_at": "2026-11-20T13:22:19.444337"
     },
     {
       "asin": "FK_SMWHMGMQHQ9PZWCU",
@@ -183,31 +179,6 @@
       "posted_at": "2026-11-22T10:02:21.836517",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-22T10:02:26.199142"
-    },
-    {
-      "asin": "B0CXDN7V9N",
-      "title": "STRIFF World Map Extended Gaming Mouse Pad",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹229",
-      "deal_price_num": 229,
-      "original_price": "₹1,270",
-      "discount": "82% OFF",
-      "discount_num": 82,
-      "image": "https://m.media-amazon.com/images/I/61s6d6BxW4L.jpg",
-      "url": "https://amazon.in/dp/B0CXDN7V9N?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-20T04:18:43.687904",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHZQPW6WV8DCMP",
@@ -286,6 +257,31 @@
       "posted_at": "2026-11-20T21:23:47.400237",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-21T02:39:33.675720"
+    },
+    {
+      "asin": "B0CXDN7V9N",
+      "title": "STRIFF World Map Extended Gaming Mouse Pad",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹229",
+      "deal_price_num": 229,
+      "original_price": "₹1,270",
+      "discount": "82% OFF",
+      "discount_num": 82,
+      "image": "https://m.media-amazon.com/images/I/61s6d6BxW4L.jpg",
+      "url": "https://amazon.in/dp/B0CXDN7V9N?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-20T04:18:43.687904",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHPHCAHQVG4FJG",
@@ -1163,7 +1159,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T10:02:25.994086",
+      "posted_at": "2026-11-22T11:52:38.047420",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1189,7 +1185,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T10:02:25.994100",
+      "posted_at": "2026-11-22T11:52:38.047430",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1215,7 +1211,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T10:02:25.994108",
+      "posted_at": "2026-11-22T11:52:38.047438",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
