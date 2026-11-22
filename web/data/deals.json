@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-22T20:35:09.009193",
+  "updated_at": "2026-11-22T23:00:24.040021",
   "stats": {
-    "total_deals": 78,
-    "active_deals": 3,
+    "total_deals": 79,
+    "active_deals": 4,
     "expired_deals": 75,
-    "avg_discount": "67%",
+    "avg_discount": "70%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B08TV2P1N8",
+      "title": "boAt Airdopes 141 Bluetooth TWS Earbuds",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹999",
+      "deal_price_num": 999,
+      "original_price": "₹4,540",
+      "discount": "78% OFF",
+      "discount_num": 78,
+      "image": "https://m.media-amazon.com/images/I/61KNJav3S9L._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B08TV2P1N8?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-22T23:00:21.767063",
+      "verified_at": "2026-11-22T23:00:24.040021"
+    },
+    {
       "asin": "B0FP22HBH9",
       "title": "OpenTech® Military-Grade Tempered Glass Screen Protector Compatible",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T17:47:59.385569"
+      "posted_at": "2026-11-22T17:47:59.385569",
+      "verified_at": "2026-11-22T23:00:24.040021"
     },
     {
       "asin": "B0FC2Y3XGV",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-21T22:23:06.359045"
+      "posted_at": "2026-11-21T22:23:06.359045",
+      "verified_at": "2026-11-22T23:00:24.040021"
     },
     {
       "asin": "B0BG8LZNYL",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-21T10:13:17.278484"
+      "posted_at": "2026-11-21T10:13:17.278484",
+      "verified_at": "2026-11-22T23:00:24.040021"
     },
     {
       "asin": "FK_SMWHMGMQHQ9PZWCU",
@@ -1186,7 +1214,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T20:35:09.008728",
+      "posted_at": "2026-11-22T23:00:23.944124",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1212,7 +1240,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T20:35:09.008742",
+      "posted_at": "2026-11-22T23:00:23.944132",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1238,7 +1266,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T20:35:09.008750",
+      "posted_at": "2026-11-22T23:00:23.944137",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
