@@ -830,5 +830,32 @@
     "price": "₹279",
     "discount": "53% OFF",
     "image": "https://m.media-amazon.com/images/I/51I3+C-G8YL._SL1500_.jpg"
+  },
+  "FK_SMWHMGMQHQ9PZWCU": {
+    "asin": "FK_SMWHMGMQHQ9PZWCU",
+    "title": "boAt Storm Call 4 Smartwatch, Type-C Charge, HD Display,Functional Crown, BT Calling Smartwatch",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Wearables",
+    "deal_price": "₹1,499",
+    "deal_price_num": 1499,
+    "original_price": "₹6,499",
+    "discount": "76% OFF",
+    "discount_num": 76,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/9/r/u/-original-imahns89ykqvmwph.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/9/r/u/-original-imahns89ykqvmwph.jpeg?q=85",
+    "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/boat-storm-call-4-smartwatch-type-c-charge-hd-display-functional-crown-bt-calling-smartwatch/p/itm03c5bf6ce8e53",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 76% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-11-22T10:02:21.836508",
+    "timestamp": "2026-11-22T10:02:21.836517",
+    "price": "₹1,499"
   }
 }
