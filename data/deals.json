@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-22T02:27:13.896033",
+  "updated_at": "2026-11-22T10:02:26.199142",
   "stats": {
-    "total_deals": 76,
-    "active_deals": 5,
-    "expired_deals": 71,
-    "avg_discount": "65%",
+    "total_deals": 77,
+    "active_deals": 4,
+    "expired_deals": 73,
+    "avg_discount": "67%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-22T02:27:11.220233",
-      "verified_at": "2026-11-22T02:27:13.896033"
+      "verified_at": "2026-11-22T10:02:26.199142"
     },
     {
       "asin": "B0FC2Y3XGV",
@@ -106,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-21T22:23:06.359045",
-      "verified_at": "2026-11-22T02:27:13.896033"
+      "verified_at": "2026-11-22T10:02:26.199142"
     },
     {
       "asin": "B0BG8LZNYL",
@@ -131,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-21T10:13:17.278484",
-      "verified_at": "2026-11-22T02:27:13.896033"
+      "verified_at": "2026-11-22T10:02:26.199142"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -156,7 +156,33 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-20T13:22:19.444337",
-      "verified_at": "2026-11-22T02:27:13.896033"
+      "verified_at": "2026-11-22T10:02:26.199142"
+    },
+    {
+      "asin": "FK_SMWHMGMQHQ9PZWCU",
+      "title": "boAt Storm Call 4 Smartwatch, Type-C Charge, HD Display,Functional Crown, BT Calling Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,499",
+      "deal_price_num": 1499,
+      "original_price": "₹6,499",
+      "discount": "76% OFF",
+      "discount_num": 76,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/9/r/u/-original-imahns89ykqvmwph.jpeg?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/boat-storm-call-4-smartwatch-type-c-charge-hd-display-functional-crown-bt-calling-smartwatch/p/itm03c5bf6ce8e53",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-22T10:02:21.836517",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-22T10:02:26.199142"
     },
     {
       "asin": "B0CXDN7V9N",
@@ -179,9 +205,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
+      "expired": true,
       "posted_at": "2026-11-20T04:18:43.687904",
-      "verified_at": "2026-11-22T02:27:13.896033"
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHZQPW6WV8DCMP",
@@ -1137,7 +1163,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T02:27:13.370866",
+      "posted_at": "2026-11-22T10:02:25.994086",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1163,7 +1189,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T02:27:13.370881",
+      "posted_at": "2026-11-22T10:02:25.994100",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1189,7 +1215,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T02:27:13.370889",
+      "posted_at": "2026-11-22T10:02:25.994108",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
