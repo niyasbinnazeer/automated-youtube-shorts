@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-22T15:51:43.658970",
+  "updated_at": "2026-11-22T17:48:01.623109",
   "stats": {
-    "total_deals": 77,
-    "active_deals": 4,
-    "expired_deals": 73,
-    "avg_discount": "61%",
+    "total_deals": 78,
+    "active_deals": 3,
+    "expired_deals": 75,
+    "avg_discount": "62%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,28 +59,29 @@
   ],
   "deals": [
     {
-      "asin": "B09YDFK58H",
-      "title": "Portronics Toad 23 Wireless Optical Mouse",
+      "asin": "B0FP22HBH9",
+      "title": "OpenTech® Military-Grade Tempered Glass Screen Protector Compatible",
       "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹279",
-      "deal_price_num": 279,
-      "original_price": "₹590",
-      "discount": "53% OFF",
-      "discount_num": 53,
-      "image": "https://m.media-amazon.com/images/I/51I3+C-G8YL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B09YDFK58H?tag=dealcircuit08-21",
-      "badge": "LOOT DEAL",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹298",
+      "deal_price_num": 298,
+      "original_price": "₹990",
+      "discount": "70% OFF",
+      "discount_num": 70,
+      "image": "https://m.media-amazon.com/images/I/6151QO9IlAL.jpg",
+      "url": "https://amazon.in/dp/B0FP22HBH9?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
       "features": [
         "Verified Amazon India Authentic Item",
         "Verified Price Crash",
         "Fast Doorstep Delivery"
       ],
       "verified": true,
-      "hotness": 85,
+      "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T02:27:11.220233"
+      "posted_at": "2026-11-22T17:47:59.385569",
+      "verified_at": "2026-11-22T17:48:01.623109"
     },
     {
       "asin": "B0FC2Y3XGV",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-21T22:23:06.359045"
+      "posted_at": "2026-11-21T22:23:06.359045",
+      "verified_at": "2026-11-22T17:48:01.623109"
     },
     {
       "asin": "B0BG8LZNYL",
@@ -112,7 +114,7 @@
       "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Audio",
-      "deal_price": "₹629",
+      "deal_price": "₹486",
       "deal_price_num": 629,
       "original_price": "₹1,490",
       "discount": "58% OFF",
@@ -128,7 +130,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-21T10:13:17.278484"
+      "posted_at": "2026-11-21T10:13:17.278484",
+      "verified_at": "2026-11-22T17:48:01.623109"
+    },
+    {
+      "asin": "B09YDFK58H",
+      "title": "Portronics Toad 23 Wireless Optical Mouse",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹279",
+      "deal_price_num": 279,
+      "original_price": "₹590",
+      "discount": "53% OFF",
+      "discount_num": 53,
+      "image": "https://m.media-amazon.com/images/I/51I3+C-G8YL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B09YDFK58H?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-22T02:27:11.220233",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-22T17:48:01.623109"
     },
     {
       "asin": "B0F7HBRNC5",
@@ -151,8 +180,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-20T13:22:19.444337"
+      "expired": true,
+      "posted_at": "2026-11-20T13:22:19.444337",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHMGMQHQ9PZWCU",
@@ -1159,7 +1189,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T15:51:43.658501",
+      "posted_at": "2026-11-22T17:48:01.486226",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1185,7 +1215,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T15:51:43.658514",
+      "posted_at": "2026-11-22T17:48:01.486236",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1211,7 +1241,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T15:51:43.658526",
+      "posted_at": "2026-11-22T17:48:01.486241",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
