@@ -71,6 +71,22 @@
       "video_id": "a0atpn1J8tM",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-11-20T21:09:21.018523"
+    },
+    {
+      "topic_id": "topic_05",
+      "theme": "Smartwatches & Fitness Trackers on Sale",
+      "max_price": 1499,
+      "asins": [
+        "B07L8KNP5F",
+        "B0DTK5HVRB"
+      ],
+      "titles": [
+        "ZEBRONICS Thunder Wireless Headphones",
+        "GOBOULT x Mustang Dyno Earbuds with 60H"
+      ],
+      "video_id": "YQGSOKz74ls",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-11-22T20:22:32.596997"
     }
   ]
 }
