@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-22T23:00:24.040021",
+  "updated_at": "2026-11-23T03:36:33.596015",
   "stats": {
-    "total_deals": 79,
+    "total_deals": 80,
     "active_deals": 4,
-    "expired_deals": 75,
-    "avg_discount": "70%",
+    "expired_deals": 76,
+    "avg_discount": "69%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-22T23:00:21.767063",
-      "verified_at": "2026-11-22T23:00:24.040021"
+      "verified_at": "2026-11-23T03:36:33.596015"
     },
     {
       "asin": "B0FP22HBH9",
@@ -106,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-22T17:47:59.385569",
-      "verified_at": "2026-11-22T23:00:24.040021"
+      "verified_at": "2026-11-23T03:36:33.596015"
     },
     {
       "asin": "B0FC2Y3XGV",
@@ -131,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-21T22:23:06.359045",
-      "verified_at": "2026-11-22T23:00:24.040021"
+      "verified_at": "2026-11-23T03:36:33.596015"
     },
     {
       "asin": "B0BG8LZNYL",
@@ -156,7 +156,33 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-21T10:13:17.278484",
-      "verified_at": "2026-11-22T23:00:24.040021"
+      "verified_at": "2026-11-23T03:36:33.596015"
+    },
+    {
+      "asin": "FK_PWBGR4KGHXQCZVSQ",
+      "title": "boAt 20000 mAh 22.5 W Slim Power Bank",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,499",
+      "deal_price_num": 1499,
+      "original_price": "₹4,499",
+      "discount": "66% OFF",
+      "discount_num": 66,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/l/i/7/-enriched-transparent-original-imahdthbcurxuh7a.png?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/boat-20000-mah-22-5-w-slim-power-bank/p/itm57b327e742304",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-23T03:36:29.157197",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-23T03:36:33.596015"
     },
     {
       "asin": "FK_SMWHMGMQHQ9PZWCU",
@@ -1214,7 +1240,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T23:00:23.944124",
+      "posted_at": "2026-11-23T03:36:33.443325",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1240,7 +1266,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T23:00:23.944132",
+      "posted_at": "2026-11-23T03:36:33.443337",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1266,7 +1292,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-22T23:00:23.944137",
+      "posted_at": "2026-11-23T03:36:33.443346",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
