@@ -871,5 +871,32 @@
     "price": "₹999",
     "discount": "78% OFF",
     "image": "https://m.media-amazon.com/images/I/61KNJav3S9L._SL1500_.jpg"
+  },
+  "FK_PWBGR4KGHXQCZVSQ": {
+    "asin": "FK_PWBGR4KGHXQCZVSQ",
+    "title": "boAt 20000 mAh 22.5 W Slim Power Bank",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Accessories",
+    "deal_price": "₹1,499",
+    "deal_price_num": 1499,
+    "original_price": "₹4,499",
+    "discount": "66% OFF",
+    "discount_num": 66,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/l/i/7/-enriched-transparent-original-imahdthbcurxuh7a.png?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/l/i/7/-enriched-transparent-original-imahdthbcurxuh7a.png?q=85",
+    "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/boat-20000-mah-22-5-w-slim-power-bank/p/itm57b327e742304",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 66% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-11-23T03:36:29.157185",
+    "timestamp": "2026-11-23T03:36:29.157197",
+    "price": "₹1,499"
   }
 }
