@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-23T13:39:36.191565",
+  "updated_at": "2026-11-23T19:43:59.015088",
   "stats": {
     "total_deals": 81,
     "active_deals": 3,
     "expired_deals": 78,
-    "avg_discount": "69%",
+    "avg_discount": "71%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383",
-      "verified_at": "2026-11-23T13:39:36.191565"
+      "posted_at": "2026-11-23T13:39:33.890383"
     },
     {
       "asin": "B08TV2P1N8",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T23:00:21.767063",
-      "verified_at": "2026-11-23T13:39:36.191565"
+      "posted_at": "2026-11-22T23:00:21.767063"
     },
     {
       "asin": "B0FP22HBH9",
@@ -130,59 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T17:47:59.385569",
-      "verified_at": "2026-11-23T13:39:36.191565"
-    },
-    {
-      "asin": "B0FC2Y3XGV",
-      "title": "boAt Airdopes 219",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹999",
-      "deal_price_num": 999,
-      "original_price": "₹3,990",
-      "discount": "75% OFF",
-      "discount_num": 75,
-      "image": "https://m.media-amazon.com/images/I/71FOccCOQmL.jpg",
-      "url": "https://amazon.in/dp/B0FC2Y3XGV?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-21T22:23:06.359045",
-      "expired_reason": "Product page removed (404)",
-      "expired_at": "2026-11-23T13:39:36.191565"
-    },
-    {
-      "asin": "B0BG8LZNYL",
-      "title": "Portronics Toad One Bluetooth Mouse with 2.4",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹629",
-      "deal_price_num": 629,
-      "original_price": "₹1,490",
-      "discount": "58% OFF",
-      "discount_num": 58,
-      "image": "https://m.media-amazon.com/images/I/51hZtBRUFBL.jpg",
-      "url": "https://amazon.in/dp/B0BG8LZNYL?tag=dealcircuit08-21",
-      "badge": "LOOT DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-11-21T10:13:17.278484",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-22T17:47:59.385569"
     },
     {
       "asin": "FK_PWBGR4KGHXQCZVSQ",
@@ -263,6 +209,32 @@
       "expired_at": "2026-11-22T17:48:01.623109"
     },
     {
+      "asin": "B0FC2Y3XGV",
+      "title": "boAt Airdopes 219",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹999",
+      "deal_price_num": 999,
+      "original_price": "₹3,990",
+      "discount": "75% OFF",
+      "discount_num": 75,
+      "image": "https://m.media-amazon.com/images/I/71FOccCOQmL.jpg",
+      "url": "https://amazon.in/dp/B0FC2Y3XGV?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-21T22:23:06.359045",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-23T13:39:36.191565"
+    },
+    {
       "asin": "FK_TMRHZQPW6WV8DCMP",
       "title": "HAVELLS Beard & Hair Trimmer|2-in-1 Special Blade|TypeC Fast Charge|BT4001 Trimmer 90 min  Runtime 7 Length Settings",
       "store": "Flipkart",
@@ -287,6 +259,31 @@
       "posted_at": "2026-11-21T17:31:02.434397",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-21T17:31:06.790929"
+    },
+    {
+      "asin": "B0BG8LZNYL",
+      "title": "Portronics Toad One Bluetooth Mouse with 2.4",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹629",
+      "deal_price_num": 629,
+      "original_price": "₹1,490",
+      "discount": "58% OFF",
+      "discount_num": 58,
+      "image": "https://m.media-amazon.com/images/I/51hZtBRUFBL.jpg",
+      "url": "https://amazon.in/dp/B0BG8LZNYL?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-21T10:13:17.278484",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0B7J7NF7Z",
@@ -1266,7 +1263,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-23T13:39:35.993745",
+      "posted_at": "2026-11-23T19:43:59.014724",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1292,7 +1289,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-23T13:39:35.993759",
+      "posted_at": "2026-11-23T19:43:59.014734",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1318,7 +1315,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-23T13:39:35.993767",
+      "posted_at": "2026-11-23T19:43:59.014740",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
