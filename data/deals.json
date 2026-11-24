@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-24T01:12:59.988187",
+  "updated_at": "2026-11-24T01:29:19.734831",
   "stats": {
     "total_deals": 82,
     "active_deals": 4,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842",
-      "verified_at": "2026-11-24T01:12:59.988187"
+      "posted_at": "2026-11-24T01:12:57.763842"
     },
     {
       "asin": "B01LXGXURD",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383",
-      "verified_at": "2026-11-24T01:12:59.988187"
+      "posted_at": "2026-11-23T13:39:33.890383"
     },
     {
       "asin": "B08TV2P1N8",
@@ -114,7 +112,7 @@
       "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Audio",
-      "deal_price": "₹1,199",
+      "deal_price": "₹999",
       "deal_price_num": 999,
       "original_price": "₹4,540",
       "discount": "78% OFF",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T23:00:21.767063",
-      "verified_at": "2026-11-24T01:12:59.988187"
+      "posted_at": "2026-11-22T23:00:21.767063"
     },
     {
       "asin": "B0FP22HBH9",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T17:47:59.385569",
-      "verified_at": "2026-11-24T01:12:59.988187"
+      "posted_at": "2026-11-22T17:47:59.385569"
     },
     {
       "asin": "FK_PWBGR4KGHXQCZVSQ",
@@ -1291,7 +1287,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T01:12:59.847119",
+      "posted_at": "2026-11-24T01:29:19.734350",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1317,7 +1313,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T01:12:59.847131",
+      "posted_at": "2026-11-24T01:29:19.734363",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1343,7 +1339,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T01:12:59.847138",
+      "posted_at": "2026-11-24T01:29:19.734371",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
