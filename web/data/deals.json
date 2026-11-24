@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-24T20:57:51.415789",
+  "updated_at": "2026-11-24T23:23:41.546355",
   "stats": {
     "total_deals": 84,
     "active_deals": 4,
     "expired_deals": 80,
-    "avg_discount": "65%",
+    "avg_discount": "64%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569",
-      "verified_at": "2026-11-24T20:57:51.415789"
+      "posted_at": "2026-11-24T20:57:49.158569"
     },
     {
       "asin": "B09DC9B71T",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842",
-      "verified_at": "2026-11-24T20:57:51.415789"
+      "posted_at": "2026-11-24T01:12:57.763842"
     },
     {
       "asin": "B01LXGXURD",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383",
-      "verified_at": "2026-11-24T20:57:51.415789"
+      "posted_at": "2026-11-23T13:39:33.890383"
     },
     {
       "asin": "B08TV2P1N8",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T23:00:21.767063",
-      "verified_at": "2026-11-24T20:57:51.415789"
-    },
-    {
-      "asin": "B0FP22HBH9",
-      "title": "OpenTech® Military-Grade Tempered Glass Screen Protector Compatible",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹298",
-      "deal_price_num": 298,
-      "original_price": "₹990",
-      "discount": "70% OFF",
-      "discount_num": 70,
-      "image": "https://m.media-amazon.com/images/I/6151QO9IlAL.jpg",
-      "url": "https://amazon.in/dp/B0FP22HBH9?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-22T17:47:59.385569",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-22T23:00:21.767063"
     },
     {
       "asin": "FK_SMWGMH4RUBYE7SHF",
@@ -234,6 +205,31 @@
       "posted_at": "2026-11-23T03:36:29.157197",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-23T03:36:33.596015"
+    },
+    {
+      "asin": "B0FP22HBH9",
+      "title": "OpenTech® Military-Grade Tempered Glass Screen Protector Compatible",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹298",
+      "deal_price_num": 298,
+      "original_price": "₹990",
+      "discount": "70% OFF",
+      "discount_num": 70,
+      "image": "https://m.media-amazon.com/images/I/6151QO9IlAL.jpg",
+      "url": "https://amazon.in/dp/B0FP22HBH9?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-22T17:47:59.385569",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHMGMQHQ9PZWCU",
@@ -1342,7 +1338,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T20:57:51.259588",
+      "posted_at": "2026-11-24T23:23:41.545984",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1368,7 +1364,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T20:57:51.259601",
+      "posted_at": "2026-11-24T23:23:41.545995",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1394,7 +1390,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T20:57:51.259608",
+      "posted_at": "2026-11-24T23:23:41.546002",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
