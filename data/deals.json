@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-24T19:17:12.679534",
+  "updated_at": "2026-11-24T20:57:51.415789",
   "stats": {
-    "total_deals": 83,
+    "total_deals": 84,
     "active_deals": 4,
-    "expired_deals": 79,
-    "avg_discount": "67%",
+    "expired_deals": 80,
+    "avg_discount": "65%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0B5LW5DFQ",
+      "title": "SanDisk Ultra 64GB USB 3.0 Pendrive",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹469",
+      "deal_price_num": 469,
+      "original_price": "₹1,090",
+      "discount": "57% OFF",
+      "discount_num": 57,
+      "image": "https://m.media-amazon.com/images/I/61DjwgS4cbL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0B5LW5DFQ?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-24T20:57:49.158569",
+      "verified_at": "2026-11-24T20:57:51.415789"
+    },
+    {
       "asin": "B09DC9B71T",
       "title": "Vaseline Cocoa Glow Serum In Lotion",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842"
+      "posted_at": "2026-11-24T01:12:57.763842",
+      "verified_at": "2026-11-24T20:57:51.415789"
     },
     {
       "asin": "B01LXGXURD",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383"
+      "posted_at": "2026-11-23T13:39:33.890383",
+      "verified_at": "2026-11-24T20:57:51.415789"
     },
     {
       "asin": "B08TV2P1N8",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T23:00:21.767063"
+      "posted_at": "2026-11-22T23:00:21.767063",
+      "verified_at": "2026-11-24T20:57:51.415789"
     },
     {
       "asin": "B0FP22HBH9",
@@ -151,8 +179,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-22T17:47:59.385569"
+      "expired": true,
+      "posted_at": "2026-11-22T17:47:59.385569",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWGMH4RUBYE7SHF",
@@ -1313,7 +1342,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T19:17:12.679170",
+      "posted_at": "2026-11-24T20:57:51.259588",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1339,7 +1368,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T19:17:12.679183",
+      "posted_at": "2026-11-24T20:57:51.259601",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1365,7 +1394,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T19:17:12.679189",
+      "posted_at": "2026-11-24T20:57:51.259608",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
