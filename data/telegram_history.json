@@ -912,5 +912,32 @@
     "price": "₹413",
     "discount": "56% OFF",
     "image": "https://m.media-amazon.com/images/I/510lEv3eifL.jpg"
+  },
+  "FK_SMWGMH4RUBYE7SHF": {
+    "asin": "FK_SMWGMH4RUBYE7SHF",
+    "title": "GOBOULT Drift BT Calling HD Display, 140+ Watchface, BT calling, IP68 Smartwatch",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Wearables",
+    "deal_price": "₹1,299",
+    "deal_price_num": 1299,
+    "original_price": "₹7,999",
+    "discount": "83% OFF",
+    "discount_num": 83,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/g/n/5/-enriched-transparent-original-imaherxuggamz6zv.png?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/g/n/5/-enriched-transparent-original-imaherxuggamz6zv.png?q=85",
+    "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/goboult-drift-bt-calling-hd-display-140-watchface-calling-ip68-smartwatch/p/itm44dae90456a3d",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 83% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-11-24T10:55:20.406184",
+    "timestamp": "2026-11-24T10:55:20.406195",
+    "price": "₹1,299"
   }
 }
