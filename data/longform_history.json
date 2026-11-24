@@ -87,6 +87,26 @@
       "video_id": "YQGSOKz74ls",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-11-22T20:22:32.596997"
+    },
+    {
+      "topic_id": "topic_06",
+      "theme": "Smartphone Photography & Creator Accessories",
+      "max_price": 699,
+      "asins": [
+        "B0CR7N9MD9",
+        "B0DB269JKH",
+        "B07T5DKR5D",
+        "B0D78Y3KRP"
+      ],
+      "titles": [
+        "Portronics Konnect X USB to Type C",
+        "Portronics Clamp M4 Car Smartphones Holder Stand",
+        "ZEBRONICS BRO 3.5mm Wired Earphones",
+        "pTron Bassbuds Astra in-Ear TWS Earbuds"
+      ],
+      "video_id": "5o8wotr_bSw",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-11-24T23:10:49.178713"
     }
   ]
 }
