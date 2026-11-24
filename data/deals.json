@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-24T01:29:19.734831",
+  "updated_at": "2026-11-24T10:55:25.005288",
   "stats": {
-    "total_deals": 82,
+    "total_deals": 83,
     "active_deals": 4,
-    "expired_deals": 78,
-    "avg_discount": "67%",
+    "expired_deals": 79,
+    "avg_discount": "70%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842"
+      "posted_at": "2026-11-24T01:12:57.763842",
+      "verified_at": "2026-11-24T10:55:25.005288"
     },
     {
       "asin": "B01LXGXURD",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383"
+      "posted_at": "2026-11-23T13:39:33.890383",
+      "verified_at": "2026-11-24T10:55:25.005288"
     },
     {
       "asin": "B08TV2P1N8",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T23:00:21.767063"
+      "posted_at": "2026-11-22T23:00:21.767063",
+      "verified_at": "2026-11-24T10:55:25.005288"
     },
     {
       "asin": "B0FP22HBH9",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-22T17:47:59.385569"
+      "posted_at": "2026-11-22T17:47:59.385569",
+      "verified_at": "2026-11-24T10:55:25.005288"
+    },
+    {
+      "asin": "FK_SMWGMH4RUBYE7SHF",
+      "title": "GOBOULT Drift BT Calling HD Display, 140+ Watchface, BT calling, IP68 Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,299",
+      "deal_price_num": 1299,
+      "original_price": "₹7,999",
+      "discount": "83% OFF",
+      "discount_num": 83,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/g/n/5/-enriched-transparent-original-imaherxuggamz6zv.png?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/goboult-drift-bt-calling-hd-display-140-watchface-calling-ip68-smartwatch/p/itm44dae90456a3d",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-24T10:55:20.406195",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-24T10:55:25.005288"
     },
     {
       "asin": "FK_PWBGR4KGHXQCZVSQ",
@@ -1287,7 +1317,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T01:29:19.734350",
+      "posted_at": "2026-11-24T10:55:24.861627",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1313,7 +1343,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T01:29:19.734363",
+      "posted_at": "2026-11-24T10:55:24.861639",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1339,7 +1369,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T01:29:19.734371",
+      "posted_at": "2026-11-24T10:55:24.861647",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
