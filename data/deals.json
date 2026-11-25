@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-25T13:47:51.424408",
+  "updated_at": "2026-11-25T18:22:11.364257",
   "stats": {
     "total_deals": 86,
     "active_deals": 3,
     "expired_deals": 83,
-    "avg_discount": "56%",
+    "avg_discount": "48%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T03:56:36.659093",
-      "verified_at": "2026-11-25T13:47:51.424408"
+      "posted_at": "2026-11-25T03:56:36.659093"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569",
-      "verified_at": "2026-11-25T13:47:51.424408"
+      "posted_at": "2026-11-24T20:57:49.158569"
     },
     {
       "asin": "B09DC9B71T",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842",
-      "verified_at": "2026-11-25T13:47:51.424408"
+      "posted_at": "2026-11-24T01:12:57.763842"
     },
     {
       "asin": "MY_HRX_RUNNER_SHOE",
@@ -160,31 +157,6 @@
       "expired_at": "2026-11-25T13:47:51.424408"
     },
     {
-      "asin": "B01LXGXURD",
-      "title": "Alan Jones Clothing Men’s Solid Zipper Hooded",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹499",
-      "deal_price_num": 499,
-      "original_price": "₹1,510",
-      "discount": "67% OFF",
-      "discount_num": 67,
-      "image": "https://m.media-amazon.com/images/I/61y6vD+CXtL.jpg",
-      "url": "https://amazon.in/dp/B01LXGXURD?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-23T13:39:33.890383",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "FK_SMWGMH4RUBYE7SHF",
       "title": "GOBOULT Drift BT Calling HD Display, 140+ Watchface, BT calling, IP68 Smartwatch",
       "store": "Flipkart",
@@ -209,6 +181,31 @@
       "posted_at": "2026-11-24T10:55:20.406195",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-24T10:55:25.005288"
+    },
+    {
+      "asin": "B01LXGXURD",
+      "title": "Alan Jones Clothing Men’s Solid Zipper Hooded",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹499",
+      "deal_price_num": 499,
+      "original_price": "₹1,510",
+      "discount": "67% OFF",
+      "discount_num": 67,
+      "image": "https://m.media-amazon.com/images/I/61y6vD+CXtL.jpg",
+      "url": "https://amazon.in/dp/B01LXGXURD?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-23T13:39:33.890383",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBGR4KGHXQCZVSQ",
@@ -1393,7 +1390,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T13:47:51.296630",
+      "posted_at": "2026-11-25T18:22:11.363770",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1419,7 +1416,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T13:47:51.296641",
+      "posted_at": "2026-11-25T18:22:11.363785",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1445,7 +1442,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T13:47:51.296647",
+      "posted_at": "2026-11-25T18:22:11.363794",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
