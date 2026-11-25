@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-25T13:23:09.904453",
+  "updated_at": "2026-11-25T13:47:51.424408",
   "stats": {
-    "total_deals": 85,
-    "active_deals": 4,
-    "expired_deals": 81,
-    "avg_discount": "52%",
+    "total_deals": 86,
+    "active_deals": 3,
+    "expired_deals": 83,
+    "avg_discount": "56%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T03:56:36.659093"
+      "posted_at": "2026-11-25T03:56:36.659093",
+      "verified_at": "2026-11-25T13:47:51.424408"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569"
+      "posted_at": "2026-11-24T20:57:49.158569",
+      "verified_at": "2026-11-25T13:47:51.424408"
     },
     {
       "asin": "B09DC9B71T",
@@ -128,7 +130,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842"
+      "posted_at": "2026-11-24T01:12:57.763842",
+      "verified_at": "2026-11-25T13:47:51.424408"
+    },
+    {
+      "asin": "MY_HRX_RUNNER_SHOE",
+      "title": "HRX by Hrithik Roshan Men Mesh Running Shoes",
+      "store": "Myntra",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹899",
+      "deal_price_num": 899,
+      "original_price": "₹2,999",
+      "discount": "70% OFF",
+      "discount_num": 70,
+      "image": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/394371/01/sv01/fnd/IND/fmt/png/Smashic-Comfort-Casual-Sneakers",
+      "url": "https://myntr.it/TT0Ifk1",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Myntra Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-25T13:47:48.524938",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-25T13:47:51.424408"
     },
     {
       "asin": "B01LXGXURD",
@@ -151,8 +180,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383"
+      "expired": true,
+      "posted_at": "2026-11-23T13:39:33.890383",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWGMH4RUBYE7SHF",
@@ -1363,7 +1393,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T13:23:09.904184",
+      "posted_at": "2026-11-25T13:47:51.296630",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1389,7 +1419,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T13:23:09.904192",
+      "posted_at": "2026-11-25T13:47:51.296641",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1415,7 +1445,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T13:23:09.904197",
+      "posted_at": "2026-11-25T13:47:51.296647",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
