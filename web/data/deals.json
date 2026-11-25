@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-24T23:23:41.546355",
+  "updated_at": "2026-11-25T03:56:38.892527",
   "stats": {
-    "total_deals": 84,
+    "total_deals": 85,
     "active_deals": 4,
-    "expired_deals": 80,
-    "avg_discount": "64%",
+    "expired_deals": 81,
+    "avg_discount": "57%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0CKF48RRR",
+      "title": "Simple Kind to Skin Refreshing Facial Wash",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹206",
+      "deal_price_num": 206,
+      "original_price": "₹290",
+      "discount": "31% OFF",
+      "discount_num": 31,
+      "image": "https://m.media-amazon.com/images/I/51FQerCM8yL.jpg",
+      "url": "https://amazon.in/dp/B0CKF48RRR?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-25T03:56:36.659093",
+      "verified_at": "2026-11-25T03:56:38.892527"
+    },
+    {
       "asin": "B0B5LW5DFQ",
       "title": "SanDisk Ultra 64GB USB 3.0 Pendrive",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569"
+      "posted_at": "2026-11-24T20:57:49.158569",
+      "verified_at": "2026-11-25T03:56:38.892527"
     },
     {
       "asin": "B09DC9B71T",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842"
+      "posted_at": "2026-11-24T01:12:57.763842",
+      "verified_at": "2026-11-25T03:56:38.892527"
     },
     {
       "asin": "B01LXGXURD",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383"
+      "posted_at": "2026-11-23T13:39:33.890383",
+      "verified_at": "2026-11-25T03:56:38.892527"
     },
     {
       "asin": "B08TV2P1N8",
@@ -151,8 +179,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-22T23:00:21.767063"
+      "expired": true,
+      "posted_at": "2026-11-22T23:00:21.767063",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWGMH4RUBYE7SHF",
@@ -1338,7 +1367,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T23:23:41.545984",
+      "posted_at": "2026-11-25T03:56:38.741109",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1364,7 +1393,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T23:23:41.545995",
+      "posted_at": "2026-11-25T03:56:38.741121",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1390,7 +1419,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-24T23:23:41.546002",
+      "posted_at": "2026-11-25T03:56:38.741128",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
