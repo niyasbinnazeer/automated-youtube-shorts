@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-25T18:22:11.364257",
+  "updated_at": "2026-11-25T22:52:54.856937",
   "stats": {
-    "total_deals": 86,
-    "active_deals": 3,
+    "total_deals": 87,
+    "active_deals": 4,
     "expired_deals": 83,
-    "avg_discount": "48%",
+    "avg_discount": "47%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0DKNVJ2XH",
+      "title": "Boldfit Sweatshirt for Man Zipper Hoodies Jackets",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹799",
+      "deal_price_num": 799,
+      "original_price": "₹1,500",
+      "discount": "47% OFF",
+      "discount_num": 47,
+      "image": "https://m.media-amazon.com/images/I/61Yfxb8l2lL.jpg",
+      "url": "https://amazon.in/dp/B0DKNVJ2XH?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-25T22:52:52.624507",
+      "verified_at": "2026-11-25T22:52:54.856937"
+    },
+    {
       "asin": "B0CKF48RRR",
       "title": "Simple Kind to Skin Refreshing Facial Wash",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T03:56:36.659093"
+      "posted_at": "2026-11-25T03:56:36.659093",
+      "verified_at": "2026-11-25T22:52:54.856937"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569"
+      "posted_at": "2026-11-24T20:57:49.158569",
+      "verified_at": "2026-11-25T22:52:54.856937"
     },
     {
       "asin": "B09DC9B71T",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842"
+      "posted_at": "2026-11-24T01:12:57.763842",
+      "verified_at": "2026-11-25T22:52:54.856937"
     },
     {
       "asin": "MY_HRX_RUNNER_SHOE",
@@ -1390,7 +1418,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T18:22:11.363770",
+      "posted_at": "2026-11-25T22:52:54.703616",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1416,7 +1444,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T18:22:11.363785",
+      "posted_at": "2026-11-25T22:52:54.703629",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1442,7 +1470,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T18:22:11.363794",
+      "posted_at": "2026-11-25T22:52:54.703636",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
