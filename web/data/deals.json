@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-25T03:56:38.892527",
+  "updated_at": "2026-11-25T13:23:09.904453",
   "stats": {
     "total_deals": 85,
     "active_deals": 4,
     "expired_deals": 81,
-    "avg_discount": "57%",
+    "avg_discount": "52%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T03:56:36.659093",
-      "verified_at": "2026-11-25T03:56:38.892527"
+      "posted_at": "2026-11-25T03:56:36.659093"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569",
-      "verified_at": "2026-11-25T03:56:38.892527"
+      "posted_at": "2026-11-24T20:57:49.158569"
     },
     {
       "asin": "B09DC9B71T",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T01:12:57.763842",
-      "verified_at": "2026-11-25T03:56:38.892527"
+      "posted_at": "2026-11-24T01:12:57.763842"
     },
     {
       "asin": "B01LXGXURD",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-23T13:39:33.890383",
-      "verified_at": "2026-11-25T03:56:38.892527"
-    },
-    {
-      "asin": "B08TV2P1N8",
-      "title": "boAt Airdopes 141 Bluetooth TWS Earbuds",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹999",
-      "deal_price_num": 999,
-      "original_price": "₹4,540",
-      "discount": "78% OFF",
-      "discount_num": 78,
-      "image": "https://m.media-amazon.com/images/I/61KNJav3S9L._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B08TV2P1N8?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-22T23:00:21.767063",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-23T13:39:33.890383"
     },
     {
       "asin": "FK_SMWGMH4RUBYE7SHF",
@@ -234,6 +205,31 @@
       "posted_at": "2026-11-23T03:36:29.157197",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-23T03:36:33.596015"
+    },
+    {
+      "asin": "B08TV2P1N8",
+      "title": "boAt Airdopes 141 Bluetooth TWS Earbuds",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹999",
+      "deal_price_num": 999,
+      "original_price": "₹4,540",
+      "discount": "78% OFF",
+      "discount_num": 78,
+      "image": "https://m.media-amazon.com/images/I/61KNJav3S9L._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B08TV2P1N8?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-22T23:00:21.767063",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0FP22HBH9",
@@ -1367,7 +1363,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T03:56:38.741109",
+      "posted_at": "2026-11-25T13:23:09.904184",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1393,7 +1389,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T03:56:38.741121",
+      "posted_at": "2026-11-25T13:23:09.904192",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1419,7 +1415,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T03:56:38.741128",
+      "posted_at": "2026-11-25T13:23:09.904197",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
