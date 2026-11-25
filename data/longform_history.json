@@ -107,6 +107,20 @@
       "video_id": "5o8wotr_bSw",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-11-24T23:10:49.178713"
+    },
+    {
+      "topic_id": "topic_07",
+      "theme": "Gaming Mice, Pads & Low-Latency Gear",
+      "max_price": 999,
+      "asins": [
+        "B0HBJZHD8C"
+      ],
+      "titles": [
+        "USB-C Headphones"
+      ],
+      "video_id": "gZz97ZRq_Ag",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-11-25T22:25:45.898740"
     }
   ]
 }
