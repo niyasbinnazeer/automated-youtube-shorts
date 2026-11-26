@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-26T14:27:58.065633",
+  "updated_at": "2026-11-26T18:03:11.768764",
   "stats": {
     "total_deals": 89,
     "active_deals": 4,
     "expired_deals": 85,
-    "avg_discount": "56%",
+    "avg_discount": "49%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T04:38:06.563662",
-      "verified_at": "2026-11-26T14:27:58.065633"
+      "posted_at": "2026-11-26T04:38:06.563662"
     },
     {
       "asin": "B0DKNVJ2XH",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T22:52:52.624507",
-      "verified_at": "2026-11-26T14:27:58.065633"
+      "posted_at": "2026-11-25T22:52:52.624507"
     },
     {
       "asin": "B0CKF48RRR",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T03:56:36.659093",
-      "verified_at": "2026-11-26T14:27:58.065633"
+      "posted_at": "2026-11-25T03:56:36.659093"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -139,7 +136,7 @@
       "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹1,499",
+      "deal_price": "₹469",
       "deal_price_num": 469,
       "original_price": "₹1,090",
       "discount": "57% OFF",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569",
-      "verified_at": "2026-11-26T14:27:58.065633"
+      "posted_at": "2026-11-24T20:57:49.158569"
     },
     {
       "asin": "FK_ACCHY2JNQC6EEGWV",
@@ -1469,7 +1465,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T14:27:57.969477",
+      "posted_at": "2026-11-26T18:03:11.768479",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1495,7 +1491,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T14:27:57.969485",
+      "posted_at": "2026-11-26T18:03:11.768487",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1521,7 +1517,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T14:27:57.969489",
+      "posted_at": "2026-11-26T18:03:11.768492",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
