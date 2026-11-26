@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-26T04:38:08.763965",
+  "updated_at": "2026-11-26T13:03:26.543365",
   "stats": {
     "total_deals": 88,
     "active_deals": 4,
     "expired_deals": 84,
-    "avg_discount": "50%",
+    "avg_discount": "49%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T04:38:06.563662",
-      "verified_at": "2026-11-26T04:38:08.763965"
+      "posted_at": "2026-11-26T04:38:06.563662"
     },
     {
       "asin": "B0DKNVJ2XH",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T22:52:52.624507",
-      "verified_at": "2026-11-26T04:38:08.763965"
+      "posted_at": "2026-11-25T22:52:52.624507"
     },
     {
       "asin": "B0CKF48RRR",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T03:56:36.659093",
-      "verified_at": "2026-11-26T04:38:08.763965"
+      "posted_at": "2026-11-25T03:56:36.659093"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569",
-      "verified_at": "2026-11-26T04:38:08.763965"
-    },
-    {
-      "asin": "B09DC9B71T",
-      "title": "Vaseline Cocoa Glow Serum In Lotion",
-      "store": "Amazon India",
-      "category": "beauty",
-      "category_label": "Beauty & Care",
-      "deal_price": "₹413",
-      "deal_price_num": 413,
-      "original_price": "₹930",
-      "discount": "56% OFF",
-      "discount_num": 56,
-      "image": "https://m.media-amazon.com/images/I/510lEv3eifL.jpg",
-      "url": "https://amazon.in/dp/B09DC9B71T?tag=dealcircuit08-21",
-      "badge": "LOOT DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-11-24T01:12:57.763842",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-24T20:57:49.158569"
     },
     {
       "asin": "MY_HRX_RUNNER_SHOE",
@@ -234,6 +205,31 @@
       "posted_at": "2026-11-24T10:55:20.406195",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-24T10:55:25.005288"
+    },
+    {
+      "asin": "B09DC9B71T",
+      "title": "Vaseline Cocoa Glow Serum In Lotion",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹413",
+      "deal_price_num": 413,
+      "original_price": "₹930",
+      "discount": "56% OFF",
+      "discount_num": 56,
+      "image": "https://m.media-amazon.com/images/I/510lEv3eifL.jpg",
+      "url": "https://amazon.in/dp/B09DC9B71T?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-24T01:12:57.763842",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B01LXGXURD",
@@ -1443,7 +1439,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T04:38:08.640977",
+      "posted_at": "2026-11-26T13:03:26.542898",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1469,7 +1465,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T04:38:08.640988",
+      "posted_at": "2026-11-26T13:03:26.542911",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1495,7 +1491,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T04:38:08.640994",
+      "posted_at": "2026-11-26T13:03:26.542919",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
