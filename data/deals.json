@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-25T22:52:54.856937",
+  "updated_at": "2026-11-26T04:38:08.763965",
   "stats": {
-    "total_deals": 87,
+    "total_deals": 88,
     "active_deals": 4,
-    "expired_deals": 83,
-    "avg_discount": "47%",
+    "expired_deals": 84,
+    "avg_discount": "50%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0BRL1DBR5",
+      "title": "YOHO Drizzle Soft Slippers for Women",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹559",
+      "deal_price_num": 559,
+      "original_price": "₹1,510",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://m.media-amazon.com/images/I/51rHn5Af9+L.jpg",
+      "url": "https://amazon.in/dp/B0BRL1DBR5?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-26T04:38:06.563662",
+      "verified_at": "2026-11-26T04:38:08.763965"
+    },
+    {
       "asin": "B0DKNVJ2XH",
       "title": "Boldfit Sweatshirt for Man Zipper Hoodies Jackets",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-25T22:52:52.624507",
-      "verified_at": "2026-11-25T22:52:54.856937"
+      "verified_at": "2026-11-26T04:38:08.763965"
     },
     {
       "asin": "B0CKF48RRR",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-25T03:56:36.659093",
-      "verified_at": "2026-11-25T22:52:54.856937"
+      "verified_at": "2026-11-26T04:38:08.763965"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -131,7 +156,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-24T20:57:49.158569",
-      "verified_at": "2026-11-25T22:52:54.856937"
+      "verified_at": "2026-11-26T04:38:08.763965"
     },
     {
       "asin": "B09DC9B71T",
@@ -154,9 +179,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
+      "expired": true,
       "posted_at": "2026-11-24T01:12:57.763842",
-      "verified_at": "2026-11-25T22:52:54.856937"
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "MY_HRX_RUNNER_SHOE",
@@ -1418,7 +1443,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T22:52:54.703616",
+      "posted_at": "2026-11-26T04:38:08.640977",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1444,7 +1469,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T22:52:54.703629",
+      "posted_at": "2026-11-26T04:38:08.640988",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1470,7 +1495,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-25T22:52:54.703636",
+      "posted_at": "2026-11-26T04:38:08.640994",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
