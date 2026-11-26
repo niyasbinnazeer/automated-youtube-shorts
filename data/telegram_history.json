@@ -994,5 +994,32 @@
     "price": "₹559",
     "discount": "63% OFF",
     "image": "https://m.media-amazon.com/images/I/51rHn5Af9+L.jpg"
+  },
+  "FK_ACCHY2JNQC6EEGWV": {
+    "asin": "FK_ACCHY2JNQC6EEGWV",
+    "title": "GOBOULT Y1 Pro with 4 Mic ENC, 60Hrs Battery Life, Fast Charging, 5.3v Bluetooth",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Audio",
+    "deal_price": "₹999",
+    "deal_price_num": 999,
+    "original_price": "₹5,999",
+    "discount": "83% OFF",
+    "discount_num": 83,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/s/x/g/-original-imahsnmabzfby44u.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/s/x/g/-original-imahsnmabzfby44u.jpeg?q=85",
+    "url": "https://fktr.in/mh1kW3C",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 83% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-11-26T14:27:53.745980",
+    "timestamp": "2026-11-26T14:27:53.745992",
+    "price": "₹999"
   }
 }
