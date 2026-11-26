@@ -121,6 +121,20 @@
       "video_id": "gZz97ZRq_Ag",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-11-25T22:25:45.898740"
+    },
+    {
+      "topic_id": "topic_08",
+      "theme": "High-Speed Pendrives, SD Cards & USB Hubs",
+      "max_price": 699,
+      "asins": [
+        "B0H8TCFL8X"
+      ],
+      "titles": [
+        "GOBOULT WiredX 500 Earphones with Type-C Input"
+      ],
+      "video_id": "z9lOk28OfW8",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-11-26T22:18:29.308425"
     }
   ]
 }
