@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-26T13:03:26.543365",
+  "updated_at": "2026-11-26T14:27:58.065633",
   "stats": {
-    "total_deals": 88,
+    "total_deals": 89,
     "active_deals": 4,
-    "expired_deals": 84,
-    "avg_discount": "49%",
+    "expired_deals": 85,
+    "avg_discount": "56%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T04:38:06.563662"
+      "posted_at": "2026-11-26T04:38:06.563662",
+      "verified_at": "2026-11-26T14:27:58.065633"
     },
     {
       "asin": "B0DKNVJ2XH",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T22:52:52.624507"
+      "posted_at": "2026-11-25T22:52:52.624507",
+      "verified_at": "2026-11-26T14:27:58.065633"
     },
     {
       "asin": "B0CKF48RRR",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T03:56:36.659093"
+      "posted_at": "2026-11-25T03:56:36.659093",
+      "verified_at": "2026-11-26T14:27:58.065633"
     },
     {
       "asin": "B0B5LW5DFQ",
@@ -136,7 +139,7 @@
       "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹469",
+      "deal_price": "₹1,499",
       "deal_price_num": 469,
       "original_price": "₹1,090",
       "discount": "57% OFF",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-24T20:57:49.158569"
+      "posted_at": "2026-11-24T20:57:49.158569",
+      "verified_at": "2026-11-26T14:27:58.065633"
+    },
+    {
+      "asin": "FK_ACCHY2JNQC6EEGWV",
+      "title": "GOBOULT Y1 Pro with 4 Mic ENC, 60Hrs Battery Life, Fast Charging, 5.3v Bluetooth",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹999",
+      "deal_price_num": 999,
+      "original_price": "₹5,999",
+      "discount": "83% OFF",
+      "discount_num": 83,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/s/x/g/-original-imahsnmabzfby44u.jpeg?q=85",
+      "url": "https://fktr.in/mh1kW3C",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-26T14:27:53.745992",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-26T14:27:58.065633"
     },
     {
       "asin": "MY_HRX_RUNNER_SHOE",
@@ -1439,7 +1469,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T13:03:26.542898",
+      "posted_at": "2026-11-26T14:27:57.969477",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1465,7 +1495,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T13:03:26.542911",
+      "posted_at": "2026-11-26T14:27:57.969485",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1491,7 +1521,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T13:03:26.542919",
+      "posted_at": "2026-11-26T14:27:57.969489",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
