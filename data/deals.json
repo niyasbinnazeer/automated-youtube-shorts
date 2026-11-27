@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-27T12:59:53.369931",
+  "updated_at": "2026-11-27T14:50:22.343769",
   "stats": {
-    "total_deals": 91,
+    "total_deals": 92,
     "active_deals": 4,
-    "expired_deals": 87,
-    "avg_discount": "54%",
+    "expired_deals": 88,
+    "avg_discount": "59%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T05:00:32.090691"
+      "posted_at": "2026-11-27T05:00:32.090691",
+      "verified_at": "2026-11-27T14:50:22.343769"
     },
     {
       "asin": "B0C4PVS224",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T23:11:25.966074"
+      "posted_at": "2026-11-26T23:11:25.966074",
+      "verified_at": "2026-11-27T14:50:22.343769"
     },
     {
       "asin": "B0BRL1DBR5",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T04:38:06.563662"
+      "posted_at": "2026-11-26T04:38:06.563662",
+      "verified_at": "2026-11-27T14:50:22.343769"
     },
     {
       "asin": "B0DKNVJ2XH",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-25T22:52:52.624507"
+      "posted_at": "2026-11-25T22:52:52.624507",
+      "verified_at": "2026-11-27T14:50:22.343769"
+    },
+    {
+      "asin": "FK_SMWHNVR9ZXH7CAMY",
+      "title": "Noise Icon Rise Max 2.0\" Display, BT Calling, Functional Rotating Crown,60+ Sport Mode Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,099",
+      "deal_price_num": 1099,
+      "original_price": "₹4,999",
+      "discount": "78% OFF",
+      "discount_num": 78,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/t/z/9/-original-imahstbsyj5gnkkz.jpeg?q=85",
+      "url": "https://fktr.in/Kelix4u",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-27T14:50:17.449890",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-27T14:50:22.343769"
     },
     {
       "asin": "FK_ACCHY2JNQC6EEGWV",
@@ -1515,7 +1545,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-27T12:59:53.369633",
+      "posted_at": "2026-11-27T14:50:22.217920",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1541,7 +1571,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-27T12:59:53.369641",
+      "posted_at": "2026-11-27T14:50:22.217930",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1567,7 +1597,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-27T12:59:53.369646",
+      "posted_at": "2026-11-27T14:50:22.217936",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
