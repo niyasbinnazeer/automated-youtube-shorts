@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T21:20:55.109034",
+  "updated_at": "2026-11-28T21:30:34.988260",
   "stats": {
     "total_deals": 96,
     "active_deals": 5,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T21:20:52.936791",
-      "verified_at": "2026-11-28T21:20:55.109034"
+      "posted_at": "2026-11-28T21:20:52.936791"
     },
     {
       "asin": "B0H74SZKHV",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T04:43:47.453974",
-      "verified_at": "2026-11-28T21:20:55.109034"
+      "posted_at": "2026-11-28T04:43:47.453974"
     },
     {
       "asin": "B08LQRXXNB",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T23:06:09.692806",
-      "verified_at": "2026-11-28T21:20:55.109034"
+      "posted_at": "2026-11-27T23:06:09.692806"
     },
     {
       "asin": "B008QTK47Q",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T05:00:32.090691",
-      "verified_at": "2026-11-28T21:20:55.109034"
+      "posted_at": "2026-11-27T05:00:32.090691"
     },
     {
       "asin": "B0C4PVS224",
@@ -180,8 +176,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T23:11:25.966074",
-      "verified_at": "2026-11-28T21:20:55.109034"
+      "posted_at": "2026-11-26T23:11:25.966074"
     },
     {
       "asin": "FK_TMRHR9UARSZZCMJZ",
@@ -1646,7 +1641,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T21:20:55.005727",
+      "posted_at": "2026-11-28T21:30:34.987898",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1672,7 +1667,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T21:20:55.005736",
+      "posted_at": "2026-11-28T21:30:34.987909",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1698,7 +1693,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T21:20:55.005741",
+      "posted_at": "2026-11-28T21:30:34.987917",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
