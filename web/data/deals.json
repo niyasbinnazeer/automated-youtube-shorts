@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28T04:43:49.661654",
+  "updated_at": "2026-11-28T12:12:59.692654",
   "stats": {
     "total_deals": 94,
     "active_deals": 4,
     "expired_deals": 90,
-    "avg_discount": "52%",
+    "avg_discount": "49%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T04:43:47.453974",
-      "verified_at": "2026-11-28T04:43:49.661654"
+      "posted_at": "2026-11-28T04:43:47.453974"
     },
     {
       "asin": "B08LQRXXNB",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T23:06:09.692806",
-      "verified_at": "2026-11-28T04:43:49.661654"
+      "posted_at": "2026-11-27T23:06:09.692806"
     },
     {
       "asin": "B008QTK47Q",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T05:00:32.090691",
-      "verified_at": "2026-11-28T04:43:49.661654"
+      "posted_at": "2026-11-27T05:00:32.090691"
     },
     {
       "asin": "B0C4PVS224",
@@ -139,7 +136,7 @@
       "store": "Amazon India",
       "category": "audio",
       "category_label": "Electronics & Audio",
-      "deal_price": "₹285",
+      "deal_price": "₹275",
       "deal_price_num": 275,
       "original_price": "₹700",
       "discount": "61% OFF",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T23:11:25.966074",
-      "verified_at": "2026-11-28T04:43:49.661654"
-    },
-    {
-      "asin": "B0BRL1DBR5",
-      "title": "YOHO Drizzle Soft Slippers for Women",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹559",
-      "deal_price_num": 559,
-      "original_price": "₹1,510",
-      "discount": "63% OFF",
-      "discount_num": 63,
-      "image": "https://m.media-amazon.com/images/I/51rHn5Af9+L.jpg",
-      "url": "https://amazon.in/dp/B0BRL1DBR5?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-26T04:38:06.563662",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-26T23:11:25.966074"
     },
     {
       "asin": "FK_SMWHNVR9ZXH7CAMY",
@@ -234,6 +205,31 @@
       "posted_at": "2026-11-26T14:27:53.745992",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-26T14:27:58.065633"
+    },
+    {
+      "asin": "B0BRL1DBR5",
+      "title": "YOHO Drizzle Soft Slippers for Women",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹559",
+      "deal_price_num": 559,
+      "original_price": "₹1,510",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://m.media-amazon.com/images/I/51rHn5Af9+L.jpg",
+      "url": "https://amazon.in/dp/B0BRL1DBR5?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-26T04:38:06.563662",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DKNVJ2XH",
@@ -1595,7 +1591,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T04:43:49.549321",
+      "posted_at": "2026-11-28T12:12:59.692331",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1621,7 +1617,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T04:43:49.549331",
+      "posted_at": "2026-11-28T12:12:59.692341",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1647,7 +1643,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T04:43:49.549336",
+      "posted_at": "2026-11-28T12:12:59.692346",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
