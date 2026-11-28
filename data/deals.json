@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28T16:33:25.126528",
+  "updated_at": "2026-11-28T21:20:55.109034",
   "stats": {
-    "total_deals": 95,
-    "active_deals": 4,
+    "total_deals": 96,
+    "active_deals": 5,
     "expired_deals": 91,
-    "avg_discount": "49%",
+    "avg_discount": "45%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0B4RZ3XNP",
+      "title": "Milton Aura 1000 Thermosteel Water Bottle",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹889",
+      "deal_price_num": 889,
+      "original_price": "₹1,270",
+      "discount": "30% OFF",
+      "discount_num": 30,
+      "image": "https://m.media-amazon.com/images/I/61SHImx3ixL.jpg",
+      "url": "https://amazon.in/dp/B0B4RZ3XNP?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-11-28T21:20:52.936791",
+      "verified_at": "2026-11-28T21:20:55.109034"
+    },
+    {
       "asin": "B0H74SZKHV",
       "title": "Xiaomi Power Bank 5i 20000mAh 67W Turbo",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T04:43:47.453974"
+      "posted_at": "2026-11-28T04:43:47.453974",
+      "verified_at": "2026-11-28T21:20:55.109034"
     },
     {
       "asin": "B08LQRXXNB",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T23:06:09.692806"
+      "posted_at": "2026-11-27T23:06:09.692806",
+      "verified_at": "2026-11-28T21:20:55.109034"
     },
     {
       "asin": "B008QTK47Q",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T05:00:32.090691"
+      "posted_at": "2026-11-27T05:00:32.090691",
+      "verified_at": "2026-11-28T21:20:55.109034"
     },
     {
       "asin": "B0C4PVS224",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T23:11:25.966074"
+      "posted_at": "2026-11-26T23:11:25.966074",
+      "verified_at": "2026-11-28T21:20:55.109034"
     },
     {
       "asin": "FK_TMRHR9UARSZZCMJZ",
@@ -1617,7 +1646,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T16:33:25.126166",
+      "posted_at": "2026-11-28T21:20:55.005727",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1643,7 +1672,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T16:33:25.126176",
+      "posted_at": "2026-11-28T21:20:55.005736",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1669,7 +1698,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T16:33:25.126182",
+      "posted_at": "2026-11-28T21:20:55.005741",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
