@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28T12:12:59.692654",
+  "updated_at": "2026-11-28T13:38:53.393441",
   "stats": {
-    "total_deals": 94,
+    "total_deals": 95,
     "active_deals": 4,
-    "expired_deals": 90,
-    "avg_discount": "49%",
+    "expired_deals": 91,
+    "avg_discount": "54%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T04:43:47.453974"
+      "posted_at": "2026-11-28T04:43:47.453974",
+      "verified_at": "2026-11-28T13:38:53.393441"
     },
     {
       "asin": "B08LQRXXNB",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T23:06:09.692806"
+      "posted_at": "2026-11-27T23:06:09.692806",
+      "verified_at": "2026-11-28T13:38:53.393441"
     },
     {
       "asin": "B008QTK47Q",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T05:00:32.090691"
+      "posted_at": "2026-11-27T05:00:32.090691",
+      "verified_at": "2026-11-28T13:38:53.393441"
     },
     {
       "asin": "B0C4PVS224",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-26T23:11:25.966074"
+      "posted_at": "2026-11-26T23:11:25.966074",
+      "verified_at": "2026-11-28T13:38:53.393441"
+    },
+    {
+      "asin": "FK_TMRHR9UARSZZCMJZ",
+      "title": "one amore T9 Professional Buddha Trimmer 02 Trimmer 60 min  Runtime 3 Length Settings",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹215",
+      "deal_price_num": 215,
+      "original_price": "₹799",
+      "discount": "73% OFF",
+      "discount_num": 73,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/r/7/5/0-25-4-mm-t9-professional-buddha-trimmer-02-stainless-steel-original-imahr9tbfdkfwhdh.jpeg?q=85",
+      "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/one-amore-t9-professional-buddha-trimmer-02-60-min-runtime-3-length-settings/p/itmf74c98ff7419b",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-28T13:38:48.995285",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-28T13:38:53.393441"
     },
     {
       "asin": "FK_SMWHNVR9ZXH7CAMY",
@@ -1591,7 +1621,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T12:12:59.692331",
+      "posted_at": "2026-11-28T13:38:53.263855",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1617,7 +1647,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T12:12:59.692341",
+      "posted_at": "2026-11-28T13:38:53.263866",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1643,7 +1673,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T12:12:59.692346",
+      "posted_at": "2026-11-28T13:38:53.263872",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },

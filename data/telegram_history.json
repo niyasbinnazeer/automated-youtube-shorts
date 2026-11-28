@@ -1076,5 +1076,32 @@
     "price": "₹3,299",
     "discount": "45% OFF",
     "image": "https://m.media-amazon.com/images/I/513FWGu6CWL.jpg"
+  },
+  "FK_TMRHR9UARSZZCMJZ": {
+    "asin": "FK_TMRHR9UARSZZCMJZ",
+    "title": "one amore T9 Professional Buddha Trimmer 02 Trimmer 60 min  Runtime 3 Length Settings",
+    "store": "Flipkart",
+    "category": "beauty",
+    "category_label": "Beauty & Grooming",
+    "deal_price": "₹215",
+    "deal_price_num": 215,
+    "original_price": "₹799",
+    "discount": "73% OFF",
+    "discount_num": 73,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/r/7/5/0-25-4-mm-t9-professional-buddha-trimmer-02-stainless-steel-original-imahr9tbfdkfwhdh.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/r/7/5/0-25-4-mm-t9-professional-buddha-trimmer-02-stainless-steel-original-imahr9tbfdkfwhdh.jpeg?q=85",
+    "url": "https://earnkaro.com/deals?r=5775925&url=https%3A//www.flipkart.com/one-amore-t9-professional-buddha-trimmer-02-60-min-runtime-3-length-settings/p/itmf74c98ff7419b",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 73% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-11-28T13:38:48.995275",
+    "timestamp": "2026-11-28T13:38:48.995285",
+    "price": "₹215"
   }
 }
