@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-29T02:24:35.321410",
+  "updated_at": "2026-11-29T10:46:02.188634",
   "stats": {
-    "total_deals": 97,
-    "active_deals": 5,
-    "expired_deals": 92,
-    "avg_discount": "50%",
+    "total_deals": 98,
+    "active_deals": 4,
+    "expired_deals": 94,
+    "avg_discount": "53%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-11-29T02:24:33.117655",
-      "verified_at": "2026-11-29T02:24:35.321410"
+      "verified_at": "2026-11-29T10:46:02.188634"
     },
     {
       "asin": "B0B4RZ3XNP",
@@ -106,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-28T21:20:52.936791",
-      "verified_at": "2026-11-29T02:24:35.321410"
+      "verified_at": "2026-11-29T10:46:02.188634"
     },
     {
       "asin": "B0H74SZKHV",
@@ -131,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-28T04:43:47.453974",
-      "verified_at": "2026-11-29T02:24:35.321410"
+      "verified_at": "2026-11-29T10:46:02.188634"
     },
     {
       "asin": "B08LQRXXNB",
@@ -156,7 +156,33 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-11-27T23:06:09.692806",
-      "verified_at": "2026-11-29T02:24:35.321410"
+      "verified_at": "2026-11-29T10:46:02.188634"
+    },
+    {
+      "asin": "FK_ACCH3CZ2UANYYPNZ",
+      "title": "TRIGGR Kraken X1 Plus with Dual Pairing, Battery Display, Quad ENC, 70H Battery, v5.3 Bluetooth Gaming",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹799",
+      "deal_price_num": 799,
+      "original_price": "₹3,999",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/n/w/d/-original-imahtec3chq5fh8j.jpeg?q=85",
+      "url": "https://fktr.in/Zl9sVq2",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-29T10:45:58.097208",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-29T10:46:02.188634"
     },
     {
       "asin": "B008QTK47Q",
@@ -179,33 +205,8 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-27T05:00:32.090691",
-      "verified_at": "2026-11-29T02:24:35.321410"
-    },
-    {
-      "asin": "B0C4PVS224",
-      "title": "XIAOMI Mi 33W Fast Charging Cable USB",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹275",
-      "deal_price_num": 275,
-      "original_price": "₹700",
-      "discount": "61% OFF",
-      "discount_num": 61,
-      "image": "https://m.media-amazon.com/images/I/51AMGrSb7lL.jpg",
-      "url": "https://amazon.in/dp/B0C4PVS224?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-26T23:11:25.966074",
+      "posted_at": "2026-11-27T05:00:32.090691",
       "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
@@ -259,6 +260,31 @@
       "posted_at": "2026-11-27T14:50:17.449890",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-27T14:50:22.343769"
+    },
+    {
+      "asin": "B0C4PVS224",
+      "title": "XIAOMI Mi 33W Fast Charging Cable USB",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹275",
+      "deal_price_num": 275,
+      "original_price": "₹700",
+      "discount": "61% OFF",
+      "discount_num": 61,
+      "image": "https://m.media-amazon.com/images/I/51AMGrSb7lL.jpg",
+      "url": "https://amazon.in/dp/B0C4PVS224?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-26T23:11:25.966074",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHY2JNQC6EEGWV",
@@ -1671,7 +1697,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-29T02:24:35.191840",
+      "posted_at": "2026-11-29T10:46:02.034547",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1697,7 +1723,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-29T02:24:35.191851",
+      "posted_at": "2026-11-29T10:46:02.034561",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1723,7 +1749,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-29T02:24:35.191861",
+      "posted_at": "2026-11-29T10:46:02.034568",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
