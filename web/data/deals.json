@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-29T10:46:02.188634",
+  "updated_at": "2026-11-29T12:27:41.770072",
   "stats": {
     "total_deals": 98,
     "active_deals": 4,
     "expired_deals": 94,
-    "avg_discount": "53%",
+    "avg_discount": "47%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-29T02:24:33.117655",
-      "verified_at": "2026-11-29T10:46:02.188634"
+      "posted_at": "2026-11-29T02:24:33.117655"
     },
     {
       "asin": "B0B4RZ3XNP",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T21:20:52.936791",
-      "verified_at": "2026-11-29T10:46:02.188634"
+      "posted_at": "2026-11-28T21:20:52.936791"
     },
     {
       "asin": "B0H74SZKHV",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T04:43:47.453974",
-      "verified_at": "2026-11-29T10:46:02.188634"
+      "posted_at": "2026-11-28T04:43:47.453974"
     },
     {
       "asin": "B08LQRXXNB",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T23:06:09.692806",
-      "verified_at": "2026-11-29T10:46:02.188634"
+      "posted_at": "2026-11-27T23:06:09.692806"
     },
     {
       "asin": "FK_ACCH3CZ2UANYYPNZ",
@@ -183,31 +179,6 @@
       "posted_at": "2026-11-29T10:45:58.097208",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-29T10:46:02.188634"
-    },
-    {
-      "asin": "B008QTK47Q",
-      "title": "Philips Steam Iron GC1905/21",
-      "store": "Amazon India",
-      "category": "grocery",
-      "category_label": "Groceries & Treats",
-      "deal_price": "₹1,197",
-      "deal_price_num": 1197,
-      "original_price": "₹2,300",
-      "discount": "48% OFF",
-      "discount_num": 48,
-      "image": "https://m.media-amazon.com/images/I/51Bv3ZCKTFL.jpg",
-      "url": "https://amazon.in/dp/B008QTK47Q?tag=dealcircuit08-21",
-      "badge": "LOOT DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-11-27T05:00:32.090691",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHR9UARSZZCMJZ",
@@ -260,6 +231,31 @@
       "posted_at": "2026-11-27T14:50:17.449890",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-27T14:50:22.343769"
+    },
+    {
+      "asin": "B008QTK47Q",
+      "title": "Philips Steam Iron GC1905/21",
+      "store": "Amazon India",
+      "category": "grocery",
+      "category_label": "Groceries & Treats",
+      "deal_price": "₹1,197",
+      "deal_price_num": 1197,
+      "original_price": "₹2,300",
+      "discount": "48% OFF",
+      "discount_num": 48,
+      "image": "https://m.media-amazon.com/images/I/51Bv3ZCKTFL.jpg",
+      "url": "https://amazon.in/dp/B008QTK47Q?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-11-27T05:00:32.090691",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0C4PVS224",
@@ -1697,7 +1693,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-29T10:46:02.034547",
+      "posted_at": "2026-11-29T12:27:41.769680",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1723,7 +1719,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-29T10:46:02.034561",
+      "posted_at": "2026-11-29T12:27:41.769690",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1749,7 +1745,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-29T10:46:02.034568",
+      "posted_at": "2026-11-29T12:27:41.769696",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
