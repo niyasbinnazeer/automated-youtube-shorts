@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28T21:30:34.988260",
+  "updated_at": "2026-11-29T02:24:35.321410",
   "stats": {
-    "total_deals": 96,
+    "total_deals": 97,
     "active_deals": 5,
-    "expired_deals": 91,
-    "avg_discount": "45%",
+    "expired_deals": 92,
+    "avg_discount": "50%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0H3PX2MH9",
+      "title": "GoSriKi Kurta Set Women Viscose Printed",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹699",
+      "deal_price_num": 699,
+      "original_price": "₹2,580",
+      "discount": "73% OFF",
+      "discount_num": 73,
+      "image": "https://m.media-amazon.com/images/I/61Rag7PIeiL.jpg",
+      "url": "https://amazon.in/dp/B0H3PX2MH9?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-29T02:24:33.117655",
+      "verified_at": "2026-11-29T02:24:35.321410"
+    },
+    {
       "asin": "B0B4RZ3XNP",
       "title": "Milton Aura 1000 Thermosteel Water Bottle",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T21:20:52.936791"
+      "posted_at": "2026-11-28T21:20:52.936791",
+      "verified_at": "2026-11-29T02:24:35.321410"
     },
     {
       "asin": "B0H74SZKHV",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-28T04:43:47.453974"
+      "posted_at": "2026-11-28T04:43:47.453974",
+      "verified_at": "2026-11-29T02:24:35.321410"
     },
     {
       "asin": "B08LQRXXNB",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T23:06:09.692806"
+      "posted_at": "2026-11-27T23:06:09.692806",
+      "verified_at": "2026-11-29T02:24:35.321410"
     },
     {
       "asin": "B008QTK47Q",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-27T05:00:32.090691"
+      "posted_at": "2026-11-27T05:00:32.090691",
+      "verified_at": "2026-11-29T02:24:35.321410"
     },
     {
       "asin": "B0C4PVS224",
@@ -175,8 +204,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-26T23:11:25.966074"
+      "expired": true,
+      "posted_at": "2026-11-26T23:11:25.966074",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHR9UARSZZCMJZ",
@@ -1641,7 +1671,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T21:30:34.987898",
+      "posted_at": "2026-11-29T02:24:35.191840",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1667,7 +1697,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T21:30:34.987909",
+      "posted_at": "2026-11-29T02:24:35.191851",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1693,7 +1723,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-28T21:30:34.987917",
+      "posted_at": "2026-11-29T02:24:35.191861",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
