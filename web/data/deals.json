@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-30T20:43:50.382711",
+  "updated_at": "2026-11-30T23:01:11.210899",
   "stats": {
-    "total_deals": 101,
+    "total_deals": 102,
     "active_deals": 4,
-    "expired_deals": 97,
-    "avg_discount": "48%",
+    "expired_deals": 98,
+    "avg_discount": "55%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0DGX12XXV",
+      "title": "SWAGR 12 Pairs Sports Cotton Ankle Length",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹198",
+      "deal_price_num": 198,
+      "original_price": "₹1,320",
+      "discount": "85% OFF",
+      "discount_num": 85,
+      "image": "https://m.media-amazon.com/images/I/81ftVn2v5gL.jpg",
+      "url": "https://amazon.in/dp/B0DGX12XXV?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-11-30T23:01:08.987111",
+      "verified_at": "2026-11-30T23:01:11.210899"
+    },
+    {
       "asin": "B0DCZ3WDTB",
       "title": "Xiaomi Power Bank 4i 20000mAh 33W Super",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-30T01:06:21.349475"
+      "posted_at": "2026-11-30T01:06:21.349475",
+      "verified_at": "2026-11-30T23:01:11.210899"
     },
     {
       "asin": "B01A57IV58",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-29T18:58:08.019066"
+      "posted_at": "2026-11-29T18:58:08.019066",
+      "verified_at": "2026-11-30T23:01:11.210899"
     },
     {
       "asin": "B0H3PX2MH9",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-29T02:24:33.117655"
+      "posted_at": "2026-11-29T02:24:33.117655",
+      "verified_at": "2026-11-30T23:01:11.210899"
     },
     {
       "asin": "B0B4RZ3XNP",
@@ -151,8 +179,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-11-28T21:20:52.936791"
+      "expired": true,
+      "posted_at": "2026-11-28T21:20:52.936791",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWGQHN4MWU6ZJGN",
@@ -1769,7 +1798,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-30T20:43:50.382246",
+      "posted_at": "2026-11-30T23:01:11.082849",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1795,7 +1824,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-30T20:43:50.382260",
+      "posted_at": "2026-11-30T23:01:11.082860",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1821,7 +1850,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-11-30T20:43:50.382268",
+      "posted_at": "2026-11-30T23:01:11.082866",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
