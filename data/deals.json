@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-01T11:46:03.218906",
+  "updated_at": "2026-12-01T21:52:45.690803",
   "stats": {
     "total_deals": 103,
     "active_deals": 4,
     "expired_deals": 99,
-    "avg_discount": "60%",
+    "avg_discount": "56%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-01T11:46:00.996461",
-      "verified_at": "2026-12-01T11:46:03.218906"
+      "posted_at": "2026-12-01T11:46:00.996461"
     },
     {
       "asin": "B0DGX12XXV",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-30T23:01:08.987111",
-      "verified_at": "2026-12-01T11:46:03.218906"
+      "posted_at": "2026-11-30T23:01:08.987111"
     },
     {
       "asin": "B0DCZ3WDTB",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-30T01:06:21.349475",
-      "verified_at": "2026-12-01T11:46:03.218906"
+      "posted_at": "2026-11-30T01:06:21.349475"
     },
     {
       "asin": "B01A57IV58",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-29T18:58:08.019066",
-      "verified_at": "2026-12-01T11:46:03.218906"
-    },
-    {
-      "asin": "B0H3PX2MH9",
-      "title": "GoSriKi Kurta Set Women Viscose Printed",
-      "store": "Amazon India",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹699",
-      "deal_price_num": 699,
-      "original_price": "₹2,580",
-      "discount": "73% OFF",
-      "discount_num": 73,
-      "image": "https://m.media-amazon.com/images/I/61Rag7PIeiL.jpg",
-      "url": "https://amazon.in/dp/B0H3PX2MH9?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-29T02:24:33.117655",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-11-29T18:58:08.019066"
     },
     {
       "asin": "FK_SMWGQHN4MWU6ZJGN",
@@ -234,6 +205,31 @@
       "posted_at": "2026-11-29T10:45:58.097208",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-29T10:46:02.188634"
+    },
+    {
+      "asin": "B0H3PX2MH9",
+      "title": "GoSriKi Kurta Set Women Viscose Printed",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹699",
+      "deal_price_num": 699,
+      "original_price": "₹2,580",
+      "discount": "73% OFF",
+      "discount_num": 73,
+      "image": "https://m.media-amazon.com/images/I/61Rag7PIeiL.jpg",
+      "url": "https://amazon.in/dp/B0H3PX2MH9?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-29T02:24:33.117655",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0B4RZ3XNP",
@@ -1823,7 +1819,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-01T11:46:03.086601",
+      "posted_at": "2026-12-01T21:52:45.690484",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1849,7 +1845,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-01T11:46:03.086611",
+      "posted_at": "2026-12-01T21:52:45.690493",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1875,7 +1871,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-01T11:46:03.086619",
+      "posted_at": "2026-12-01T21:52:45.690499",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
