@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-01T04:25:07.307037",
+  "updated_at": "2026-12-01T11:46:03.218906",
   "stats": {
-    "total_deals": 102,
+    "total_deals": 103,
     "active_deals": 4,
-    "expired_deals": 98,
-    "avg_discount": "62%",
+    "expired_deals": 99,
+    "avg_discount": "60%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0F5GS19M1",
+      "title": "Lyrovo Travel Crossbody Crescent Bags for Women",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹479",
+      "deal_price_num": 479,
+      "original_price": "₹990",
+      "discount": "52% OFF",
+      "discount_num": 52,
+      "image": "https://m.media-amazon.com/images/I/71sdmaWiDOL.jpg",
+      "url": "https://amazon.in/dp/B0F5GS19M1?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-01T11:46:00.996461",
+      "verified_at": "2026-12-01T11:46:03.218906"
+    },
+    {
       "asin": "B0DGX12XXV",
       "title": "SWAGR 12 Pairs Sports Cotton Ankle Length",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-30T23:01:08.987111"
+      "posted_at": "2026-11-30T23:01:08.987111",
+      "verified_at": "2026-12-01T11:46:03.218906"
     },
     {
       "asin": "B0DCZ3WDTB",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-30T01:06:21.349475"
+      "posted_at": "2026-11-30T01:06:21.349475",
+      "verified_at": "2026-12-01T11:46:03.218906"
     },
     {
       "asin": "B01A57IV58",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-11-29T18:58:08.019066"
+      "posted_at": "2026-11-29T18:58:08.019066",
+      "verified_at": "2026-12-01T11:46:03.218906"
     },
     {
       "asin": "B0H3PX2MH9",
@@ -151,8 +179,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-29T02:24:33.117655"
+      "expired": true,
+      "posted_at": "2026-11-29T02:24:33.117655",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWGQHN4MWU6ZJGN",
@@ -1794,7 +1823,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-01T04:25:07.306660",
+      "posted_at": "2026-12-01T11:46:03.086601",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1820,7 +1849,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-01T04:25:07.306671",
+      "posted_at": "2026-12-01T11:46:03.086611",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1846,7 +1875,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-01T04:25:07.306677",
+      "posted_at": "2026-12-01T11:46:03.086619",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
