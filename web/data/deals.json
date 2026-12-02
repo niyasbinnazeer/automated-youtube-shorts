@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-02T09:50:07.351490",
+  "updated_at": "2026-12-02T12:08:39.017797",
   "stats": {
     "total_deals": 104,
     "active_deals": 2,
     "expired_deals": 102,
-    "avg_discount": "57%",
+    "avg_discount": "68%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-01T11:46:00.996461",
-      "verified_at": "2026-12-02T09:50:07.351490"
+      "posted_at": "2026-12-01T11:46:00.996461"
     },
     {
       "asin": "B0DGX12XXV",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-11-30T23:01:08.987111",
-      "verified_at": "2026-12-02T09:50:07.351490"
+      "posted_at": "2026-11-30T23:01:08.987111"
     },
     {
       "asin": "FK_PWBH7E3MGYPUNDZV",
@@ -133,6 +131,32 @@
       "posted_at": "2026-12-02T09:50:03.203404",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-02T09:50:07.351490"
+    },
+    {
+      "asin": "FK_SMWGQHN4MWU6ZJGN",
+      "title": "boAt Wave Fury Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,199",
+      "deal_price_num": 1199,
+      "original_price": "₹6,999",
+      "discount": "82% OFF",
+      "discount_num": 82,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/minutes_enrichment_original/-enriched-original-SMWGQHN4MWU6ZJGN_0.jpg?q=85",
+      "url": "https://fktr.in/5MZlwjg",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-11-30T09:49:44.893244",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-11-30T09:49:49.182651"
     },
     {
       "asin": "B0DCZ3WDTB",
@@ -183,32 +207,6 @@
       "expired": true,
       "posted_at": "2026-11-29T18:58:08.019066",
       "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
-      "asin": "FK_SMWGQHN4MWU6ZJGN",
-      "title": "boAt Wave Fury Smartwatch",
-      "store": "Flipkart",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹1,199",
-      "deal_price_num": 1199,
-      "original_price": "₹6,999",
-      "discount": "82% OFF",
-      "discount_num": 82,
-      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/minutes_enrichment_original/-enriched-original-SMWGQHN4MWU6ZJGN_0.jpg?q=85",
-      "url": "https://fktr.in/5MZlwjg",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Flipkart Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-11-30T09:49:44.893244",
-      "expired_reason": "Product page removed (404)",
-      "expired_at": "2026-11-30T09:49:49.182651"
     },
     {
       "asin": "FK_ACCH3CZ2UANYYPNZ",
@@ -1849,7 +1847,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-02T09:50:07.222418",
+      "posted_at": "2026-12-02T12:08:39.017332",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1875,7 +1873,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-02T09:50:07.222428",
+      "posted_at": "2026-12-02T12:08:39.017346",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1901,7 +1899,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-02T09:50:07.222435",
+      "posted_at": "2026-12-02T12:08:39.017353",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
