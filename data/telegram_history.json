@@ -1199,5 +1199,32 @@
     "price": "₹479",
     "discount": "52% OFF",
     "image": "https://m.media-amazon.com/images/I/71sdmaWiDOL.jpg"
+  },
+  "FK_PWBH7E3MGYPUNDZV": {
+    "asin": "FK_PWBH7E3MGYPUNDZV",
+    "title": "URBN 20000 mAh 22.5 W Compact Pocket Size Power Bank",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Accessories",
+    "deal_price": "₹1,199",
+    "deal_price_num": 1199,
+    "original_price": "₹2,999",
+    "discount": "60% OFF",
+    "discount_num": 60,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/minutes_enrichment_original/-enriched-resized-original-PWBH7E3MGYPUNDZV_0.jpg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/minutes_enrichment_original/-enriched-resized-original-PWBH7E3MGYPUNDZV_0.jpg?q=85",
+    "url": "https://fktr.in/bugd4qR",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 60% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-02T09:50:03.203394",
+    "timestamp": "2026-12-02T09:50:03.203404",
+    "price": "₹1,199"
   }
 }
