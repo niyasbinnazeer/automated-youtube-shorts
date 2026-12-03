@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-03T09:42:34.619556",
+  "updated_at": "2026-12-03T12:11:54.491217",
   "stats": {
-    "total_deals": 104,
-    "active_deals": 2,
-    "expired_deals": 102,
-    "avg_discount": "68%",
+    "total_deals": 105,
+    "active_deals": 1,
+    "expired_deals": 104,
+    "avg_discount": "55%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B09RPPS669",
+      "title": "Campus Men Oxyfit Walking Shoes",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹704",
+      "deal_price_num": 704,
+      "original_price": "₹1,000",
+      "discount": "30% OFF",
+      "discount_num": 30,
+      "image": "https://m.media-amazon.com/images/I/61xIgcDynvL.jpg",
+      "url": "https://amazon.in/dp/B09RPPS669?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-03T12:11:52.172016",
+      "verified_at": "2026-12-03T12:11:54.491217"
+    },
+    {
       "asin": "B0F5GS19M1",
       "title": "Lyrovo Travel Crossbody Crescent Bags for Women",
       "store": "Amazon India",
@@ -79,8 +104,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-01T11:46:00.996461"
+      "expired": true,
+      "posted_at": "2026-12-01T11:46:00.996461",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DGX12XXV",
@@ -103,8 +129,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-11-30T23:01:08.987111"
+      "expired": true,
+      "posted_at": "2026-11-30T23:01:08.987111",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBH7E3MGYPUNDZV",
@@ -1847,7 +1874,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-03T09:42:34.619196",
+      "posted_at": "2026-12-03T12:11:54.301796",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1873,7 +1900,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-03T09:42:34.619206",
+      "posted_at": "2026-12-03T12:11:54.301809",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1899,7 +1926,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-03T09:42:34.619212",
+      "posted_at": "2026-12-03T12:11:54.301817",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
