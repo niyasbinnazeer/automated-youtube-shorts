@@ -155,6 +155,20 @@
       "video_id": "HGeguHBD45Q",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-11-27T22:04:54.990228"
+    },
+    {
+      "topic_id": "topic_10",
+      "theme": "Pocket Tech Gadgets Under Rs. 299",
+      "max_price": 299,
+      "asins": [
+        "B0DDHLPQT3"
+      ],
+      "titles": [
+        "Portronics Conch Theta A in Ear 3.5mm"
+      ],
+      "video_id": "1wCgWSkv5t4",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-12-03T15:51:08.883947"
     }
   ]
 }
