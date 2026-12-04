@@ -1240,5 +1240,32 @@
     "price": "₹375",
     "discount": "56% OFF",
     "image": "https://m.media-amazon.com/images/I/611zKzx9XKL.jpg"
+  },
+  "FK_TMRHYFWEHUMW6RZV": {
+    "asin": "FK_TMRHYFWEHUMW6RZV",
+    "title": "BOMBAY SHAVING COMPANY POWER PLAY NXT BEARD TRIMMER Trimmer 90 min  Runtime 6 Length Settings",
+    "store": "Flipkart",
+    "category": "beauty",
+    "category_label": "Beauty & Grooming",
+    "deal_price": "₹648",
+    "deal_price_num": 648,
+    "original_price": "₹1,000",
+    "discount": "35% OFF",
+    "discount_num": 35,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/q/q/z/1-12-mm-power-play-nxt-beard-trimmer-stainless-steel-corded-original-imahrttfssmgza27.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/q/q/z/1-12-mm-power-play-nxt-beard-trimmer-stainless-steel-corded-original-imahrttfssmgza27.jpeg?q=85",
+    "url": "https://fktr.in/2co9JP6",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 35% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-04T16:33:40.789542",
+    "timestamp": "2026-12-04T16:33:40.789552",
+    "price": "₹648"
   }
 }
