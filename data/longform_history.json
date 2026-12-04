@@ -169,6 +169,22 @@
       "video_id": "1wCgWSkv5t4",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-12-03T15:51:08.883947"
+    },
+    {
+      "topic_id": "topic_11",
+      "theme": "Power Banks & Travel Charging Essentials",
+      "max_price": 1499,
+      "asins": [
+        "B0FC2Y3XGV",
+        "B0C411BWXD"
+      ],
+      "titles": [
+        "boAt Airdopes 219",
+        "boAt Airdopes Joy"
+      ],
+      "video_id": "5Buj47roups",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-12-04T21:33:38.856905"
     }
   ]
 }
