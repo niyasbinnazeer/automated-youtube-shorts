@@ -1281,5 +1281,32 @@
     "price": "₹1,289",
     "discount": "68% OFF",
     "image": "https://m.media-amazon.com/images/I/51GOpp8rAJL.jpg"
+  },
+  "FK_ACCGS2VSKG3E2JW8": {
+    "asin": "FK_ACCGS2VSKG3E2JW8",
+    "title": "GOBOULT Astra with Quad Mic ENC, 48Hrs Battery, Made in India, 5.3v Bluetooth Gaming",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Audio",
+    "deal_price": "₹1,299",
+    "deal_price_num": 1299,
+    "original_price": "₹3,499",
+    "discount": "62% OFF",
+    "discount_num": 62,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/p/x/k/-enriched-transparent-original-imahnab3rd8jfhyz.png?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/p/x/k/-enriched-transparent-original-imahnab3rd8jfhyz.png?q=85",
+    "url": "https://fktr.in/nN3XpB2",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 62% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-05T13:48:54.177775",
+    "timestamp": "2026-12-05T13:48:54.177783",
+    "price": "₹1,299"
   }
 }

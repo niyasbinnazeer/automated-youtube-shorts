@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05T12:30:44.452279",
+  "updated_at": "2026-12-05T13:48:58.933003",
   "stats": {
-    "total_deals": 109,
-    "active_deals": 4,
-    "expired_deals": 105,
-    "avg_discount": "52%",
+    "total_deals": 110,
+    "active_deals": 3,
+    "expired_deals": 107,
+    "avg_discount": "54%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-05T04:44:25.427657"
+      "posted_at": "2026-12-05T04:44:25.427657",
+      "verified_at": "2026-12-05T13:48:58.933003"
     },
     {
       "asin": "B0F54GKQ38",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-04T23:32:16.002801"
+      "posted_at": "2026-12-04T23:32:16.002801",
+      "verified_at": "2026-12-05T13:48:58.933003"
     },
     {
       "asin": "B0BYVV6KNT",
@@ -128,7 +130,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-04T07:52:43.404407"
+      "posted_at": "2026-12-04T07:52:43.404407",
+      "verified_at": "2026-12-05T13:48:58.933003"
+    },
+    {
+      "asin": "FK_ACCGS2VSKG3E2JW8",
+      "title": "GOBOULT Astra with Quad Mic ENC, 48Hrs Battery, Made in India, 5.3v Bluetooth Gaming",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹1,299",
+      "deal_price_num": 1299,
+      "original_price": "₹3,499",
+      "discount": "62% OFF",
+      "discount_num": 62,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/p/x/k/-enriched-transparent-original-imahnab3rd8jfhyz.png?q=85",
+      "url": "https://fktr.in/nN3XpB2",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-05T13:48:54.177783",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-05T13:48:58.933003"
     },
     {
       "asin": "B09RPPS669",
@@ -151,8 +180,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-03T12:11:52.172016"
+      "expired": true,
+      "posted_at": "2026-12-03T12:11:52.172016",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHYFWEHUMW6RZV",
@@ -1971,7 +2001,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-05T12:30:44.451811",
+      "posted_at": "2026-12-05T13:48:58.756130",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1997,7 +2027,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-05T12:30:44.451827",
+      "posted_at": "2026-12-05T13:48:58.756147",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2023,7 +2053,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-05T12:30:44.451836",
+      "posted_at": "2026-12-05T13:48:58.756155",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
