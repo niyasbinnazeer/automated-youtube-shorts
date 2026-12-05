@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-04T23:32:18.284808",
+  "updated_at": "2026-12-05T04:44:27.661630",
   "stats": {
-    "total_deals": 108,
-    "active_deals": 3,
+    "total_deals": 109,
+    "active_deals": 4,
     "expired_deals": 105,
-    "avg_discount": "47%",
+    "avg_discount": "52%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B09RGJCVW6",
+      "title": "Puma Mens Dazzler Sneaker",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹1,289",
+      "deal_price_num": 1289,
+      "original_price": "₹4,020",
+      "discount": "68% OFF",
+      "discount_num": 68,
+      "image": "https://m.media-amazon.com/images/I/51GOpp8rAJL.jpg",
+      "url": "https://amazon.in/dp/B09RGJCVW6?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-05T04:44:25.427657",
+      "verified_at": "2026-12-05T04:44:27.661630"
+    },
+    {
       "asin": "B0F54GKQ38",
       "title": "Milton Rapid Electric Kettle 1.8L",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-04T23:32:16.002801",
-      "verified_at": "2026-12-04T23:32:18.284808"
+      "verified_at": "2026-12-05T04:44:27.661630"
     },
     {
       "asin": "B0BYVV6KNT",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-04T07:52:43.404407",
-      "verified_at": "2026-12-04T23:32:18.284808"
+      "verified_at": "2026-12-05T04:44:27.661630"
     },
     {
       "asin": "B09RPPS669",
@@ -131,7 +156,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-03T12:11:52.172016",
-      "verified_at": "2026-12-04T23:32:18.284808"
+      "verified_at": "2026-12-05T04:44:27.661630"
     },
     {
       "asin": "FK_TMRHYFWEHUMW6RZV",
@@ -1950,7 +1975,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-04T23:32:18.096540",
+      "posted_at": "2026-12-05T04:44:27.520439",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -1976,7 +2001,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-04T23:32:18.096554",
+      "posted_at": "2026-12-05T04:44:27.520452",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2002,7 +2027,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-04T23:32:18.096562",
+      "posted_at": "2026-12-05T04:44:27.520459",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
