@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-06T02:45:47.817065",
+  "updated_at": "2026-12-06T10:56:00.393798",
   "stats": {
-    "total_deals": 112,
-    "active_deals": 5,
-    "expired_deals": 107,
-    "avg_discount": "57%",
+    "total_deals": 113,
+    "active_deals": 4,
+    "expired_deals": 109,
+    "avg_discount": "58%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-06T02:45:45.554746",
-      "verified_at": "2026-12-06T02:45:47.817065"
+      "verified_at": "2026-12-06T10:56:00.393798"
     },
     {
       "asin": "B0GXBG2MNF",
@@ -106,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-05T21:40:13.872794",
-      "verified_at": "2026-12-06T02:45:47.817065"
+      "verified_at": "2026-12-06T10:56:00.393798"
     },
     {
       "asin": "B09RGJCVW6",
@@ -131,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-05T04:44:25.427657",
-      "verified_at": "2026-12-06T02:45:47.817065"
+      "verified_at": "2026-12-06T10:56:00.393798"
     },
     {
       "asin": "B0F54GKQ38",
@@ -156,7 +156,33 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-04T23:32:16.002801",
-      "verified_at": "2026-12-06T02:45:47.817065"
+      "verified_at": "2026-12-06T10:56:00.393798"
+    },
+    {
+      "asin": "FK_TMRHTNGAGPXRKBBV",
+      "title": "NOVA NHT 1046/06 Blue Trimmer 30 min  Runtime 3 Length Settings",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹398",
+      "deal_price_num": 398,
+      "original_price": "₹999",
+      "discount": "60% OFF",
+      "discount_num": 60,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/g/9/w/0-5-10-mm-nht-1046-06-blue-stainless-steel-corded-cordless-nova-original-imahtzact8nakpvh.jpeg?q=85",
+      "url": "https://fktr.in/jAk1tiM",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-06T10:55:56.237288",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-06T10:56:00.393798"
     },
     {
       "asin": "B0BYVV6KNT",
@@ -179,9 +205,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
+      "expired": true,
       "posted_at": "2026-12-04T07:52:43.404407",
-      "verified_at": "2026-12-06T02:45:47.817065"
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCGS2VSKG3E2JW8",
@@ -2051,7 +2077,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T02:45:47.648956",
+      "posted_at": "2026-12-06T10:56:00.297594",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2077,7 +2103,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T02:45:47.648972",
+      "posted_at": "2026-12-06T10:56:00.297604",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2103,7 +2129,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T02:45:47.648980",
+      "posted_at": "2026-12-06T10:56:00.297608",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },

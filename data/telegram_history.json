@@ -1322,5 +1322,32 @@
     "price": "₹429",
     "discount": "39% OFF",
     "image": "https://m.media-amazon.com/images/I/712Rc9YYmCL.jpg"
+  },
+  "FK_TMRHTNGAGPXRKBBV": {
+    "asin": "FK_TMRHTNGAGPXRKBBV",
+    "title": "NOVA NHT 1046/06 Blue Trimmer 30 min  Runtime 3 Length Settings",
+    "store": "Flipkart",
+    "category": "beauty",
+    "category_label": "Beauty & Grooming",
+    "deal_price": "₹398",
+    "deal_price_num": 398,
+    "original_price": "₹999",
+    "discount": "60% OFF",
+    "discount_num": 60,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/g/9/w/0-5-10-mm-nht-1046-06-blue-stainless-steel-corded-cordless-nova-original-imahtzact8nakpvh.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/g/9/w/0-5-10-mm-nht-1046-06-blue-stainless-steel-corded-cordless-nova-original-imahtzact8nakpvh.jpeg?q=85",
+    "url": "https://fktr.in/jAk1tiM",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 60% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-06T10:55:56.237276",
+    "timestamp": "2026-12-06T10:55:56.237288",
+    "price": "₹398"
   }
 }
