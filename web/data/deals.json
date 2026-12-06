@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T10:56:00.393798",
+  "updated_at": "2026-12-06T12:26:57.425066",
   "stats": {
     "total_deals": 113,
     "active_deals": 4,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T02:45:45.554746",
-      "verified_at": "2026-12-06T10:56:00.393798"
+      "posted_at": "2026-12-06T02:45:45.554746"
     },
     {
       "asin": "B0GXBG2MNF",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-05T21:40:13.872794",
-      "verified_at": "2026-12-06T10:56:00.393798"
+      "posted_at": "2026-12-05T21:40:13.872794"
     },
     {
       "asin": "B09RGJCVW6",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-05T04:44:25.427657",
-      "verified_at": "2026-12-06T10:56:00.393798"
+      "posted_at": "2026-12-05T04:44:25.427657"
     },
     {
       "asin": "B0F54GKQ38",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-04T23:32:16.002801",
-      "verified_at": "2026-12-06T10:56:00.393798"
+      "posted_at": "2026-12-04T23:32:16.002801"
     },
     {
       "asin": "FK_TMRHTNGAGPXRKBBV",
@@ -183,31 +179,6 @@
       "posted_at": "2026-12-06T10:55:56.237288",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-06T10:56:00.393798"
-    },
-    {
-      "asin": "B0BYVV6KNT",
-      "title": "Liberty Force 10 School Uniform Shoes Velcro",
-      "store": "Amazon India",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹375",
-      "deal_price_num": 375,
-      "original_price": "₹850",
-      "discount": "56% OFF",
-      "discount_num": 56,
-      "image": "https://m.media-amazon.com/images/I/611zKzx9XKL.jpg",
-      "url": "https://amazon.in/dp/B0BYVV6KNT?tag=dealcircuit08-21",
-      "badge": "LOOT DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-04T07:52:43.404407",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCGS2VSKG3E2JW8",
@@ -260,6 +231,31 @@
       "posted_at": "2026-12-04T16:33:40.789552",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-04T16:33:45.107839"
+    },
+    {
+      "asin": "B0BYVV6KNT",
+      "title": "Liberty Force 10 School Uniform Shoes Velcro",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹375",
+      "deal_price_num": 375,
+      "original_price": "₹850",
+      "discount": "56% OFF",
+      "discount_num": 56,
+      "image": "https://m.media-amazon.com/images/I/611zKzx9XKL.jpg",
+      "url": "https://amazon.in/dp/B0BYVV6KNT?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-04T07:52:43.404407",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B09RPPS669",
@@ -2077,7 +2073,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T10:56:00.297594",
+      "posted_at": "2026-12-06T12:26:57.424319",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2103,7 +2099,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T10:56:00.297604",
+      "posted_at": "2026-12-06T12:26:57.424339",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2129,7 +2125,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T10:56:00.297608",
+      "posted_at": "2026-12-06T12:26:57.424352",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
