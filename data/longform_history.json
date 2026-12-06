@@ -185,6 +185,20 @@
       "video_id": "5Buj47roups",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-12-04T21:33:38.856905"
+    },
+    {
+      "topic_id": "topic_12",
+      "theme": "Laptop Cooling Pads, Stands & Cleaners",
+      "max_price": 599,
+      "asins": [
+        "B008FWZ5MS"
+      ],
+      "titles": [
+        "Samsung Original Type C to C Cable"
+      ],
+      "video_id": "t446RnXsIvQ",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-12-06T21:15:49.717557"
     }
   ]
 }
