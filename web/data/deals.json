@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-06T16:46:38.288165",
+  "updated_at": "2026-12-06T18:59:32.153241",
   "stats": {
-    "total_deals": 113,
-    "active_deals": 4,
+    "total_deals": 114,
+    "active_deals": 5,
     "expired_deals": 109,
-    "avg_discount": "58%",
+    "avg_discount": "55%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B01N54ZM9W",
+      "title": "ASIAN Wonder-13 Men's Running Shoe",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹567",
+      "deal_price_num": 567,
+      "original_price": "₹990",
+      "discount": "43% OFF",
+      "discount_num": 43,
+      "image": "https://m.media-amazon.com/images/I/61utX8kBDlL.jpg",
+      "url": "https://amazon.in/dp/B01N54ZM9W?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-06T18:59:29.948560",
+      "verified_at": "2026-12-06T18:59:32.153241"
+    },
+    {
       "asin": "B0GXPD559W",
       "title": "AGARO Elite Lint Remover with Cord",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T02:45:45.554746"
+      "posted_at": "2026-12-06T02:45:45.554746",
+      "verified_at": "2026-12-06T18:59:32.153241"
     },
     {
       "asin": "B0GXBG2MNF",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-05T21:40:13.872794"
+      "posted_at": "2026-12-05T21:40:13.872794",
+      "verified_at": "2026-12-06T18:59:32.153241"
     },
     {
       "asin": "B09RGJCVW6",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-05T04:44:25.427657"
+      "posted_at": "2026-12-05T04:44:25.427657",
+      "verified_at": "2026-12-06T18:59:32.153241"
     },
     {
       "asin": "B0F54GKQ38",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-04T23:32:16.002801"
+      "posted_at": "2026-12-04T23:32:16.002801",
+      "verified_at": "2026-12-06T18:59:32.153241"
     },
     {
       "asin": "FK_TMRHTNGAGPXRKBBV",
@@ -2073,7 +2102,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T16:46:38.287784",
+      "posted_at": "2026-12-06T18:59:32.025118",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2099,7 +2128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T16:46:38.287795",
+      "posted_at": "2026-12-06T18:59:32.025129",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2125,7 +2154,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T16:46:38.287801",
+      "posted_at": "2026-12-06T18:59:32.025137",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
