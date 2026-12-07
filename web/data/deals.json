@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-06T21:38:30.706165",
+  "updated_at": "2026-12-07T01:02:17.048688",
   "stats": {
-    "total_deals": 114,
+    "total_deals": 115,
     "active_deals": 5,
-    "expired_deals": 109,
-    "avg_discount": "55%",
+    "expired_deals": 110,
+    "avg_discount": "51%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0FVFN2V57",
+      "title": "YATWIN Silicone Case",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹311",
+      "deal_price_num": 311,
+      "original_price": "₹450",
+      "discount": "31% OFF",
+      "discount_num": 31,
+      "image": "https://m.media-amazon.com/images/I/611JqNo6KCL.jpg",
+      "url": "https://amazon.in/dp/B0FVFN2V57?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-07T01:02:14.669292",
+      "verified_at": "2026-12-07T01:02:17.048688"
+    },
+    {
       "asin": "B01N54ZM9W",
       "title": "ASIAN Wonder-13 Men's Running Shoe",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T18:59:29.948560"
+      "posted_at": "2026-12-06T18:59:29.948560",
+      "verified_at": "2026-12-07T01:02:17.048688"
     },
     {
       "asin": "B0GXPD559W",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T02:45:45.554746"
+      "posted_at": "2026-12-06T02:45:45.554746",
+      "verified_at": "2026-12-07T01:02:17.048688"
     },
     {
       "asin": "B0GXBG2MNF",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-05T21:40:13.872794"
+      "posted_at": "2026-12-05T21:40:13.872794",
+      "verified_at": "2026-12-07T01:02:17.048688"
     },
     {
       "asin": "B09RGJCVW6",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-05T04:44:25.427657"
+      "posted_at": "2026-12-05T04:44:25.427657",
+      "verified_at": "2026-12-07T01:02:17.048688"
     },
     {
       "asin": "B0F54GKQ38",
@@ -175,8 +204,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-04T23:32:16.002801"
+      "expired": true,
+      "posted_at": "2026-12-04T23:32:16.002801",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHTNGAGPXRKBBV",
@@ -2097,7 +2127,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T21:38:30.705641",
+      "posted_at": "2026-12-07T01:02:16.845082",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2123,7 +2153,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T21:38:30.705654",
+      "posted_at": "2026-12-07T01:02:16.845099",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2149,7 +2179,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-06T21:38:30.705665",
+      "posted_at": "2026-12-07T01:02:16.845107",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
