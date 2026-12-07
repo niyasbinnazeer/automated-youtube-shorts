@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-07T21:16:24.345404",
+  "updated_at": "2026-12-07T23:28:53.091622",
   "stats": {
-    "total_deals": 116,
+    "total_deals": 117,
     "active_deals": 4,
-    "expired_deals": 112,
-    "avg_discount": "45%",
+    "expired_deals": 113,
+    "avg_discount": "44%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B09J8RBPPZ",
+      "title": "Vaseline Lip Tins Rosy Lips",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹182",
+      "deal_price_num": 182,
+      "original_price": "₹310",
+      "discount": "43% OFF",
+      "discount_num": 43,
+      "image": "https://m.media-amazon.com/images/I/51dfE7gyJ2L.jpg",
+      "url": "https://amazon.in/dp/B09J8RBPPZ?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-07T23:28:50.887450",
+      "verified_at": "2026-12-07T23:28:53.091622"
+    },
+    {
       "asin": "B0FVFN2V57",
       "title": "YATWIN Silicone Case",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T01:02:14.669292"
+      "posted_at": "2026-12-07T01:02:14.669292",
+      "verified_at": "2026-12-07T23:28:53.091622"
     },
     {
       "asin": "B01N54ZM9W",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T18:59:29.948560"
+      "posted_at": "2026-12-06T18:59:29.948560",
+      "verified_at": "2026-12-07T23:28:53.091622"
     },
     {
       "asin": "B0GXPD559W",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T02:45:45.554746"
+      "posted_at": "2026-12-06T02:45:45.554746",
+      "verified_at": "2026-12-07T23:28:53.091622"
     },
     {
       "asin": "B0GXBG2MNF",
@@ -151,8 +179,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-05T21:40:13.872794"
+      "expired": true,
+      "posted_at": "2026-12-05T21:40:13.872794",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHNVPMGVAFSHZT",
@@ -2149,7 +2178,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-07T21:16:24.344983",
+      "posted_at": "2026-12-07T23:28:52.967307",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2175,7 +2204,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-07T21:16:24.344993",
+      "posted_at": "2026-12-07T23:28:52.967318",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2201,7 +2230,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-07T21:16:24.344999",
+      "posted_at": "2026-12-07T23:28:52.967326",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
