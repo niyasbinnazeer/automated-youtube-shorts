@@ -1363,5 +1363,32 @@
     "price": "₹311",
     "discount": "31% OFF",
     "image": "https://m.media-amazon.com/images/I/611JqNo6KCL.jpg"
+  },
+  "FK_SMWHNVPMGVAFSHZT": {
+    "asin": "FK_SMWHNVPMGVAFSHZT",
+    "title": "Noise Icon Rise 1.85\" Display, BT Calling, Functional Rotating Crown, 60+ Sports Modes Smartwatch",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Wearables",
+    "deal_price": "₹1,099",
+    "deal_price_num": 1099,
+    "original_price": "₹4,999",
+    "discount": "78% OFF",
+    "discount_num": 78,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/i/o/t/-original-imahtdjjtpnj4xxg.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/i/o/t/-original-imahtdjjtpnj4xxg.jpeg?q=85",
+    "url": "https://fktr.in/6u7bjB0",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 78% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-07T09:46:56.195347",
+    "timestamp": "2026-12-07T09:46:56.195354",
+    "price": "₹1,099"
   }
 }
