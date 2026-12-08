@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-07T23:28:53.091622",
+  "updated_at": "2026-12-08T03:20:24.512746",
   "stats": {
     "total_deals": 117,
     "active_deals": 4,
     "expired_deals": 113,
-    "avg_discount": "44%",
+    "avg_discount": "39%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T23:28:50.887450",
-      "verified_at": "2026-12-07T23:28:53.091622"
+      "posted_at": "2026-12-07T23:28:50.887450"
     },
     {
       "asin": "B0FVFN2V57",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T01:02:14.669292",
-      "verified_at": "2026-12-07T23:28:53.091622"
+      "posted_at": "2026-12-07T01:02:14.669292"
     },
     {
       "asin": "B01N54ZM9W",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T18:59:29.948560",
-      "verified_at": "2026-12-07T23:28:53.091622"
+      "posted_at": "2026-12-06T18:59:29.948560"
     },
     {
       "asin": "B0GXPD559W",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T02:45:45.554746",
-      "verified_at": "2026-12-07T23:28:53.091622"
-    },
-    {
-      "asin": "B0GXBG2MNF",
-      "title": "boAt",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹799",
-      "deal_price_num": 799,
-      "original_price": "₹2,490",
-      "discount": "68% OFF",
-      "discount_num": 68,
-      "image": "https://m.media-amazon.com/images/I/619e8rXtoiL.jpg",
-      "url": "https://amazon.in/dp/B0GXBG2MNF?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-05T21:40:13.872794",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-06T02:45:45.554746"
     },
     {
       "asin": "FK_SMWHNVPMGVAFSHZT",
@@ -234,6 +205,31 @@
       "posted_at": "2026-12-06T10:55:56.237288",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-06T10:56:00.393798"
+    },
+    {
+      "asin": "B0GXBG2MNF",
+      "title": "boAt",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹799",
+      "deal_price_num": 799,
+      "original_price": "₹2,490",
+      "discount": "68% OFF",
+      "discount_num": 68,
+      "image": "https://m.media-amazon.com/images/I/619e8rXtoiL.jpg",
+      "url": "https://amazon.in/dp/B0GXBG2MNF?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-05T21:40:13.872794",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCGS2VSKG3E2JW8",
@@ -2178,7 +2174,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-07T23:28:52.967307",
+      "posted_at": "2026-12-08T03:20:24.512238",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2204,7 +2200,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-07T23:28:52.967318",
+      "posted_at": "2026-12-08T03:20:24.512252",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2230,7 +2226,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-07T23:28:52.967326",
+      "posted_at": "2026-12-08T03:20:24.512263",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
