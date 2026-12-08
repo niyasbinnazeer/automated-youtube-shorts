@@ -199,6 +199,32 @@
       "video_id": "t446RnXsIvQ",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-12-06T21:15:49.717557"
+    },
+    {
+      "topic_id": "topic_13",
+      "theme": "Bluetooth Speakers & Portable Soundbars",
+      "max_price": 999,
+      "asins": [
+        "B0DJ3FFC8R",
+        "B097D69GJ1",
+        "B09H4DVF43",
+        "B09H4DZS2Z",
+        "B0C6QY4TTP",
+        "B0FHHQQNZY",
+        "B0H6F68G4W"
+      ],
+      "titles": [
+        "ZEBRONICS Astra 35",
+        "Portronics SoundDrum 1 12W TWS Portable Bluetooth",
+        "Portronics SoundDrum 1 12W TWS Portable Bluetooth",
+        "Portronics SoundDrum 12W TWS Portable Bluetooth 5.3",
+        "ZEBRONICS Sound Feast 90 10W Output",
+        "Dubstep Pop 1400 Portable Bluetooth Speaker",
+        "Dubstep Pop 1210 Portable Bluetooth Speaker"
+      ],
+      "video_id": "VaLZP3NfLvs",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-12-08T03:08:36.879681"
     }
   ]
 }
