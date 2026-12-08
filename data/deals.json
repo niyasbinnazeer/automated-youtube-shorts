@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-08T08:28:15.486686",
+  "updated_at": "2026-12-08T14:50:20.570446",
   "stats": {
     "total_deals": 118,
     "active_deals": 4,
     "expired_deals": 114,
-    "avg_discount": "39%",
+    "avg_discount": "40%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-08T08:28:13.198336",
-      "verified_at": "2026-12-08T08:28:15.486686"
+      "posted_at": "2026-12-08T08:28:13.198336"
     },
     {
       "asin": "B09J8RBPPZ",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T23:28:50.887450",
-      "verified_at": "2026-12-08T08:28:15.486686"
+      "posted_at": "2026-12-07T23:28:50.887450"
     },
     {
       "asin": "B0FVFN2V57",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T01:02:14.669292",
-      "verified_at": "2026-12-08T08:28:15.486686"
+      "posted_at": "2026-12-07T01:02:14.669292"
     },
     {
       "asin": "B01N54ZM9W",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T18:59:29.948560",
-      "verified_at": "2026-12-08T08:28:15.486686"
-    },
-    {
-      "asin": "B0GXPD559W",
-      "title": "AGARO Elite Lint Remover with Cord",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹429",
-      "deal_price_num": 429,
-      "original_price": "₹700",
-      "discount": "39% OFF",
-      "discount_num": 39,
-      "image": "https://m.media-amazon.com/images/I/712Rc9YYmCL.jpg",
-      "url": "https://amazon.in/dp/B0GXPD559W?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-06T02:45:45.554746",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-06T18:59:29.948560"
     },
     {
       "asin": "FK_SMWHNVPMGVAFSHZT",
@@ -234,6 +205,31 @@
       "posted_at": "2026-12-06T10:55:56.237288",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-06T10:56:00.393798"
+    },
+    {
+      "asin": "B0GXPD559W",
+      "title": "AGARO Elite Lint Remover with Cord",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹429",
+      "deal_price_num": 429,
+      "original_price": "₹700",
+      "discount": "39% OFF",
+      "discount_num": 39,
+      "image": "https://m.media-amazon.com/images/I/712Rc9YYmCL.jpg",
+      "url": "https://amazon.in/dp/B0GXPD559W?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-06T02:45:45.554746",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0GXBG2MNF",
@@ -2203,7 +2199,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T08:28:15.312274",
+      "posted_at": "2026-12-08T14:50:20.570047",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2229,7 +2225,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T08:28:15.312288",
+      "posted_at": "2026-12-08T14:50:20.570058",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2255,7 +2251,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T08:28:15.312296",
+      "posted_at": "2026-12-08T14:50:20.570064",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
