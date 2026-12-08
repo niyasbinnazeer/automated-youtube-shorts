@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-08T19:58:14.519949",
+  "updated_at": "2026-12-08T20:43:25.431351",
   "stats": {
-    "total_deals": 118,
-    "active_deals": 4,
-    "expired_deals": 114,
-    "avg_discount": "40%",
+    "total_deals": 119,
+    "active_deals": 3,
+    "expired_deals": 116,
+    "avg_discount": "45%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-08T08:28:13.198336"
+      "posted_at": "2026-12-08T08:28:13.198336",
+      "verified_at": "2026-12-08T20:43:25.431351"
     },
     {
       "asin": "B09J8RBPPZ",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T23:28:50.887450"
+      "posted_at": "2026-12-07T23:28:50.887450",
+      "verified_at": "2026-12-08T20:43:25.431351"
     },
     {
       "asin": "B0FVFN2V57",
@@ -128,7 +130,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T01:02:14.669292"
+      "posted_at": "2026-12-07T01:02:14.669292",
+      "verified_at": "2026-12-08T20:43:25.431351"
+    },
+    {
+      "asin": "FK_TMRFZ9NQWGHEKQBS",
+      "title": "NOVA NHT 1052 Trimmer 90 min  Runtime 40 Length Settings",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹676",
+      "deal_price_num": 676,
+      "original_price": "₹1,995",
+      "discount": "66% OFF",
+      "discount_num": 66,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/c/z/3/0-5-20-mm-nht-1052-stainless-steel-corded-cordless-nova-original-imahtpw98u9fxehz.jpeg?q=85",
+      "url": "https://fktr.in/qfKjufL",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-08T20:43:20.867658",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-08T20:43:25.431351"
     },
     {
       "asin": "B01N54ZM9W",
@@ -151,8 +180,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-06T18:59:29.948560"
+      "expired": true,
+      "posted_at": "2026-12-06T18:59:29.948560",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHNVPMGVAFSHZT",
@@ -2199,7 +2229,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T19:58:14.519432",
+      "posted_at": "2026-12-08T20:43:25.320618",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2225,7 +2255,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T19:58:14.519448",
+      "posted_at": "2026-12-08T20:43:25.320628",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2251,7 +2281,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T19:58:14.519457",
+      "posted_at": "2026-12-08T20:43:25.320633",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
