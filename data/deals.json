@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-08T03:20:24.512746",
+  "updated_at": "2026-12-08T08:28:15.486686",
   "stats": {
-    "total_deals": 117,
+    "total_deals": 118,
     "active_deals": 4,
-    "expired_deals": 113,
+    "expired_deals": 114,
     "avg_discount": "39%",
     "coupons_active": 4
   },
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0B8Y6R8QX",
+      "title": "Milton Thermosteel Flip Lid Flask 1000ml",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹699",
+      "deal_price_num": 699,
+      "original_price": "₹1,220",
+      "discount": "43% OFF",
+      "discount_num": 43,
+      "image": "https://m.media-amazon.com/images/I/61kWB+uzR2L._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B0B8Y6R8QX?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-08T08:28:13.198336",
+      "verified_at": "2026-12-08T08:28:15.486686"
+    },
+    {
       "asin": "B09J8RBPPZ",
       "title": "Vaseline Lip Tins Rosy Lips",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T23:28:50.887450"
+      "posted_at": "2026-12-07T23:28:50.887450",
+      "verified_at": "2026-12-08T08:28:15.486686"
     },
     {
       "asin": "B0FVFN2V57",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T01:02:14.669292"
+      "posted_at": "2026-12-07T01:02:14.669292",
+      "verified_at": "2026-12-08T08:28:15.486686"
     },
     {
       "asin": "B01N54ZM9W",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-06T18:59:29.948560"
+      "posted_at": "2026-12-06T18:59:29.948560",
+      "verified_at": "2026-12-08T08:28:15.486686"
     },
     {
       "asin": "B0GXPD559W",
@@ -151,8 +179,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-06T02:45:45.554746"
+      "expired": true,
+      "posted_at": "2026-12-06T02:45:45.554746",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHNVPMGVAFSHZT",
@@ -2174,7 +2203,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T03:20:24.512238",
+      "posted_at": "2026-12-08T08:28:15.312274",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2200,7 +2229,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T03:20:24.512252",
+      "posted_at": "2026-12-08T08:28:15.312288",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2226,7 +2255,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T03:20:24.512263",
+      "posted_at": "2026-12-08T08:28:15.312296",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
