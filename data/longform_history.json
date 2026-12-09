@@ -225,6 +225,20 @@
       "video_id": "VaLZP3NfLvs",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-12-08T03:08:36.879681"
+    },
+    {
+      "topic_id": "topic_14",
+      "theme": "Car & Bike Smart Tech Accessories",
+      "max_price": 699,
+      "asins": [
+        "B0G2H4R5YB"
+      ],
+      "titles": [
+        "Kratos TW02 Ear Buds Wireless with 60H"
+      ],
+      "video_id": "TvHGVGVy7j0",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-12-09T00:02:50.981532"
     }
   ]
 }
