@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-09T17:15:31.079759",
+  "updated_at": "2026-12-09T18:54:20.303952",
   "stats": {
-    "total_deals": 120,
-    "active_deals": 3,
+    "total_deals": 121,
+    "active_deals": 4,
     "expired_deals": 117,
-    "avg_discount": "42%",
+    "avg_discount": "39%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B00MIYM0VS",
+      "title": "Milton Flip Lid 1000 Thermosteel Water Bottle",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹914",
+      "deal_price_num": 914,
+      "original_price": "₹1,300",
+      "discount": "30% OFF",
+      "discount_num": 30,
+      "image": "https://m.media-amazon.com/images/I/71sk5BXSPgL.jpg",
+      "url": "https://amazon.in/dp/B00MIYM0VS?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-09T18:54:18.015542",
+      "verified_at": "2026-12-09T18:54:20.303952"
+    },
+    {
       "asin": "B0C7CD6S9F",
       "title": "Vim Bar",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-09T05:05:19.676480"
+      "posted_at": "2026-12-09T05:05:19.676480",
+      "verified_at": "2026-12-09T18:54:20.303952"
     },
     {
       "asin": "B0B8Y6R8QX",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-08T08:28:13.198336"
+      "posted_at": "2026-12-08T08:28:13.198336",
+      "verified_at": "2026-12-09T18:54:20.303952"
     },
     {
       "asin": "B09J8RBPPZ",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T23:28:50.887450"
+      "posted_at": "2026-12-07T23:28:50.887450",
+      "verified_at": "2026-12-09T18:54:20.303952"
     },
     {
       "asin": "FK_TMRFZ9NQWGHEKQBS",
@@ -2251,7 +2279,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-09T17:15:31.079361",
+      "posted_at": "2026-12-09T18:54:20.114034",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2277,7 +2305,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-09T17:15:31.079372",
+      "posted_at": "2026-12-09T18:54:20.114047",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2303,7 +2331,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-09T17:15:31.079380",
+      "posted_at": "2026-12-09T18:54:20.114055",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
