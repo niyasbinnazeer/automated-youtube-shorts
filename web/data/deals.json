@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-08T20:43:25.431351",
+  "updated_at": "2026-12-09T00:30:18.039822",
   "stats": {
     "total_deals": 119,
     "active_deals": 3,
     "expired_deals": 116,
-    "avg_discount": "45%",
+    "avg_discount": "39%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-08T08:28:13.198336",
-      "verified_at": "2026-12-08T20:43:25.431351"
+      "posted_at": "2026-12-08T08:28:13.198336"
     },
     {
       "asin": "B09J8RBPPZ",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T23:28:50.887450",
-      "verified_at": "2026-12-08T20:43:25.431351"
+      "posted_at": "2026-12-07T23:28:50.887450"
     },
     {
       "asin": "B0FVFN2V57",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-07T01:02:14.669292",
-      "verified_at": "2026-12-08T20:43:25.431351"
+      "posted_at": "2026-12-07T01:02:14.669292"
     },
     {
       "asin": "FK_TMRFZ9NQWGHEKQBS",
@@ -160,31 +157,6 @@
       "expired_at": "2026-12-08T20:43:25.431351"
     },
     {
-      "asin": "B01N54ZM9W",
-      "title": "ASIAN Wonder-13 Men's Running Shoe",
-      "store": "Amazon India",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹567",
-      "deal_price_num": 567,
-      "original_price": "₹990",
-      "discount": "43% OFF",
-      "discount_num": 43,
-      "image": "https://m.media-amazon.com/images/I/61utX8kBDlL.jpg",
-      "url": "https://amazon.in/dp/B01N54ZM9W?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-06T18:59:29.948560",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "FK_SMWHNVPMGVAFSHZT",
       "title": "Noise Icon Rise 1.85\" Display, BT Calling, Functional Rotating Crown, 60+ Sports Modes Smartwatch",
       "store": "Flipkart",
@@ -209,6 +181,31 @@
       "posted_at": "2026-12-07T09:46:56.195354",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-07T09:47:00.651164"
+    },
+    {
+      "asin": "B01N54ZM9W",
+      "title": "ASIAN Wonder-13 Men's Running Shoe",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹567",
+      "deal_price_num": 567,
+      "original_price": "₹990",
+      "discount": "43% OFF",
+      "discount_num": 43,
+      "image": "https://m.media-amazon.com/images/I/61utX8kBDlL.jpg",
+      "url": "https://amazon.in/dp/B01N54ZM9W?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-06T18:59:29.948560",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHTNGAGPXRKBBV",
@@ -2229,7 +2226,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T20:43:25.320618",
+      "posted_at": "2026-12-09T00:30:18.039420",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2255,7 +2252,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T20:43:25.320628",
+      "posted_at": "2026-12-09T00:30:18.039431",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2281,7 +2278,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-08T20:43:25.320633",
+      "posted_at": "2026-12-09T00:30:18.039437",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
