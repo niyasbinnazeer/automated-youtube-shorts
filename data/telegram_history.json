@@ -1445,5 +1445,32 @@
     "price": "₹914",
     "discount": "30% OFF",
     "image": "https://m.media-amazon.com/images/I/71sk5BXSPgL.jpg"
+  },
+  "FK_TMRHJCDGSXZ7ZRZY": {
+    "asin": "FK_TMRHJCDGSXZ7ZRZY",
+    "title": "BOMBAY SHAVING COMPANY 11-in-1 Pro Groomer 90-Minute Runtime Full Body Coverage 6 Styling Combs Trimmer 90 min  Runtime 7 Length Settings",
+    "store": "Flipkart",
+    "category": "beauty",
+    "category_label": "Beauty & Grooming",
+    "deal_price": "₹919",
+    "deal_price_num": 919,
+    "original_price": "₹2,500",
+    "discount": "63% OFF",
+    "discount_num": 63,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/3/d/5/1-7-mm-11-in-1-pro-groomer-90-minute-runtime-full-body-coverage-original-imahk69crectq33g.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/3/d/5/1-7-mm-11-in-1-pro-groomer-90-minute-runtime-full-body-coverage-original-imahk69crectq33g.jpeg?q=85",
+    "url": "https://fktr.in/g8hu5tC",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 63% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-10T07:59:39.664853",
+    "timestamp": "2026-12-10T07:59:39.664864",
+    "price": "₹919"
   }
 }

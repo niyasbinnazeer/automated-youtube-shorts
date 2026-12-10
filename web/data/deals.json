@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-10T04:52:17.430466",
+  "updated_at": "2026-12-10T07:59:44.228559",
   "stats": {
-    "total_deals": 121,
-    "active_deals": 4,
-    "expired_deals": 117,
-    "avg_discount": "39%",
+    "total_deals": 122,
+    "active_deals": 3,
+    "expired_deals": 119,
+    "avg_discount": "44%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-09T18:54:18.015542"
+      "posted_at": "2026-12-09T18:54:18.015542",
+      "verified_at": "2026-12-10T07:59:44.228559"
     },
     {
       "asin": "B0C7CD6S9F",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-09T05:05:19.676480"
+      "posted_at": "2026-12-09T05:05:19.676480",
+      "verified_at": "2026-12-10T07:59:44.228559"
     },
     {
       "asin": "B0B8Y6R8QX",
@@ -128,7 +130,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-08T08:28:13.198336"
+      "posted_at": "2026-12-08T08:28:13.198336",
+      "verified_at": "2026-12-10T07:59:44.228559"
+    },
+    {
+      "asin": "FK_TMRHJCDGSXZ7ZRZY",
+      "title": "BOMBAY SHAVING COMPANY 11-in-1 Pro Groomer 90-Minute Runtime Full Body Coverage 6 Styling Combs Trimmer 90 min  Runtime 7 Length Settings",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹919",
+      "deal_price_num": 919,
+      "original_price": "₹2,500",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/3/d/5/1-7-mm-11-in-1-pro-groomer-90-minute-runtime-full-body-coverage-original-imahk69crectq33g.jpeg?q=85",
+      "url": "https://fktr.in/g8hu5tC",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-10T07:59:39.664864",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-10T07:59:44.228559"
     },
     {
       "asin": "B09J8RBPPZ",
@@ -151,8 +180,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-07T23:28:50.887450"
+      "expired": true,
+      "posted_at": "2026-12-07T23:28:50.887450",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRFZ9NQWGHEKQBS",
@@ -2275,7 +2305,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-10T04:52:17.430118",
+      "posted_at": "2026-12-10T07:59:44.098414",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2301,7 +2331,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-10T04:52:17.430127",
+      "posted_at": "2026-12-10T07:59:44.098427",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2327,7 +2357,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-10T04:52:17.430133",
+      "posted_at": "2026-12-10T07:59:44.098433",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
