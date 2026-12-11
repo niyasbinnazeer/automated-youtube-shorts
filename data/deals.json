@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T16:27:15.885995",
+  "updated_at": "2026-12-11T20:00:25.658814",
   "stats": {
     "total_deals": 124,
     "active_deals": 3,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-11T16:27:13.608602",
-      "verified_at": "2026-12-11T16:27:15.885995"
+      "posted_at": "2026-12-11T16:27:13.608602"
     },
     {
       "asin": "B01N1FT6QP",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-11T01:15:03.780954",
-      "verified_at": "2026-12-11T16:27:15.885995"
+      "posted_at": "2026-12-11T01:15:03.780954"
     },
     {
       "asin": "B00MIYM0VS",
@@ -130,33 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-09T18:54:18.015542",
-      "verified_at": "2026-12-11T16:27:15.885995"
-    },
-    {
-      "asin": "B0C7CD6S9F",
-      "title": "Vim Bar",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹82",
-      "deal_price_num": 82,
-      "original_price": "₹130",
-      "discount": "41% OFF",
-      "discount_num": 41,
-      "image": "https://m.media-amazon.com/images/I/51xOUSQmPGL.jpg",
-      "url": "https://amazon.in/dp/B0C7CD6S9F?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-09T05:05:19.676480",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-09T18:54:18.015542"
     },
     {
       "asin": "FK_TMRHJCDGSXZ7ZRZY",
@@ -183,6 +155,31 @@
       "posted_at": "2026-12-10T07:59:39.664864",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-10T07:59:44.228559"
+    },
+    {
+      "asin": "B0C7CD6S9F",
+      "title": "Vim Bar",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹82",
+      "deal_price_num": 82,
+      "original_price": "₹130",
+      "discount": "41% OFF",
+      "discount_num": 41,
+      "image": "https://m.media-amazon.com/images/I/51xOUSQmPGL.jpg",
+      "url": "https://amazon.in/dp/B0C7CD6S9F?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-09T05:05:19.676480",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRFZ9NQWGHEKQBS",
@@ -2355,7 +2352,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-11T16:27:15.704612",
+      "posted_at": "2026-12-11T20:00:25.658550",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2381,7 +2378,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-11T16:27:15.704629",
+      "posted_at": "2026-12-11T20:00:25.658558",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2407,7 +2404,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-11T16:27:15.704637",
+      "posted_at": "2026-12-11T20:00:25.658562",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
