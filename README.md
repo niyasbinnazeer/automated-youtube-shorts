@@ -122,6 +122,14 @@ ALLOW_UNVERIFIED_DEALS=0
 - Long-form videos need at least 5 on-topic items with live prices (`--min-items`); otherwise the day is skipped and the next topic is used tomorrow.
 - Star ratings are shown only when Amazon shows one for that product.
 
+### Amazon Creators API (recommended for live prices)
+GitHub's servers are usually blocked by Amazon's product pages. Amazon's official Creators API avoids that:
+1. In Associates Central, open **Tools > Creators API**, then **Create Application** and **Create Credential**. Amazon only offers this to Associates accounts with recent qualifying sales.
+2. Add `CREATORS_CREDENTIAL_ID`, `CREATORS_CREDENTIAL_SECRET` and `CREATORS_CREDENTIAL_VERSION` (shown with the credential, usually `3.2` for amazon.in) as repository secrets.
+3. Shorts and long-form discovery then search Amazon through the API first and only scrape pages if the API refuses.
+
+Notes: the API gives live price, MRP, % off, photos and feature bullets, but no star rating, so API-sourced videos show no rating. Affiliate links returned by the API are used unedited, as Amazon requires. Access pauses after 30 days with no referred sales, and the pipeline then falls back to scraping.
+
 ---
 
 ## 📱 The 5% Mobile Handoff Protocol

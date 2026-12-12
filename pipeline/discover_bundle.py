@@ -531,7 +531,7 @@ def discover_bundle_deals(
                     "discount": scraped.get("discount", ""),
                     "rating": scraped.get("rating", ""),
                     "features": _normalize_features_list(scraped.get("features", "")),
-                    "affiliate_url": f"https://www.amazon.in/dp/{asin}?tag={ASSOCIATE_TAG}",
+                    "affiliate_url": scraped.get("affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag={ASSOCIATE_TAG}",
                     "images": scraped.get("images", []),
                 }
                 item_dict["local_images"] = _cache_item_gallery_images(item_dict, len(collected), root_dir)
@@ -542,7 +542,49 @@ def discover_bundle_deals(
                 # Saved catalog prices are stale, so an item whose live price can't be checked is skipped
                 print(f"  ⚠️ Could not live-check explicit ASIN {asin} ({e}); skipping it.")
 
-    # 2. Live topic discovery if more items are needed.
+    # 2a. Amazon's official Creators API (when its keys are set): search the topic with live prices
+    from pipeline import amazon_api
+    if len(collected) < count and amazon_api.api_enabled():
+        topic_q = query or theme
+        try:
+            for page in (1, 2, 3):
+                if len(collected) >= count:
+                    break
+                results = amazon_api.search_items(topic_q, max_price_rupees=max_price or None, item_page=page)
+                if not results:
+                    break
+                for deal in results:
+                    if len(collected) >= count:
+                        break
+                    asin = deal.get("asin", "")
+                    if not asin or asin in seen_asins:
+                        continue
+                    full_title = deal.get("full_title") or deal.get("title", "")
+                    if _excluded_for_topic(full_title, topic_q) or not _matches_topic(full_title, topic_q):
+                        continue
+                    p_num = _parse_price_num(deal.get("deal_price", ""))
+                    if p_num <= 0 or (max_price and p_num > max_price) or not deal.get("images"):
+                        continue
+                    item_dict = {
+                        "asin": asin,
+                        "title": deal.get("title", f"Gadget {asin}"),
+                        "deal_price": deal.get("deal_price", ""),
+                        "deal_price_num": p_num,
+                        "original_price": deal.get("original_price", ""),
+                        "discount": deal.get("discount", ""),
+                        "rating": "",
+                        "features": _normalize_features_list(deal.get("features", "")),
+                        "affiliate_url": deal.get("affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag={ASSOCIATE_TAG}",
+                        "images": deal.get("images", []),
+                    }
+                    item_dict["local_images"] = _cache_item_gallery_images(item_dict, len(collected), root_dir)
+                    collected.append(item_dict)
+                    seen_asins.add(asin)
+                    print(f"  ✓ [{len(collected)}/{count}] Creators API: {item_dict['title']} ({item_dict['deal_price']})")
+        except amazon_api.CreatorsApiError as e:
+            print(f"  ℹ️ {e}; falling back to Amazon search pages.")
+
+    # 2b. Live topic discovery from Amazon pages if more items are needed.
     #    Curated catalog ASINs are added at the end as extra candidates, but go through the same live check.
     if len(collected) < count:
         candidate_asins = _search_amazon_theme_asins(theme=theme, max_price=max_price, limit=40, query=query)
@@ -577,7 +619,7 @@ def discover_bundle_deals(
                     "discount": scraped.get("discount", ""),
                     "rating": scraped.get("rating", ""),
                     "features": _normalize_features_list(scraped.get("features", "")),
-                    "affiliate_url": f"https://www.amazon.in/dp/{asin}?tag={ASSOCIATE_TAG}",
+                    "affiliate_url": scraped.get("affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag={ASSOCIATE_TAG}",
                     "images": scraped.get("images", []),
                 }
                 item_dict["local_images"] = _cache_item_gallery_images(item_dict, len(collected), root_dir)
