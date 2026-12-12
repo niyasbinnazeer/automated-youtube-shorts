@@ -39,7 +39,8 @@ jobs:
 
       - name: Broadcast Flash Deals to Telegram (Amazon + EarnKaro Multi-Store)
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '9112878145:AAFIX9uaOFtaa2ghk2bTqBGcqe7e38kgpdg' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          AMAZON_PROXY_URL: ${{ secrets.AMAZON_PROXY_URL }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@DealCircuitDaily' }}
           AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG || 'dealcircuit08-21' }}
           EARNKARO_API_TOKEN: ${{ secrets.EARNKARO_API_TOKEN }}

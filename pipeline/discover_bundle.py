@@ -17,8 +17,8 @@ import requests
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 
-from pipeline.fetch_deal import fetch_amazon_deal, extract_asin, HEADERS, ASSOCIATE_TAG
-from pipeline.discover_deals import TECH_DEAL_HUBS, EXCLUDED_KEYWORDS, TECH_KEYWORDS, FALLBACK_TECH_DEALS
+from pipeline.fetch_deal import fetch_amazon_deal, extract_asin, HEADERS, ASSOCIATE_TAG, amazon_session
+from pipeline.discover_deals import TECH_DEAL_HUBS, EXCLUDED_KEYWORDS, TECH_KEYWORDS, FALLBACK_TECH_DEALS, _keyword_hit
 from pipeline.deal_scraper import download_product_image
 
 load_dotenv()
@@ -134,8 +134,12 @@ def record_longform_episode(
     video_id: Optional[str] = None,
     video_path: Optional[str] = None,
     history_path: Path = LONGFORM_HISTORY_FILE,
+    skipped: bool = False,
 ) -> None:
-    """Records a completed long-form compilation episode in `data/longform_history.json`."""
+    """Records a completed (or skipped) long-form compilation episode in `data/longform_history.json`.
+
+    A skipped topic is recorded too, so tomorrow's run moves on to the next topic instead of retrying it.
+    """
     from datetime import datetime
     history_path.parent.mkdir(parents=True, exist_ok=True)
     hist = load_longform_history(history_path)
@@ -149,6 +153,7 @@ def record_longform_episode(
         "video_id": video_id or "",
         "video_path": str(video_path or ""),
         "published_at": datetime.now().isoformat(),
+        **({"skipped": True} if skipped else {}),
     })
     hist["episodes"] = episodes[-90:]  # Keep 90-day history
     with open(history_path, "w", encoding="utf-8") as f:
@@ -352,38 +357,71 @@ def _parse_price_num(price_str: str) -> int:
 
 
 def _normalize_features_list(raw_features: Union[str, List[str]]) -> List[str]:
+    """Up to 3 real feature strings. No made-up filler: the renderer and script skip missing ones."""
     if isinstance(raw_features, list):
         items = [str(x).strip() for x in raw_features if str(x).strip()]
     else:
         sep = ";" if ";" in str(raw_features) else ","
         items = [x.strip() for x in str(raw_features or "").split(sep) if x.strip()]
-    while len(items) < 3:
-        defaults = [
-            "Premium Build & High Durability",
-            "Plug & Play Everyday Convenience",
-            "Top-Rated Value For Money",
-        ]
-        items.append(defaults[len(items) % 3])
     return items[:3]
 
 
-def _scrape_star_rating(asin: str) -> str:
-    """Deterministic or scraped star rating string like '4.4 ★'."""
-    val = 4.2 + ((sum(ord(c) for c in asin) % 5) * 0.1)
-    return f"{val:.1f} ★"
+_QUERY_STOPWORDS = {"under", "with", "and", "for", "the", "best", "mini", "type", "useful", "gadgets", "gadget",
+                    "tech", "accessories", "deal", "deals", "smart", "electronics", "clearance"}
 
 
-def _search_amazon_theme_asins(theme: str, max_price: Optional[int] = None, limit: int = 25) -> List[str]:
-    """Searches Amazon.in for the given theme + price ceiling and extracts candidate ASINs."""
+# Words that help an Amazon search but are too generic to prove a product fits the topic
+# ("bluetooth" alone would let earbuds into a smartwatch episode).
+_GENERIC_MATCH_WORDS = {"bluetooth", "wireless", "wired", "usb", "fast", "charging", "portable", "rechargeable",
+                        "digital", "calling", "electric", "cordless", "led", "rgb", "wifi", "silent", "travel",
+                        "water", "resistant", "high", "speed", "men", "office", "home", "power"}
+
+
+def _query_terms(query: str) -> List[str]:
+    """Meaningful product words from a topic's search query (drops prices, sizes and filler words)."""
+    terms = []
+    for w in re.findall(r"[a-z][a-z0-9.+-]*", (query or "").lower()):
+        if len(w) >= 3 and w not in _QUERY_STOPWORDS and not re.fullmatch(r"\d+[a-z]*", w):
+            terms.append(w)
+    return terms
+
+
+def _matches_topic(title: str, query: str) -> bool:
+    """True when the product title shares at least one product word with the topic's query.
+
+    Broad topics whose query has no specific product word (e.g. "tech accessories gadgets under 299")
+    accept any tech item.
+    """
+    terms = [t for t in _query_terms(query) if t not in _GENERIC_MATCH_WORDS]
+    if not terms:
+        return _keyword_hit(title, TECH_KEYWORDS)
+    low = (title or "").lower()
+    # Match at the start of a word, so "pad" matches "pads" but not "iPad"
+    return any(re.search(r"(?<![a-z])" + re.escape(t.rstrip("s")), low) for t in terms)
+
+
+def _excluded_for_topic(title: str, query: str) -> bool:
+    """Applies the channel's non-tech exclusions, except words the topic itself asks for (e.g. "kitchen")."""
+    q = (query or "").lower()
+    active = [kw for kw in EXCLUDED_KEYWORDS if kw not in q]
+    return _keyword_hit(title, active)
+
+
+def _search_amazon_theme_asins(theme: str, max_price: Optional[int] = None, limit: int = 25, query: str = "") -> List[str]:
+    """Searches Amazon.in with the topic's own search words (falls back to the theme title) and extracts candidate ASINs.
+
+    The generic bestseller hubs are no longer mixed in: they returned the same earbuds and cables for every topic.
+    """
     asins: List[str] = []
-    session = requests.Session()
-    query = theme
-    if max_price and max_price > 0:
-        query = f"{theme} under {max_price}"
-    encoded_q = urllib.parse.quote_plus(query)
+    session = amazon_session()
+    search_q = (query or theme).strip()
+    encoded_q = urllib.parse.quote_plus(search_q)
+    base = f"https://www.amazon.in/s?k={encoded_q}"
+    price_filter = f"&rh=p_36%3A-{max_price * 100}" if max_price else ""
     search_urls = [
-        f"https://www.amazon.in/s?k={encoded_q}&rh=p_36%3A-{max_price * 100}" if max_price else f"https://www.amazon.in/s?k={encoded_q}",
-        *TECH_DEAL_HUBS,
+        base + price_filter,
+        base + price_filter + "&page=2",
+        base + price_filter + "&s=review-rank",
     ]
 
     for url in search_urls:
@@ -447,6 +485,7 @@ def discover_bundle_deals(
     count: int = 7,
     urls_or_asins: Optional[List[str]] = None,
     base_dir: Optional[Path] = None,
+    query: str = "",
 ) -> List[Dict[str, Any]]:
     """Discovers or scrapes `count` (default 7) gadget deals for a 16:9 compilation video.
 
@@ -480,15 +519,17 @@ def discover_bundle_deals(
                 continue
             try:
                 scraped = fetch_amazon_deal(f"https://www.amazon.in/dp/{asin}")
-                p_num = _parse_price_num(scraped.get("deal_price", "₹499"))
+                p_num = _parse_price_num(scraped.get("deal_price", ""))
+                if p_num <= 0:
+                    continue
                 item_dict = {
                     "asin": asin,
                     "title": scraped.get("title", f"Gadget {asin}"),
-                    "deal_price": scraped.get("deal_price", "₹499"),
-                    "deal_price_num": p_num or 499,
-                    "original_price": scraped.get("original_price", "₹999"),
-                    "discount": scraped.get("discount", "50% OFF"),
-                    "rating": _scrape_star_rating(asin),
+                    "deal_price": scraped.get("deal_price", ""),
+                    "deal_price_num": p_num,
+                    "original_price": scraped.get("original_price", ""),
+                    "discount": scraped.get("discount", ""),
+                    "rating": scraped.get("rating", ""),
                     "features": _normalize_features_list(scraped.get("features", "")),
                     "affiliate_url": f"https://www.amazon.in/dp/{asin}?tag={ASSOCIATE_TAG}",
                     "images": scraped.get("images", []),
@@ -498,19 +539,15 @@ def discover_bundle_deals(
                 seen_asins.add(asin)
                 print(f"  ✓ [{len(collected)}/{count}] Loaded explicit ASIN {asin}: {item_dict['title']} ({item_dict['deal_price']})")
             except Exception as e:
-                print(f"  ⚠️ Could not live-scrape explicit ASIN {asin} ({e}), checking fallback catalog...")
-                for fb in CURATED_BUNDLE_GADGETS:
-                    if fb["asin"] == asin and asin not in seen_asins:
-                        fb_copy = dict(fb)
-                        fb_copy["features"] = _normalize_features_list(fb_copy.get("features", []))
-                        fb_copy["local_images"] = _cache_item_gallery_images(fb_copy, len(collected), root_dir)
-                        collected.append(fb_copy)
-                        seen_asins.add(asin)
-                        break
+                # Saved catalog prices are stale, so an item whose live price can't be checked is skipped
+                print(f"  ⚠️ Could not live-check explicit ASIN {asin} ({e}); skipping it.")
 
-    # 2. Live theme discovery if more items are needed
+    # 2. Live topic discovery if more items are needed.
+    #    Curated catalog ASINs are added at the end as extra candidates, but go through the same live check.
     if len(collected) < count:
-        candidate_asins = _search_amazon_theme_asins(theme=theme, max_price=max_price, limit=30)
+        candidate_asins = _search_amazon_theme_asins(theme=theme, max_price=max_price, limit=40, query=query)
+        candidate_asins += [fb["asin"] for fb in CURATED_BUNDLE_GADGETS if fb["asin"] not in candidate_asins]
+        topic_q = query or theme
         for asin in candidate_asins:
             if len(collected) >= count:
                 break
@@ -518,8 +555,10 @@ def discover_bundle_deals(
                 continue
             try:
                 scraped = fetch_amazon_deal(f"https://www.amazon.in/dp/{asin}")
-                title_low = scraped.get("title", "").lower()
-                if any(b in title_low for b in EXCLUDED_KEYWORDS):
+                full_title = scraped.get("full_title") or scraped.get("title", "")
+                if _excluded_for_topic(full_title, topic_q):
+                    continue
+                if not _matches_topic(full_title, topic_q):
                     continue
                 p_num = _parse_price_num(scraped.get("deal_price", ""))
                 if p_num <= 0:
@@ -534,9 +573,9 @@ def discover_bundle_deals(
                     "title": scraped.get("title", f"Gadget {asin}"),
                     "deal_price": scraped.get("deal_price", f"₹{p_num}"),
                     "deal_price_num": p_num,
-                    "original_price": scraped.get("original_price", f"₹{p_num * 2}"),
-                    "discount": scraped.get("discount", "50% OFF"),
-                    "rating": _scrape_star_rating(asin),
+                    "original_price": scraped.get("original_price", ""),
+                    "discount": scraped.get("discount", ""),
+                    "rating": scraped.get("rating", ""),
                     "features": _normalize_features_list(scraped.get("features", "")),
                     "affiliate_url": f"https://www.amazon.in/dp/{asin}?tag={ASSOCIATE_TAG}",
                     "images": scraped.get("images", []),
@@ -548,23 +587,9 @@ def discover_bundle_deals(
             except Exception:
                 continue
 
-    # 3. Fill any remaining slots from CURATED_BUNDLE_GADGETS (price-filtered first, then general)
+    # 3. No more filling with saved catalog data: its prices, images and ratings are stale or reused.
     if len(collected) < count:
-        for pass_idx in range(2):
-            for fb in CURATED_BUNDLE_GADGETS:
-                if len(collected) >= count:
-                    break
-                asin = fb["asin"]
-                if asin in seen_asins:
-                    continue
-                if pass_idx == 0 and max_price and fb.get("deal_price_num", 499) > max_price:
-                    continue
-                fb_copy = dict(fb)
-                fb_copy["features"] = _normalize_features_list(fb_copy.get("features", []))
-                fb_copy["local_images"] = _cache_item_gallery_images(fb_copy, len(collected), root_dir)
-                collected.append(fb_copy)
-                seen_asins.add(asin)
-                print(f"  ✓ [{len(collected)}/{count}] Added Curated Gadget: {fb_copy['title']} ({fb_copy['deal_price']})")
+        print(f"  ℹ️ Found {len(collected)} of {count} on-topic items with live-checked prices.")
 
     return collected[:count]
 

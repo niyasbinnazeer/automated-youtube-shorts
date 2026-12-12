@@ -24,17 +24,17 @@ from pipeline.subtitle_gen import parse_srt_entries, format_ass_time
 load_dotenv()
 
 LONGFORM_PROMPT_TEMPLATE = """You are the lead scriptwriter for a massive Indian tech YouTube channel (like Beebom, TechBurner, Trakin Tech).
-Write a high-retention, cohesive {language_style} long-form compilation script for a "Top {count} {theme} Under Rs. {max_price}" video.
+Write a high-retention, cohesive {language_style} long-form compilation script for a "Top {count} {theme_phrase}" video.
 
 Here are the {count} products in exact order:
 {products_json}
 
-Return ONLY a valid JSON object with EXACTLY these 9 keys:
-- "intro": A ~15-second (40 to 48 words) high-energy hook teasing the {count} cool gadgets under Rs. {max_price} and telling viewers not to miss Gadget #{count} at the end because it is an absolute steal.
+Return ONLY a valid JSON object with EXACTLY these keys:
+- "intro": A ~15-second (40 to 48 words) high-energy hook teasing the {count} cool gadgets ({theme_phrase}) and telling viewers not to miss Gadget #{count} at the end because it is an absolute steal.
 - "item_1" through "item_{count}": Each ~32 seconds (78 to 90 words) covering:
   (a) What the gadget is and the everyday problem it solves,
   (b) Its 3 practical use cases and standout specs,
-  (c) Why its current deal price on Amazon (down from MRP) makes it unbeatable value, and a reminder that its direct link is in the description.
+  (c) Its current deal price on Amazon (and the MRP and discount only if they are given), and a reminder that its direct link is in the description.
 - "outro": A ~15-second (38 to 46 words) wrap-up asking viewers to comment which gadget number was their favorite, check all direct Amazon deal links in the description and pinned comment, and subscribe to DealCircuit for daily price drops.
 
 CRITICAL RULES:
@@ -42,7 +42,14 @@ CRITICAL RULES:
 2. Write percentages with "%" attached (e.g. "78% off").
 3. Plain spoken narration text inside each JSON string value—NO stage directions, NO brackets, NO markdown, NO emojis inside the spoken strings.
 4. Output ONLY raw valid JSON (no ```json fences).
+5. Use ONLY the prices, discounts, ratings and features given above. If a field is empty, do not mention it and never invent a number, rating, spec or claim (do not say a product was tested).
 """
+
+
+def _theme_phrase(theme: str, max_price: int) -> str:
+    """'Pocket Tech Gadgets Under Rs. 299' stays as is; other themes get ' Under Rs. N' added once."""
+    theme = " ".join(str(theme).split())
+    return theme if "under" in theme.lower() else f"{theme} Under Rs. {max_price}"
 
 
 def _clean_spoken_price(price_str: str) -> str:
@@ -50,7 +57,7 @@ def _clean_spoken_price(price_str: str) -> str:
     clean = " ".join(clean.split())
     if clean and clean[0].isdigit():
         clean = f"Rs. {clean}"
-    return clean or "Rs. 499"
+    return clean
 
 
 def _build_fallback_9_blocks(
@@ -61,19 +68,20 @@ def _build_fallback_9_blocks(
 ) -> Dict[str, str]:
     """Generates rich, creator-grade 9-block narration (~30-34s per item, ~15s intro/outro) when Gemini is unavailable."""
     count = len(items)
+    phrase = _theme_phrase(theme, max_price)
     last_item = items[-1] if items else {"title": "our final mystery gadget", "discount": "80% OFF"}
     last_title = last_item.get("title", "our final gadget")
 
     if style.lower() == "hinglish":
         intro = (
-            f"Stop wasting money on overpriced tech! Today we have tested the Top {count} {theme} under Rs. {max_price} "
-            f"that are actually super useful in daily life. Every single gadget on this list has a massive price drop on Amazon right now, "
+            f"Stop wasting money on overpriced tech! Today we have picked the Top {count} {phrase} "
+            f"that are actually super useful in daily life. Every gadget on this list is at a good price on Amazon right now, "
             f"and wait until you see Gadget number {count}, the {last_title}, because it is an absolute loot steal!"
         )
     else:
         intro = (
-            f"Stop overpaying for everyday tech! In this video, we are counting down the Top {count} {theme} under Rs. {max_price} "
-            f"that will genuinely upgrade your daily setup. Every gadget here is on a massive flash discount on Amazon right now, "
+            f"Stop overpaying for everyday tech! In this video, we are counting down the Top {count} {phrase} "
+            f"that will genuinely upgrade your daily setup. Every gadget here is at a good price on Amazon right now, "
             f"and make sure you stick around for Gadget number {count}, the {last_title}, because that deal is unbeatable!"
         )
 
@@ -91,40 +99,45 @@ def _build_fallback_9_blocks(
 
     for idx, item in enumerate(items, 1):
         title = item.get("title", f"Smart Gadget {idx}")
-        deal_p = _clean_spoken_price(item.get("deal_price", "Rs. 299"))
-        orig_p = _clean_spoken_price(item.get("original_price", "Rs. 999"))
-        disc = item.get("discount", "60% OFF")
-        rating = str(item.get("rating", "4.3")).replace("★", "stars").strip()
-        feats = item.get("features") or [
-            "High-Durability Everyday Build",
-            "Plug And Play Instant Setup",
-            "Compact Travel-Friendly Design",
-        ]
-        f1 = feats[0] if len(feats) > 0 else "reliable performance"
-        f2 = feats[1] if len(feats) > 1 else "durable build quality"
-        f3 = feats[2] if len(feats) > 2 else "compact portability"
+        deal_p = _clean_spoken_price(item.get("deal_price", ""))
+        orig_p = _clean_spoken_price(item.get("original_price", ""))
+        disc = str(item.get("discount") or "")
+        disc = disc.lower() if "%" in disc else ""
+        rating_num = re.sub(r"[^\d.]", "", str(item.get("rating") or ""))
+        feats = [str(f) for f in (item.get("features") or []) if str(f).strip()]
         opener = transitions[(idx - 1) % len(transitions)]
+
+        # Only real facts: each sentence appears only when the data behind it exists
+        if feats:
+            feat_sentence = "It gives you " + (", ".join(feats[:-1]) + " and " + feats[-1] if len(feats) > 1 else feats[0]) + ". "
+        else:
+            feat_sentence = ""
+        rating_sentence = f"Buyers on Amazon rate it {rating_num} out of 5. " if rating_num else ""
+        if orig_p and deal_p and disc:
+            price_sentence = f"It usually sells for {orig_p}, and right now it is {deal_p}, which is {disc}. "
+        elif orig_p and deal_p:
+            price_sentence = f"It usually sells for {orig_p}, and right now it is {deal_p}. "
+        elif deal_p:
+            price_sentence = f"Right now it is {deal_p} on Amazon. "
+        else:
+            price_sentence = ""
 
         if style.lower() == "hinglish":
             block_text = (
-                f"{opener}, we have the {title}. If you are tired of cheap accessories that stop working in a few weeks, "
-                f"this gadget is a total game changer for your daily routine. First, it gives you {f1}, which makes a huge difference "
-                f"whether you are working from home, studying, or traveling. Second, it comes with {f2}, and third, you also get {f3} "
-                f"with a solid {rating} customer rating on Amazon. Usually this sells for {orig_p}, but right now it has crashed to just "
-                f"{deal_p}, saving you a massive {disc}. Check the direct link for number {idx} in the description below!"
+                f"{opener}, we have the {title}. If you want something practical for your daily routine, this one is worth a look. "
+                f"{feat_sentence}{rating_sentence}{price_sentence}"
+                f"Check the direct link for number {idx} in the description below!"
             )
         else:
             block_text = (
                 f"{opener}, we have the {title}. Whether you are upgrading your desk setup or looking for a reliable daily driver, "
-                f"this compact gadget punches way above its price tag. Right out of the box, it delivers {f1}, making it effortless "
-                f"to use at home, at the office, or on the go. On top of that, it features {f2}, along with {f3}, backed by an impressive "
-                f"{rating} user rating. While it normally retails for {orig_p}, Amazon has slashed the price down to just {deal_p}, "
-                f"which is {disc}. You can grab gadget number {idx} directly from the chapter link in the description!"
+                f"this one is worth a look. {feat_sentence}{rating_sentence}{price_sentence}"
+                f"You can grab gadget number {idx} directly from the chapter link in the description!"
             )
         blocks[f"item_{idx}"] = block_text
 
     outro = (
-        f"Those were the Top {count} {theme} under Rs. {max_price}! Which gadget number was your favorite from today's list, "
+        f"Those were the Top {count} {phrase}! Which gadget number was your favorite from today's list, "
         f"number 1 or number {count}? Drop your pick in the comments below! All {count} direct Amazon deal links with timestamps "
         f"are waiting for you in the description box, and don't forget to subscribe to DealCircuit for more crazy tech deals!"
     )
@@ -156,7 +169,7 @@ def generate_longform_script_blocks(
                     "deal_price": _clean_spoken_price(it.get("deal_price", "")),
                     "original_price": _clean_spoken_price(it.get("original_price", "")),
                     "discount": it.get("discount", ""),
-                    "rating": it.get("rating", "4.3 ★"),
+                    "rating": it.get("rating", ""),
                     "features": it.get("features", []),
                 })
             lang_desc = (
@@ -167,8 +180,7 @@ def generate_longform_script_blocks(
             prompt = LONGFORM_PROMPT_TEMPLATE.format(
                 language_style=lang_desc,
                 count=count,
-                theme=theme,
-                max_price=max_price,
+                theme_phrase=_theme_phrase(theme, max_price),
                 products_json=json.dumps(summary_list, indent=2, ensure_ascii=False),
             )
             model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")

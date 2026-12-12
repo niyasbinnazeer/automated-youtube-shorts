@@ -107,7 +107,20 @@ TELEGRAM_CHAT_ID=
 
 # Voice Settings
 DEFAULT_VOICE=en-IN-NeerjaNeural
+
+# Amazon access (GitHub secret AMAZON_PROXY_URL). Amazon blocks GitHub's cloud IPs,
+# so without a proxy no live price loads there and the run posts nothing.
+AMAZON_PROXY_URL=
+
+# 1 = post saved backup deals without a live price check (off by default)
+ALLOW_UNVERIFIED_DEALS=0
 ```
+
+### Price accuracy rules
+- A Short is only made when Amazon's live page confirms the price, MRP and a discount of at least `--min-discount`.
+- Backup deals (curated pool, past Telegram deals) are re-checked live; their saved prices are never shown as today's price.
+- Long-form videos need at least 5 on-topic items with live prices (`--min-items`); otherwise the day is skipped and the next topic is used tomorrow.
+- Star ratings are shown only when Amazon shows one for that product.
 
 ---
 

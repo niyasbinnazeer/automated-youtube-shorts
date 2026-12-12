@@ -518,7 +518,7 @@ def prepare_multi_angle_cards(
     disc_badge = f"SAVE {discount.upper()}" if has_pct else "FLASH PRICE DROP"
 
     badges = [
-        short_feats[0] if len(short_feats) > 0 else "VERIFIED AMAZON DEAL",
+        short_feats[0] if len(short_feats) > 0 else "AMAZON DEAL",
         short_feats[1] if len(short_feats) > 1 else "PREMIUM BUILD & PERFORMANCE",
         short_feats[2] if len(short_feats) > 2 else disc_badge,
         f"NOW ONLY {clean_deal}",

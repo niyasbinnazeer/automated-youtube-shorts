@@ -33,6 +33,62 @@ HEADERS = {
 }
 
 
+def amazon_session() -> requests.Session:
+    """Returns a requests session for Amazon.in.
+
+    Amazon usually blocks GitHub Actions' cloud IPs, so live prices never load there.
+    Set AMAZON_PROXY_URL (e.g. an India residential proxy, "http://user:pass@host:port")
+    to route Amazon requests through it. Without it, requests go out directly.
+    """
+    session = requests.Session()
+    proxy = os.getenv("AMAZON_PROXY_URL", "").strip()
+    if proxy:
+        session.proxies.update({"http": proxy, "https": proxy})
+    return session
+
+
+def _scrape_rating(soup: BeautifulSoup) -> str:
+    """Returns the product's real star rating like '4.1 ★', or '' if the page shows none."""
+    candidates = []
+    pop = soup.find(id="acrPopover")
+    if pop and pop.get("title"):
+        candidates.append(pop.get("title"))
+    for sel in ["#acrPopover span.a-icon-alt", "#averageCustomerReviews span.a-icon-alt", "i.a-icon-star span.a-icon-alt"]:
+        el = soup.select_one(sel)
+        if el:
+            candidates.append(el.get_text(strip=True))
+    for text in candidates:
+        m = re.search(r"(\d(?:\.\d)?)\s*out of\s*5", text or "")
+        if m:
+            val = float(m.group(1))
+            if 1.0 <= val <= 5.0:
+                return f"{val:.1f} ★"
+    return ""
+
+
+def shorten_product_title(raw_title: str) -> str:
+    """Builds a short, readable product name for banners and YouTube titles."""
+    base = re.sub(r"(?i)^amazon brand\s*[-–:]\s*", "", raw_title.strip())
+    cleaned_title = re.sub(r"\[.*?\]", "", base)
+    cleaned_title = re.sub(r"\(.*?\)", "", cleaned_title)
+    cleaned_title = cleaned_title.split("|")[0].split(" - ")[0].split(",")[0]
+    cleaned_title = re.sub(r"(?i)\b(202\d|new launch|india's|first time|compatible with|for iphone|with mic)\b.*", "", cleaned_title)
+    cleaned_title = re.sub(r"(?i)\bw/\S+.*", "", cleaned_title)
+    words = cleaned_title.split()
+    # A one- or two-word result (e.g. just the brand "boAt") tells viewers nothing; use more of the raw title instead.
+    if len(words) < 3:
+        words = re.sub(r"\[.*?\]|\(.*?\)|[|,]", " ", base).split()
+    short_words = words[:7] if len(words) > 7 else words
+    dangling = {"to", "for", "with", "and", "or", "in", "on", "of", "by", "from", "at", "a", "an", "the", "in-ear", "travel"}
+    while len(short_words) > 3 and short_words[-1].lower().strip(" -:,|") in dangling:
+        # If the next word is the product noun (e.g. "Adapter", "Neckband"), include it instead of dropping
+        if len(short_words) < len(words) and len(" ".join(short_words + [words[len(short_words)]])) <= 50:
+            short_words.append(words[len(short_words)])
+            break
+        short_words.pop()
+    return " ".join(short_words).strip(" -:,|")
+
+
 def extract_asin(url: str) -> str:
     """Extracts the 10-character Amazon ASIN from any product URL."""
     match = re.search(r"/(?:dp|gp/product|d)/([A-Z0-9]{10})", url)
@@ -55,7 +111,7 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
     affiliate_url = f"{clean_url}?tag={tag}"
 
     print(f"🔍 Fetching details for ASIN: {asin} (Affiliate Tag: {tag})...")
-    session = requests.Session()
+    session = amazon_session()
     response = session.get(clean_url, headers=HEADERS, timeout=20)
     if response.status_code != 200:
         raise Exception(f"Failed to fetch Amazon page (HTTP {response.status_code})")
@@ -196,24 +252,10 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
         if len(features_list) >= 3:
             break
 
-    features_str = ", ".join(features_list) if features_list else f"Premium authentic build, ultra-high durability, verified top rating"
+    # No made-up placeholder features: if the page has no usable bullets, leave this empty
+    features_str = ", ".join(features_list)
 
-    # Shortened title for punchy video banners & YouTube titles (preserves product noun, never ends on a preposition)
-    cleaned_title = re.sub(r"\[.*?\]", "", raw_title)
-    cleaned_title = re.sub(r"\(.*?\)", "", cleaned_title)
-    cleaned_title = cleaned_title.split("|")[0].split(" - ")[0].split(",")[0]
-    cleaned_title = re.sub(r"(?i)\b(202\d|new launch|india's|first time|compatible with|for iphone|with mic)\b.*", "", cleaned_title)
-    cleaned_title = re.sub(r"(?i)\bw/\S+.*", "", cleaned_title)
-    words = cleaned_title.split()
-    short_words = words[:7] if len(words) > 7 else words
-    dangling = {"to", "for", "with", "and", "or", "in", "on", "of", "by", "from", "at", "a", "an", "the", "in-ear", "travel"}
-    while len(short_words) > 3 and short_words[-1].lower().strip(" -:,|") in dangling:
-        # If the next word in `words` is the product noun (e.g. "Type-C Cable", "Adapter", "Neckband"), include it instead of dropping!
-        if len(short_words) < len(words) and len(" ".join(short_words + [words[len(short_words)]])) <= 50:
-            short_words.append(words[len(short_words)])
-            break
-        short_words.pop()
-    short_title = " ".join(short_words).strip(" -:,|")
+    short_title = shorten_product_title(raw_title)
 
     deal_payload = {
         "asin": asin,
@@ -224,6 +266,8 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
         "original_price": mrp,
         "discount": discount,
         "features": features_str,
+        "rating": _scrape_rating(soup),
+        "price_verified": deal_price != "Special Price",
         "affiliate_url": affiliate_url,
         "images": images[:4],  # Top 4 gallery images
     }

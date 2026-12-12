@@ -40,9 +40,12 @@ def build_longform_youtube_metadata(
 ) -> Dict[str, Any]:
     """Builds the YouTube title, Auto-Chapters description with direct affiliate links, pinned comment, and SEO tags."""
     count = len(items)
-    yt_title = f"Top {count} {theme} Under Rs. {max_price} You Must Have in 2026! (Amazon Deals)"
+    theme = " ".join(str(theme).split())
+    # Topics like "Pocket Tech Gadgets Under Rs. 299" already name a price; don't add a second one
+    price_part = "" if "under" in theme.lower() else f" Under Rs. {max_price}"
+    yt_title = f"Top {count} {theme}{price_part} You Must Have in 2026! (Amazon Deals)"
     if len(yt_title) > 98:
-        yt_title = f"Top {count} {theme} Under Rs. {max_price} on Amazon! (2026)"
+        yt_title = f"Top {count} {theme}{price_part} on Amazon! (2026)"
 
     chapter_lines = ["00:00 Intro"]
     pinned_lines = [f"🔥 ALL {count} AMAZON GADGET LINKS (UNDER Rs. {max_price}):"]
@@ -65,7 +68,7 @@ def build_longform_youtube_metadata(
     tg_link = os.getenv("TELEGRAM_CHANNEL_LINK", "https://t.me/DealCircuitDaily")
 
     desc_lines = [
-        f"Top {count} {theme} Under Rs. {max_price} on Amazon India! Every gadget featured in this compilation is tested, super practical, and currently on a massive flash price drop.",
+        f"Top {count} {theme}{price_part} on Amazon India! Prices below were checked on Amazon when this video was made and can change at any time.",
         "",
         "⏱️ CHAPTERS & DIRECT AMAZON DEAL LINKS:",
         *chapter_lines,
@@ -74,7 +77,7 @@ def build_longform_youtube_metadata(
         f"🌐 Live Deals Website: {web_link}",
         f"📱 Telegram VIP Channel: {tg_link}",
         "",
-        "💬 Which gadget number (#1 to #7) was your favorite? Drop a comment below!",
+        f"💬 Which gadget number (#1 to #{count}) was your favorite? Drop a comment below!",
         "",
         "⚖️ AFFILIATE DISCLOSURE:",
         "This video description contains Amazon Associate affiliate links (tag: dealcircuit08-21). Purchasing through these links earns a small commission at zero extra cost to you.",

@@ -20,6 +20,19 @@ from pipeline.url_cleaner import get_clean_affiliate_url
 load_dotenv()
 
 
+# Attribution for the bundled background tracks. Only add a track here once its licence is confirmed.
+MUSIC_CREDITS = {
+    "tech_cipher.mp3": "🎵 Music: 'Cipher' by Kevin MacLeod (incompetech.com) Licensed under Creative Commons By Attribution 4.0",
+}
+
+
+def music_credit_for(music_path: Optional[Union[str, Path]]) -> str:
+    """Returns the attribution line for the track actually mixed into the video ('' when none was used)."""
+    if not music_path:
+        return ""
+    return MUSIC_CREDITS.get(Path(str(music_path)).name, "")
+
+
 def format_youtube_metadata(
     title: str,
     deal_price: str,
@@ -27,6 +40,8 @@ def format_youtube_metadata(
     discount: str = "",
     features: str = "",
     affiliate_url: str = "",
+    music_credit: str = "",
+    price_verified: bool = True,
 ) -> Dict[str, Any]:
     """Generates high-CTR title, structured description with primary link at line 1, pinned comment, and SEO tags."""
     clean_title = title.split("|")[0].split("(")[0].strip(" -:,|")
@@ -76,14 +91,15 @@ def format_youtube_metadata(
     if clean_aff_url:
         desc_lines.extend([
             f"⚡ GRAB THIS DEAL HERE: {clean_aff_url}",
-            "⚠️ Flash discount verified at upload. Price may change soon!",
+            ("⚠️ Price checked on Amazon at upload. It may change soon!" if price_verified
+             else "⚠️ Price shown is from our last check and may have changed. See today's price on Amazon."),
             "",
         ])
 
     desc_lines.extend([
         f"🔥 Deal: {title}",
         f"💰 Offer Price: {deal_price}" + (f" (MRP: {original_price})" if original_price else ""),
-        f"🎯 Highlights: {features or 'Smart compact design, premium durability, high performance'}",
+    ] + ([f"🎯 Highlights: {features}"] if features else []) + [
         "",
         "🛒 HOW TO BUY:",
         f"👉 Direct Amazon Link: {clean_aff_url or 'Link in bio'}",
@@ -94,15 +110,15 @@ def format_youtube_metadata(
         "⚖️ AFFILIATE DISCLOSURE:",
         "This video contains affiliate links. When you purchase through links in this description, I earn an affiliate commission at zero additional cost to you.",
         "",
-        "🎵 Music: 'Cipher' by Kevin MacLeod (incompetech.com) Licensed under Creative Commons By Attribution 4.0",
-        "",
+    ] + ([music_credit, ""] if music_credit else []) + [
         "#Shorts #TechShorts #AmazonFinds #AmazonDeals #TechGadgets #Gadgets2026 #DealCircuit",
     ])
 
+    link_label = f"DIRECT DEAL LINK ({discount})" if disc_clean and "%" in disc_clean else "DIRECT DEAL LINK"
     pinned_comment = (
-        f"🔥 DIRECT DEAL LINK ({discount}): {clean_aff_url}\n"
+        f"🔥 {link_label}: {clean_aff_url}\n"
         f"🌐 All 20+ Live Deals & Verified Coupons: {web_link}\n"
-        f"⏰ Flash discount active at upload! Tap above before price changes.\n"
+        f"⏰ Price can change any time. Tap above to see today's price.\n"
         f"🔔 Join our Telegram for non-stop lightning drops: {tg_link}"
     )
 

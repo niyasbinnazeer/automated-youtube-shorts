@@ -275,7 +275,7 @@ def get_whatsapp_1click_url(deal: Dict[str, Any]) -> str:
     return f"https://api.whatsapp.com/send?text={encoded}"
 
 
-DEFAULT_BOT_TOKEN = "9112878145:AAFIX9uaOFtaa2ghk2bTqBGcqe7e38kgpdg"
+DEFAULT_BOT_TOKEN = ""  # Never hard-code the bot token; set TELEGRAM_BOT_TOKEN (GitHub secret or .env)
 DEFAULT_CHAT_ID = "@DealCircuitDaily"
 
 
@@ -309,6 +309,10 @@ def send_telegram_deal(
         print(f"📲 WhatsApp 1-Click Link:\n{get_whatsapp_1click_url(deal)}")
         print("=" * 60)
         return True
+
+    if not token:
+        print("⚠️ TELEGRAM_BOT_TOKEN is not set, so this deal was not posted to Telegram.")
+        return False
 
     # 1. Try sending Photo with Caption
     if image_url:
