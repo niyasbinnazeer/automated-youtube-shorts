@@ -253,6 +253,17 @@
       "video_id": "9aCaRn6L6T8",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-12-10T04:06:54.043299"
+    },
+    {
+      "topic_id": "topic_16",
+      "theme": "Smart Kitchen & Time-Saving Appliances",
+      "max_price": 999,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-12T06:28:59.442623",
+      "skipped": true
     }
   ]
 }
