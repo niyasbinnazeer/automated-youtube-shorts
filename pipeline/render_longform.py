@@ -216,7 +216,7 @@ def _build_right_zone_sprites(
     deal_price = clean_currency(item.get("deal_price", "Rs. 299"))
     orig_price = clean_currency(item.get("original_price", ""))
     discount = str(item.get("discount", "FLASH DEAL")).upper()
-    rating = str(item.get("rating", "4.3 ★")).replace("★", "★")
+    rating = str(item.get("rating") or "")
     title = str(item.get("title", f"Smart Gadget #{gadget_num}"))
 
     # 1. Header Sprite (860 x 310)
@@ -265,8 +265,9 @@ def _build_right_zone_sprites(
 
     # Rating & Verified Badge sub-row
     sub_y = ty + 10
-    rating_clean = re.sub(r"[^\d.]", "", rating) or "4.4"
-    rb_text = f"RATED {rating_clean}/5.0   •   VERIFIED AMAZON DEAL"
+    rating_clean = re.sub(r"[^\d.]", "", rating)
+    # Only claim a rating Amazon actually showed for this product
+    rb_text = f"RATED {rating_clean}/5.0   •   AMAZON DEAL" if rating_clean else "TODAY'S AMAZON PRICE"
     hdraw.rounded_rectangle([(0, sub_y), (465, sub_y + 42)], radius=12, fill=(30, 41, 59, 220), outline=(71, 85, 105, 180), width=1)
     # Draw crisp vector 5-point star polygon at (22, sub_y + 21)
     star_cx, star_cy = 24, sub_y + 21
@@ -279,11 +280,7 @@ def _build_right_zone_sprites(
     hdraw.text((44, sub_y + 8), rb_text, font=font_spec_num, fill=(250, 204, 21, 255))
 
     # 2. Three Spec Callout Cards (860 x 102 each)
-    feats = item.get("features") or [
-        "High-Durability Everyday Build",
-        "Plug And Play Instant Setup",
-        "Top-Rated Value For Money",
-    ]
+    feats = item.get("features") or []  # no made-up filler cards
     spec_sprites: List[Image.Image] = []
     accent_colors = [
         ((56, 189, 248, 255), (14, 116, 144, 90)),   # Cyan
@@ -291,8 +288,8 @@ def _build_right_zone_sprites(
         ((245, 158, 11, 255), (146, 64, 14, 90)),    # Amber
     ]
 
-    for s_idx in range(3):
-        feat_str = str(feats[s_idx] if s_idx < len(feats) else feats[-1]).strip()
+    for s_idx in range(min(3, len(feats))):
+        feat_str = str(feats[s_idx]).strip()
         if len(feat_str) > 54:
             feat_str = feat_str[:51].rstrip() + "..."
         card = Image.new("RGBA", (zone_w, 100), (0, 0, 0, 0))

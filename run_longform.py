@@ -19,6 +19,7 @@ Usage Examples:
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 from typing import List, Optional, Dict, Any
@@ -59,6 +60,7 @@ def execute_longform_pipeline(
     upload: bool = False,
     privacy: str = "public",
     dry_run_upload: bool = False,
+    min_items: int = 5,
 ) -> Dict[str, Any]:
     """Executes the complete 4-stage 16:9 long-form compilation pipeline."""
     temp_dir = BASE_DIR / "temp" / "longform"
@@ -69,10 +71,12 @@ def execute_longform_pipeline(
 
     # Resolve 30-day non-repeating topic if theme is "auto" or empty
     topic_id = "custom_topic"
+    topic_query = ""
     if not theme or theme.lower() == "auto":
         chosen_topic = select_next_non_repeating_topic()
         topic_id = chosen_topic["id"]
-        theme = chosen_topic["theme"]
+        theme = chosen_topic["theme"].strip()
+        topic_query = chosen_topic.get("query", "")
         if max_price <= 0:
             max_price = int(chosen_topic["max_price"])
         print(f"\n📅 [30-Day Non-Repeating Topic Selector] Picked '{theme}' (ID: {topic_id}, Max Price: ₹{max_price})")
@@ -89,9 +93,19 @@ def execute_longform_pipeline(
         count=count,
         urls_or_asins=urls_or_asins,
         base_dir=BASE_DIR,
+        query=topic_query,
     )
-    if not items:
-        raise RuntimeError("No bundle items could be discovered.")
+    required = min(min_items, count)
+    if len(items) < required:
+        # A "Top 1" or "Top 2" video with off-topic fillers hurts the channel more than a skipped day.
+        msg = (f"Only {len(items)} on-topic items with live-checked prices were found for '{theme}' "
+               f"(need {required}), so no long-form video was made today.")
+        print(f"\n⏭️ {msg}")
+        if os.getenv("GITHUB_ACTIONS"):
+            print(f"::warning::{msg} If Amazon is blocking the runner, set the AMAZON_PROXY_URL secret.")
+        if topic_id != "custom_topic":
+            record_longform_episode(topic_id=topic_id, theme=theme, max_price=max_price, items=[], skipped=True)
+        return {"skipped": True, "theme": theme, "found": len(items)}
 
     # ------------------------------------------------------------------
     # STAGE 2: 9-Block Script Generation & Separate TTS + Widescreen Subtitles
@@ -228,6 +242,7 @@ def main() -> None:
     parser.add_argument("--theme", type=str, default="auto", help="Compilation theme ('auto' rotates through 32 monthly topics without repeating)")
     parser.add_argument("--max-price", type=int, default=0, help="Maximum gadget price ceiling in INR (0 uses topic's price ceiling)")
     parser.add_argument("--count", type=int, default=7, help="Number of gadgets to include (default: 7)")
+    parser.add_argument("--min-items", type=int, default=5, help="Skip the day if fewer on-topic items are found (default: 5)")
     parser.add_argument("--urls", type=str, default="", help="Comma-separated list of 7 Amazon URLs or ASINs")
     parser.add_argument("--style", type=str, default="hinglish", choices=["hinglish", "english"], help="Script language style")
     parser.add_argument("--voice", type=str, default=DEFAULT_VOICE, help="Edge-TTS neural voice model")
@@ -254,6 +269,7 @@ def main() -> None:
         upload=should_upload,
         privacy=args.privacy,
         dry_run_upload=args.dry_run_upload,
+        min_items=args.min_items,
     )
 
 

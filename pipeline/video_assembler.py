@@ -288,7 +288,7 @@ def render_short_video(
         if len(lbl) >= 4:
             spec_labels.append(lbl)
     while len(spec_labels) < 3:
-        spec_labels.append("VERIFIED AMAZON DEAL")
+        spec_labels.append("AMAZON DEAL")
     spec_sprites = [create_floating_spec_pill_sprite(s) for s in spec_labels]
 
     # 4. Scene Transition Timings & SFX Track

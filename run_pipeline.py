@@ -30,7 +30,7 @@ from pipeline.deal_scraper import extract_deal_info
 from pipeline.script_generator import generate_short_script
 from pipeline.voice_gen import generate_voiceover_sync
 from pipeline.video_assembler import render_short_video
-from pipeline.yt_uploader import upload_short_to_youtube, format_youtube_metadata
+from pipeline.yt_uploader import upload_short_to_youtube, format_youtube_metadata, music_credit_for
 
 
 def execute_deal_pipeline(
@@ -38,7 +38,7 @@ def execute_deal_pipeline(
     upload: bool = True,
     privacy: str = "unlisted",
     voice: str = "en-IN-NeerjaNeural",
-    music_path: str = "assets/music/upbeat_pop.mp3",
+    music_path: str = "assets/music/tech_cipher.mp3",
     cta_mode: str = "auto",
     enable_subtitles: bool = True,
 ) -> Path:
@@ -54,7 +54,7 @@ def execute_deal_pipeline(
     deal_price = deal.get("deal_price") or deal.get("price") or "Special Price"
     original_price = deal.get("original_price") or ""
     discount = deal.get("discount") or "LIMITED DEAL"
-    features = deal.get("features") or "Ultra-durable, premium design, high efficiency"
+    features = deal.get("features") or ""
     affiliate_url = deal.get("affiliate_url") or deal.get("url") or ""
     images = deal.get("images") or []
 
@@ -100,6 +100,10 @@ def execute_deal_pipeline(
     bg_music = Path(music_path)
     if not bg_music.is_absolute():
         bg_music = base_dir / bg_music
+    if bg_music.exists():
+        print(f"✓ Background music: {bg_music.name}")
+    else:
+        print(f"⚠️ Background music not found at {bg_music}; rendering with voice only.")
 
     # Download & resolve local image files
     local_images: List[Path] = []
@@ -156,6 +160,8 @@ def execute_deal_pipeline(
             discount=discount,
             features=features,
             affiliate_url=affiliate_url,
+            music_credit=music_credit_for(bg_music) if bg_music.exists() else "",
+            price_verified=deal.get("price_verified", True) is not False,
         )
         try:
             video_id = upload_short_to_youtube(
@@ -204,17 +210,28 @@ def execute_deal_pipeline(
     return rendered_video
 
 
-def run_autonomous_discovery(upload: bool = True, privacy: str = "public", min_discount: int = 35) -> Optional[Path]:
+def run_autonomous_discovery(
+    upload: bool = True,
+    privacy: str = "public",
+    min_discount: int = 35,
+    music_path: str = "assets/music/tech_cipher.mp3",
+    voice: str = "en-IN-NeerjaNeural",
+) -> Optional[Path]:
     """Autonomous entrypoint: finds top fresh deal from Amazon and executes pipeline."""
     deal = discover_top_deal(min_discount_pct=min_discount)
     if not deal:
-        print("No eligible fresh deal found matching criteria. Exiting.")
+        msg = "No deal with a live-checked price was found, so no Short was made this run."
+        print(msg)
+        if os.getenv("GITHUB_ACTIONS"):
+            print(f"::warning::{msg} Set the AMAZON_PROXY_URL secret so Amazon prices can load.")
         return None
 
     return execute_deal_pipeline(
         deal=deal,
         upload=upload,
         privacy=privacy,
+        voice=voice,
+        music_path=music_path,
     )
 
 
@@ -250,6 +267,8 @@ def main():
             upload=should_upload,
             privacy=args.privacy,
             min_discount=args.min_discount,
+            music_path=args.music,
+            voice=args.voice,
         )
         return
 

@@ -20,7 +20,7 @@ from dotenv import load_dotenv
 # Ensure project root is in sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline.fetch_deal import fetch_amazon_deal, extract_asin, HEADERS
+from pipeline.fetch_deal import fetch_amazon_deal, extract_asin, HEADERS, amazon_session
 
 load_dotenv()
 
@@ -70,6 +70,37 @@ TECH_KEYWORDS = [
     "pendrive", "pen drive", "ssd", "sd card", "router", "extender", "hub", "dock",
     "cooling pad", "gaming", "microphone", "ring light", "tripod", "trimmer", "projector", "neckband", "soundbar"
 ]
+
+
+def _keyword_hit(text: str, keywords: List[str]) -> bool:
+    """Whole-word match, so "ring" no longer blocks "ring light" or "earring" blocks "hearing"."""
+    low = (text or "").lower()
+    for kw in keywords:
+        if re.search(r"(?<![a-z0-9])" + re.escape(kw.lower()) + r"(?![a-z0-9])", low):
+            return True
+    return False
+
+
+def is_tech_title(title: str) -> bool:
+    """True when a product title fits the tech channel: a tech keyword and no excluded keyword.
+
+    Tech keywords win over exclusions for multi-word gadget names (e.g. "ring light", "kitchen scale"
+    is still excluded unless it also names a gadget keyword like "smart").
+    """
+    if not _keyword_hit(title, TECH_KEYWORDS):
+        return False
+    if _keyword_hit(title, ["ring light"]):
+        return True
+    return not _keyword_hit(title, EXCLUDED_KEYWORDS)
+
+
+def allow_unverified_deals() -> bool:
+    """Old behaviour: post backup deals with saved (possibly stale) prices when Amazon can't be reached.
+
+    Off by default, because a stale price in a video is a false claim. Set ALLOW_UNVERIFIED_DEALS=1 to opt in;
+    even then, saved MRP and discount figures are dropped and only the saved price is shown.
+    """
+    return os.getenv("ALLOW_UNVERIFIED_DEALS", "").strip().lower() in {"1", "true", "yes"}
 
 
 # Curated High-Converting Tech Deals Fallback Pool (Used when GitHub Actions US Cloud IPs are rate-limited by Amazon.in)
@@ -265,7 +296,7 @@ def record_posted_deal(
 def scrape_candidate_asins(limit: int = 50, hubs: Optional[List[str]] = None) -> List[str]:
     """Scrapes unique product ASINs across Amazon India deal hubs evenly."""
     collected_asins: List[str] = []
-    session = requests.Session()
+    session = amazon_session()
     target_hubs = hubs or OMNI_DEAL_HUBS
     per_hub_limit = max(10, limit // len(target_hubs))
 
@@ -310,102 +341,101 @@ def discover_top_deal(
     candidates = scrape_candidate_asins(limit=max_candidates * 2, hubs=TECH_DEAL_HUBS)
     print(f"✓ Discovered {len(candidates)} candidate product ASINs.")
 
+    def _passes(deal: Dict[str, Any]) -> bool:
+        if not is_tech_title(deal.get("full_title") or deal.get("title", "")):
+            return False
+        match = re.search(r"(\d+)\s*%", deal.get("discount", ""))
+        disc_val = int(match.group(1)) if match else 0
+        has_images = bool(deal.get("images"))
+        has_price = bool(deal.get("deal_price")) and deal.get("deal_price") != "Special Price"
+        has_mrp = bool(deal.get("original_price"))
+        return has_images and has_price and has_mrp and disc_val >= min_discount_pct
+
+    def _announce(deal: Dict[str, Any], source: str) -> None:
+        print(f"\n🎉 WINNING DEAL FOUND ({source})!")
+        print(f"   ASIN:     {deal.get('asin')}")
+        print(f"   Product:  {deal['title']}")
+        print(f"   Price:    {deal['deal_price']} (MRP: {deal.get('original_price') or 'N/A'})")
+        print(f"   Discount: {deal.get('discount') or 'N/A'}")
+        print(f"   Images:   {len(deal.get('images') or [])} gallery shots")
+
+    # 1. Live Amazon deal hubs
     for asin in candidates:
         if is_already_posted(asin, history_path=history_path):
             continue
-
-        clean_url = f"https://www.amazon.in/dp/{asin}"
         try:
-            deal = fetch_amazon_deal(clean_url)
-            title_lower = deal.get("title", "").lower()
+            deal = fetch_amazon_deal(f"https://www.amazon.in/dp/{asin}")
+        except Exception:
+            continue  # Skip invalid or region-blocked listings
+        if _passes(deal):
+            _announce(deal, "Live Amazon hub")
+            return deal
 
-            # Skip non-tech items (jewelry, clothing, beauty, home decor)
-            if any(bad_word in title_lower for bad_word in EXCLUDED_KEYWORDS):
-                continue
-
-            # Ensure product matches verified tech/gadget keywords
-            is_tech = any(k in title_lower for k in TECH_KEYWORDS)
-            if not is_tech:
-                continue
-            
-            # Check discount
-            disc_str = deal.get("discount", "")
-            match = re.search(r"(\d+)\s*%", disc_str)
-            disc_val = int(match.group(1)) if match else 0
-
-            has_images = bool(deal.get("images"))
-            has_price = bool(deal.get("deal_price")) and deal.get("deal_price") != "Special Price"
-
-            # Filter for deals meeting minimum discount and having images
-            if has_images and has_price and disc_val >= min_discount_pct:
-                print(f"\n🎉 WINNING DEAL FOUND!")
-                print(f"   ASIN:     {asin}")
-                print(f"   Product:  {deal['title']}")
-                print(f"   Price:    {deal['deal_price']} (MRP: {deal.get('original_price', 'N/A')})")
-                print(f"   Discount: {deal['discount']}")
-                print(f"   Images:   {len(deal['images'])} gallery shots")
-                print(f"   Link:     {deal['affiliate_url']}")
-                return deal
-
-        except Exception as e:
-            # Skip invalid or region-blocked listings
-            continue
-
-    # Fallback 1: If live scraping from GitHub Actions cloud IP is rate-limited by Amazon,
-    # select the freshest unposted deal from FALLBACK_TECH_DEALS
-    print("⚠️ Live Amazon hub sweep returned 0 matches (possible cloud IP rate-limit). Checking verified fallback pool...")
-    for fb_deal in FALLBACK_TECH_DEALS:
-        fb_asin = fb_deal["asin"]
-        if not is_already_posted(fb_asin, history_path=history_path):
-            print(f"\n🎉 WINNING DEAL FOUND (Verified Fallback Pool)!")
-            print(f"   ASIN:     {fb_asin}")
-            print(f"   Product:  {fb_deal['title']}")
-            print(f"   Price:    {fb_deal['deal_price']} (MRP: {fb_deal.get('original_price', 'N/A')})")
-            print(f"   Discount: {fb_deal['discount']}")
-            return fb_deal
-
-    # Fallback 2: Mine unposted tech deals from data/telegram_history.json
+    # 2. Backup candidates (curated pool + past Telegram tech deals), re-checked live on Amazon.
+    #    Saved prices go stale within days, so a backup is only used once today's price is confirmed.
+    print("⚠️ Live Amazon hub sweep returned 0 matches (possible cloud IP block). Re-checking backup deals live...")
+    backup_asins: List[str] = [d["asin"] for d in FALLBACK_TECH_DEALS]
+    tg_items: Dict[str, Dict[str, Any]] = {}
     tg_hist_path = Path("data/telegram_history.json")
     if tg_hist_path.exists():
         try:
             tg_data = json.load(open(tg_hist_path, "r", encoding="utf-8"))
             for tg_asin, tg_item in reversed(list(tg_data.items())):
-                if not re.fullmatch(r"[A-Z0-9]{10}", str(tg_asin)):
-                    continue
-                if is_already_posted(tg_asin, history_path=history_path):
-                    continue
-                t_low = str(tg_item.get("title", "")).lower()
-                if any(bad in t_low for bad in EXCLUDED_KEYWORDS):
-                    continue
-                img_u = tg_item.get("image") or tg_item.get("image_url") or ""
-                if not img_u:
-                    continue
-                return {
-                    "asin": tg_asin,
-                    "title": tg_item.get("title", f"Smart Tech Gadget {tg_asin}"),
-                    "full_title": tg_item.get("title", ""),
-                    "price": tg_item.get("price") or tg_item.get("deal_price") or "₹499",
-                    "deal_price": tg_item.get("price") or tg_item.get("deal_price") or "₹499",
-                    "original_price": tg_item.get("original_price", "₹1,299"),
-                    "discount": tg_item.get("discount", "60% OFF"),
-                    "features": "Premium Authentic Build, High Everyday Durability, Top Customer Rating",
-                    "affiliate_url": f"https://www.amazon.in/dp/{tg_asin}?tag=dealcircuit08-21",
-                    "images": [img_u],
-                }
+                if re.fullmatch(r"[A-Z0-9]{10}", str(tg_asin)) and is_tech_title(str(tg_item.get("title", ""))):
+                    tg_items[tg_asin] = tg_item
+                    backup_asins.append(tg_asin)
+        except Exception as e:
+            print(f"Telegram history note: {e}")
+
+    tries = 0
+    for asin in dict.fromkeys(backup_asins):
+        if tries >= max_candidates:
+            break
+        if is_already_posted(asin, history_path=history_path):
+            continue
+        tries += 1
+        try:
+            deal = fetch_amazon_deal(f"https://www.amazon.in/dp/{asin}")
         except Exception:
-            pass
+            continue
+        if _passes(deal):
+            _announce(deal, "Backup deal, price re-checked live")
+            return deal
 
-    # Fallback 3: Least-recently-posted rotation (30+ day cycle) so automation NEVER stalls
-    if FALLBACK_TECH_DEALS:
-        history = load_history(history_path)
-        posted_order = [r.get("asin") for r in history if r.get("asin")]
-        least_recent = sorted(
-            FALLBACK_TECH_DEALS,
-            key=lambda d: posted_order.index(d["asin"]) if d["asin"] in posted_order else -1,
-        )[0]
-        print(f"♻️ Selecting least-recently-featured deal from rotation pool: {least_recent['title']}")
-        return least_recent
+    # 3. Optional old behaviour: saved backup data without a live check (off by default)
+    if allow_unverified_deals():
+        print("⚠️ ALLOW_UNVERIFIED_DEALS is on: using a saved backup deal without a live price check.")
+        for fb_deal in FALLBACK_TECH_DEALS:
+            if not is_already_posted(fb_deal["asin"], history_path=history_path):
+                deal = dict(fb_deal)
+                deal.update({"original_price": "", "discount": "", "price_verified": False})
+                _announce(deal, "Saved backup, price NOT re-checked")
+                return deal
+        for tg_asin, tg_item in tg_items.items():
+            if is_already_posted(tg_asin, history_path=history_path):
+                continue
+            img_u = tg_item.get("image") or tg_item.get("image_url") or ""
+            price = tg_item.get("price") or tg_item.get("deal_price") or ""
+            if not img_u or not price:
+                continue
+            deal = {
+                "asin": tg_asin,
+                "title": tg_item.get("title", ""),
+                "full_title": tg_item.get("title", ""),
+                "price": price,
+                "deal_price": price,
+                "original_price": "",
+                "discount": "",
+                "features": "",
+                "price_verified": False,
+                "affiliate_url": f"https://www.amazon.in/dp/{tg_asin}?tag=dealcircuit08-21",
+                "images": [img_u],
+            }
+            _announce(deal, "Saved Telegram deal, price NOT re-checked")
+            return deal
 
+    print("❌ No deal with a live-verified price was found this run, so nothing will be posted.")
+    print("   Amazon is probably blocking this runner. Set the AMAZON_PROXY_URL secret to fix live price checks.")
     return None
 
 
