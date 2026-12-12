@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-12T06:53:18.504275",
+  "updated_at": "2026-12-12T08:20:41.671298",
   "stats": {
-    "total_deals": 124,
-    "active_deals": 3,
-    "expired_deals": 121,
-    "avg_discount": "41%",
+    "total_deals": 125,
+    "active_deals": 2,
+    "expired_deals": 123,
+    "avg_discount": "47%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-11T16:27:13.608602"
+      "posted_at": "2026-12-11T16:27:13.608602",
+      "verified_at": "2026-12-12T08:20:41.671298"
     },
     {
       "asin": "B01N1FT6QP",
@@ -104,7 +105,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-11T01:15:03.780954"
+      "posted_at": "2026-12-11T01:15:03.780954",
+      "verified_at": "2026-12-12T08:20:41.671298"
+    },
+    {
+      "asin": "FK_PWBHPZWVVVMYEKDH",
+      "title": "Callmate 20000 mAh 23 W Power Bank",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹899",
+      "deal_price_num": 899,
+      "original_price": "₹2,499",
+      "discount": "64% OFF",
+      "discount_num": 64,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/k/5/y/ct-117-20000-ct-117-callmate-original-imahqpudhfghqzby.jpeg?q=85",
+      "url": "https://fktr.in/wFz0wmq",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-12T08:20:33.933390",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-12T08:20:41.671298"
     },
     {
       "asin": "B00MIYM0VS",
@@ -127,8 +155,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-09T18:54:18.015542"
+      "expired": true,
+      "posted_at": "2026-12-09T18:54:18.015542",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRHJCDGSXZ7ZRZY",
@@ -2352,7 +2381,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-12T06:53:18.503955",
+      "posted_at": "2026-12-12T08:20:41.577965",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2378,7 +2407,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-12T06:53:18.503964",
+      "posted_at": "2026-12-12T08:20:41.577975",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2404,7 +2433,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-12T06:53:18.503969",
+      "posted_at": "2026-12-12T08:20:41.577979",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
