@@ -65,6 +65,11 @@ def get_clean_affiliate_url(
     if any(k in url_or_asin for k in ["fktr.in", "myntr.it", "ajiio.in", "earnkaro.com"]):
         return url_or_asin
 
+    # Links returned by Amazon's Creators API carry Amazon's own tracking parameters (linkCode=...).
+    # Amazon's API rules say to use them without editing, so they are kept exactly as returned.
+    if "amazon." in url_or_asin and "linkCode=" in url_or_asin:
+        return url_or_asin
+
     aff_tag = tag or DEFAULT_AFFILIATE_TAG
     asin = extract_asin(url_or_asin)
     if not asin:

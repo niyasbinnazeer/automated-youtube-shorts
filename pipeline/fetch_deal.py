@@ -110,6 +110,18 @@ def fetch_amazon_deal(product_url: str, associate_tag: Optional[str] = None) -> 
     clean_url = f"https://www.amazon.in/dp/{asin}"
     affiliate_url = f"{clean_url}?tag={tag}"
 
+    # Prefer Amazon's official Creators API when its keys are set; scrape the page only as a fallback.
+    from pipeline import amazon_api
+    if amazon_api.api_enabled() and not associate_tag:
+        try:
+            api_deals = amazon_api.get_items([asin])
+            if api_deals and api_deals[0].get("deal_price"):
+                print(f"🔍 Live details for ASIN {asin} from Amazon's Creators API.")
+                return api_deals[0]
+            print(f"ℹ️ Creators API had no live offer for {asin}; trying the product page.")
+        except amazon_api.CreatorsApiError as e:
+            print(f"ℹ️ {e}; trying the product page.")
+
     print(f"🔍 Fetching details for ASIN: {asin} (Affiliate Tag: {tag})...")
     session = amazon_session()
     response = session.get(clean_url, headers=HEADERS, timeout=20)

@@ -7,6 +7,7 @@ history in data/history.json to ensure no product is ever featured twice.
 """
 
 import os
+import random
 import re
 import sys
 import json
@@ -49,6 +50,14 @@ OMNI_DEAL_HUBS = [
 ]
 
 DEAL_HUBS = TECH_DEAL_HUBS
+
+# Searches used with Amazon's Creators API (one is tried per request, 1 request a second)
+API_SEARCH_TERMS = [
+    "wireless earbuds", "bluetooth speaker", "smartwatch", "power bank", "fast charger",
+    "type c cable", "wireless mouse", "keyboard", "neckband", "gaming headphones",
+    "webcam", "ring light", "tripod", "smart plug", "usb hub", "pen drive", "trimmer",
+]
+API_MAX_SEARCHES = 6
 
 # Non-tech negative filters to keep channel niche-pure
 EXCLUDED_KEYWORDS = [
@@ -338,9 +347,6 @@ def discover_top_deal(
     print(f"   History DB: {history_path.resolve()}")
     print("=" * 65)
 
-    candidates = scrape_candidate_asins(limit=max_candidates * 2, hubs=TECH_DEAL_HUBS)
-    print(f"✓ Discovered {len(candidates)} candidate product ASINs.")
-
     def _passes(deal: Dict[str, Any]) -> bool:
         if not is_tech_title(deal.get("full_title") or deal.get("title", "")):
             return False
@@ -358,6 +364,26 @@ def discover_top_deal(
         print(f"   Price:    {deal['deal_price']} (MRP: {deal.get('original_price') or 'N/A'})")
         print(f"   Discount: {deal.get('discount') or 'N/A'}")
         print(f"   Images:   {len(deal.get('images') or [])} gallery shots")
+
+    # 0. Amazon's official Creators API (when its keys are set): live prices with no scraping
+    from pipeline import amazon_api
+    if amazon_api.api_enabled():
+        terms = list(API_SEARCH_TERMS)
+        random.shuffle(terms)
+        try:
+            for term in terms[:API_MAX_SEARCHES]:
+                for deal in amazon_api.search_items(term, min_saving_percent=min_discount_pct):
+                    if is_already_posted(deal.get("asin", ""), history_path=history_path):
+                        continue
+                    if _passes(deal):
+                        _announce(deal, f"Creators API search: {term}")
+                        return deal
+            print("ℹ️ Creators API found no new tech deal above the discount floor; trying the deal pages.")
+        except amazon_api.CreatorsApiError as e:
+            print(f"ℹ️ {e}; trying the deal pages.")
+
+    candidates = scrape_candidate_asins(limit=max_candidates * 2, hubs=TECH_DEAL_HUBS)
+    print(f"✓ Discovered {len(candidates)} candidate product ASINs.")
 
     # 1. Live Amazon deal hubs
     for asin in candidates:
@@ -435,7 +461,8 @@ def discover_top_deal(
             return deal
 
     print("❌ No deal with a live-verified price was found this run, so nothing will be posted.")
-    print("   Amazon is probably blocking this runner. Set the AMAZON_PROXY_URL secret to fix live price checks.")
+    print("   Amazon is probably blocking this runner. Add the Creators API secrets (CREATORS_CREDENTIAL_ID and")
+    print("   CREATORS_CREDENTIAL_SECRET) for official live prices, or set AMAZON_PROXY_URL.")
     return None
 
 
