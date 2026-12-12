@@ -221,11 +221,15 @@ def search_items(
     item_count: int = 10,
     item_page: int = 1,
     session: Optional[requests.Session] = None,
+    search_index: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
-    """Searches amazon.in and returns deal dicts with live prices."""
+    """Searches amazon.in and returns deal dicts with live prices.
+
+    search_index defaults to AMAZON_API_SEARCH_INDEX (Electronics); pass "All" to search every department.
+    """
     payload: Dict[str, Any] = {
         "keywords": keywords,
-        "searchIndex": os.getenv("AMAZON_API_SEARCH_INDEX", "Electronics"),
+        "searchIndex": search_index or os.getenv("AMAZON_API_SEARCH_INDEX", "Electronics"),
         "itemCount": max(1, min(10, item_count)),
         "itemPage": max(1, min(10, item_page)),
         "availability": "Available",

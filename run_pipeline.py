@@ -223,7 +223,7 @@ def run_autonomous_discovery(
         msg = "No deal with a live-checked price was found, so no Short was made this run."
         print(msg)
         if os.getenv("GITHUB_ACTIONS"):
-            print(f"::warning::{msg} Set the AMAZON_PROXY_URL secret so Amazon prices can load.")
+            print(f"::warning::{msg} The skip lines in the log say why each product failed. Once Amazon approves the Creators API, add its secrets for official live prices.")
         return None
 
     return execute_deal_pipeline(

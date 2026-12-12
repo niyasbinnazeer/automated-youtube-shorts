@@ -57,7 +57,15 @@ API_SEARCH_TERMS = [
     "type c cable", "wireless mouse", "keyboard", "neckband", "gaming headphones",
     "webcam", "ring light", "tripod", "smart plug", "usb hub", "pen drive", "trimmer",
 ]
+# Closely related (non-electronics) searches. These run across all departments, and the title filter
+# below still decides what gets in.
+RELATED_API_SEARCH_TERMS = [
+    "smart bulb", "rechargeable led torch", "portable mini fan", "car phone holder", "dash cam",
+    "security camera", "laptop backpack", "tempered glass screen protector", "digital weighing scale",
+    "air purifier", "electric lighter", "desk lamp",
+]
 API_MAX_SEARCHES = 6
+API_MAX_RELATED_SEARCHES = 2
 
 # Non-tech negative filters to keep channel niche-pure
 EXCLUDED_KEYWORDS = [
@@ -81,6 +89,21 @@ TECH_KEYWORDS = [
 ]
 
 
+# Closely related gadgets the channel also covers: home gadgets, smart home, phone and laptop
+# accessories and car gadgets. Kitchen, personal care, fashion and decor stay out (EXCLUDED_KEYWORDS).
+RELATED_KEYWORDS = [
+    "led bulb", "smart bulb", "bulb", "desk lamp", "table lamp", "study lamp", "night lamp", "night light",
+    "torch", "flashlight", "emergency light", "rechargeable", "portable fan", "mini fan", "table fan",
+    "humidifier", "air purifier", "vacuum cleaner", "weighing scale", "digital scale", "thermometer",
+    "electric lighter", "calculator", "extension board", "surge protector", "power strip",
+    "security camera", "cctv", "wifi camera", "video doorbell", "smart lock", "motion sensor light",
+    "car charger", "car mount", "car phone holder", "phone holder", "dash cam", "dashcam", "tyre inflator",
+    "tire inflator", "phone case", "back cover", "screen protector", "screen guard", "tempered glass",
+    "laptop bag", "laptop backpack", "laptop sleeve", "cable organizer", "selfie stick", "gimbal",
+    "binocular", "walkie talkie", "remote control", "battery", "batteries", "battery charger",
+]
+
+
 def _keyword_hit(text: str, keywords: List[str]) -> bool:
     """Whole-word match, so "ring" no longer blocks "ring light" or "earring" blocks "hearing"."""
     low = (text or "").lower()
@@ -101,6 +124,26 @@ def is_tech_title(title: str) -> bool:
     if _keyword_hit(title, ["ring light"]):
         return True
     return not _keyword_hit(title, EXCLUDED_KEYWORDS)
+
+
+def niche_skip_reason(title: str) -> Optional[str]:
+    """Why a title doesn't fit the channel (tech plus closely related gadgets), or None when it fits."""
+    if not (title or "").strip():
+        return "no product title on the page"
+    if _keyword_hit(title, ["ring light"]):
+        return None
+    tech = _keyword_hit(title, TECH_KEYWORDS)
+    related = _keyword_hit(title, RELATED_KEYWORDS)
+    if not tech and not related:
+        return "not tech or a related gadget"
+    if _keyword_hit(title, EXCLUDED_KEYWORDS):
+        return "title has an excluded word (fashion, kitchen, personal care or decor)"
+    return None
+
+
+def is_niche_title(title: str) -> bool:
+    """True when a product title fits the channel: tech or a closely related gadget, and no excluded word."""
+    return niche_skip_reason(title) is None
 
 
 def allow_unverified_deals() -> bool:
@@ -343,19 +386,38 @@ def discover_top_deal(
     """
     print("=" * 65)
     print("🔍 AUTONOMOUS AMAZON DEAL DISCOVERY ACTIVE")
-    print(f"   Target: Electronics / Gadgets (Min Discount: {min_discount_pct}% OFF)")
+    print(f"   Target: Tech plus related gadgets (Min Discount: {min_discount_pct}% OFF)")
     print(f"   History DB: {history_path.resolve()}")
     print("=" * 65)
 
-    def _passes(deal: Dict[str, Any]) -> bool:
-        if not is_tech_title(deal.get("full_title") or deal.get("title", "")):
-            return False
+    def _skip_reason(deal: Dict[str, Any]) -> Optional[str]:
+        """Why a fetched deal can't be used, or None when it passes every check."""
+        reason = niche_skip_reason(deal.get("full_title") or deal.get("title", ""))
+        if reason:
+            return reason
+        if not deal.get("images"):
+            return "no product images"
+        if not deal.get("deal_price") or deal.get("deal_price") == "Special Price":
+            return "no live price on the page"
+        if not deal.get("original_price"):
+            return "no MRP shown, so the discount can't be checked"
         match = re.search(r"(\d+)\s*%", deal.get("discount", ""))
         disc_val = int(match.group(1)) if match else 0
-        has_images = bool(deal.get("images"))
-        has_price = bool(deal.get("deal_price")) and deal.get("deal_price") != "Special Price"
-        has_mrp = bool(deal.get("original_price"))
-        return has_images and has_price and has_mrp and disc_val >= min_discount_pct
+        if disc_val < min_discount_pct:
+            return f"discount {disc_val}% is below {min_discount_pct}%"
+        return None
+
+    def _passes(deal: Dict[str, Any]) -> bool:
+        reason = _skip_reason(deal)
+        if reason:
+            title = (deal.get("title") or "").strip().replace("\n", " ")[:60]
+            print(f"   ↳ skip {deal.get('asin') or '?'}: {reason}" + (f" | {title}" if title else ""))
+            return False
+        return True
+
+    def _fetch_failed(asin: str, err: Exception) -> None:
+        msg = str(err).strip().replace("\n", " ")[:120] or type(err).__name__
+        print(f"   ↳ skip {asin}: page didn't load ({msg})")
 
     def _announce(deal: Dict[str, Any], source: str) -> None:
         print(f"\n🎉 WINNING DEAL FOUND ({source})!")
@@ -370,15 +432,19 @@ def discover_top_deal(
     if amazon_api.api_enabled():
         terms = list(API_SEARCH_TERMS)
         random.shuffle(terms)
+        related = list(RELATED_API_SEARCH_TERMS)
+        random.shuffle(related)
+        searches = [(t, None) for t in terms[:API_MAX_SEARCHES]]
+        searches += [(t, "All") for t in related[:API_MAX_RELATED_SEARCHES]]
         try:
-            for term in terms[:API_MAX_SEARCHES]:
-                for deal in amazon_api.search_items(term, min_saving_percent=min_discount_pct):
+            for term, index in searches:
+                for deal in amazon_api.search_items(term, min_saving_percent=min_discount_pct, search_index=index):
                     if is_already_posted(deal.get("asin", ""), history_path=history_path):
                         continue
                     if _passes(deal):
                         _announce(deal, f"Creators API search: {term}")
                         return deal
-            print("ℹ️ Creators API found no new tech deal above the discount floor; trying the deal pages.")
+            print("ℹ️ Creators API found no new deal above the discount floor; trying the deal pages.")
         except amazon_api.CreatorsApiError as e:
             print(f"ℹ️ {e}; trying the deal pages.")
 
@@ -386,20 +452,25 @@ def discover_top_deal(
     print(f"✓ Discovered {len(candidates)} candidate product ASINs.")
 
     # 1. Live Amazon deal hubs
+    already_posted = 0
     for asin in candidates:
         if is_already_posted(asin, history_path=history_path):
+            already_posted += 1
             continue
         try:
             deal = fetch_amazon_deal(f"https://www.amazon.in/dp/{asin}")
-        except Exception:
-            continue  # Skip invalid or region-blocked listings
+        except Exception as e:
+            _fetch_failed(asin, e)  # invalid, region-blocked or bot-checked listing
+            continue
         if _passes(deal):
             _announce(deal, "Live Amazon hub")
             return deal
 
     # 2. Backup candidates (curated pool + past Telegram tech deals), re-checked live on Amazon.
     #    Saved prices go stale within days, so a backup is only used once today's price is confirmed.
-    print("⚠️ Live Amazon hub sweep returned 0 matches (possible cloud IP block). Re-checking backup deals live...")
+    if already_posted:
+        print(f"   ({already_posted} hub candidates skipped because they were already posted)")
+    print("⚠️ Live Amazon hub sweep returned 0 matches. Re-checking backup deals live...")
     backup_asins: List[str] = [d["asin"] for d in FALLBACK_TECH_DEALS]
     tg_items: Dict[str, Dict[str, Any]] = {}
     tg_hist_path = Path("data/telegram_history.json")
@@ -407,26 +478,31 @@ def discover_top_deal(
         try:
             tg_data = json.load(open(tg_hist_path, "r", encoding="utf-8"))
             for tg_asin, tg_item in reversed(list(tg_data.items())):
-                if re.fullmatch(r"[A-Z0-9]{10}", str(tg_asin)) and is_tech_title(str(tg_item.get("title", ""))):
+                if re.fullmatch(r"[A-Z0-9]{10}", str(tg_asin)) and is_niche_title(str(tg_item.get("title", ""))):
                     tg_items[tg_asin] = tg_item
                     backup_asins.append(tg_asin)
         except Exception as e:
             print(f"Telegram history note: {e}")
 
     tries = 0
-    for asin in dict.fromkeys(backup_asins):
+    backup_posted = 0
+    unique_backups = list(dict.fromkeys(backup_asins))
+    for asin in unique_backups:
         if tries >= max_candidates:
             break
         if is_already_posted(asin, history_path=history_path):
+            backup_posted += 1
             continue
         tries += 1
         try:
             deal = fetch_amazon_deal(f"https://www.amazon.in/dp/{asin}")
-        except Exception:
+        except Exception as e:
+            _fetch_failed(asin, e)
             continue
         if _passes(deal):
             _announce(deal, "Backup deal, price re-checked live")
             return deal
+    print(f"   Backups: {len(unique_backups)} in the pool, {backup_posted} already posted, {tries} re-checked.")
 
     # 3. Optional old behaviour: saved backup data without a live check (off by default)
     if allow_unverified_deals():
@@ -462,7 +538,7 @@ def discover_top_deal(
 
     print("❌ No deal with a live-verified price was found this run, so nothing will be posted.")
     print("   Amazon is probably blocking this runner. Add the Creators API secrets (CREATORS_CREDENTIAL_ID and")
-    print("   CREATORS_CREDENTIAL_SECRET) for official live prices, or set AMAZON_PROXY_URL.")
+    print("   CREATORS_CREDENTIAL_SECRET) for official live prices. The skip lines above say why each product failed.")
     return None
 
 

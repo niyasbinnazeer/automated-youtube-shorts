@@ -102,7 +102,7 @@ def execute_longform_pipeline(
                f"(need {required}), so no long-form video was made today.")
         print(f"\n⏭️ {msg}")
         if os.getenv("GITHUB_ACTIONS"):
-            print(f"::warning::{msg} If Amazon is blocking the runner, set the AMAZON_PROXY_URL secret.")
+            print(f"::warning::{msg} If Amazon is blocking the runner, add the Creators API secrets once Amazon approves access.")
         if topic_id != "custom_topic":
             record_longform_episode(topic_id=topic_id, theme=theme, max_price=max_price, items=[], skipped=True)
         return {"skipped": True, "theme": theme, "found": len(items)}
