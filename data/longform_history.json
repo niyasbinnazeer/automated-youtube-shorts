@@ -264,6 +264,17 @@
       "video_path": "",
       "published_at": "2026-12-12T06:28:59.442623",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_17",
+      "theme": "Men's Grooming Trimmers & Styling Tech",
+      "max_price": 999,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-13T05:09:54.154445",
+      "skipped": true
     }
   ]
 }
