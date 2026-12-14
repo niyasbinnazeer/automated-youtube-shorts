@@ -1527,5 +1527,32 @@
     "price": "₹1,599",
     "discount": "30% OFF",
     "image": "https://m.media-amazon.com/images/I/61ZMQy4ln1L.jpg"
+  },
+  "FK_ACCHSCQXX7EGN5EV": {
+    "asin": "FK_ACCHSCQXX7EGN5EV",
+    "title": "boAt Airdopes Harry Potter, 35dB ANC,4 Mics,ENx,Spatial Audio,55H Battery,App Support Bluetooth",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Audio",
+    "deal_price": "₹1,899",
+    "deal_price_num": 1899,
+    "original_price": "₹4,999",
+    "discount": "62% OFF",
+    "discount_num": 62,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/f/w/7/-original-imahthv6tjf4ebbs.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/f/w/7/-original-imahthv6tjf4ebbs.jpeg?q=85",
+    "url": "https://fktr.in/9r5n1xA",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 62% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-14T04:36:52.661135",
+    "timestamp": "2026-12-14T04:36:52.661147",
+    "price": "₹1,899"
   }
 }
