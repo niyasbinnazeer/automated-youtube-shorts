@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-13T23:25:18.429663",
+  "updated_at": "2026-12-14T04:36:57.555599",
   "stats": {
-    "total_deals": 127,
-    "active_deals": 3,
-    "expired_deals": 124,
-    "avg_discount": "44%",
+    "total_deals": 128,
+    "active_deals": 2,
+    "expired_deals": 126,
+    "avg_discount": "48%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-13T13:42:01.323804"
+      "posted_at": "2026-12-13T13:42:01.323804",
+      "verified_at": "2026-12-14T04:36:57.555599"
     },
     {
       "asin": "B0FR9GSWR8",
@@ -104,7 +105,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-13T00:21:58.186702"
+      "posted_at": "2026-12-13T00:21:58.186702",
+      "verified_at": "2026-12-14T04:36:57.555599"
+    },
+    {
+      "asin": "FK_ACCHSCQXX7EGN5EV",
+      "title": "boAt Airdopes Harry Potter, 35dB ANC,4 Mics,ENx,Spatial Audio,55H Battery,App Support Bluetooth",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,899",
+      "deal_price_num": 1899,
+      "original_price": "₹4,999",
+      "discount": "62% OFF",
+      "discount_num": 62,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/f/w/7/-original-imahthv6tjf4ebbs.jpeg?q=85",
+      "url": "https://fktr.in/9r5n1xA",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-14T04:36:52.661147",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-14T04:36:57.555599"
     },
     {
       "asin": "B00CBRJ34E",
@@ -127,8 +155,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-11T16:27:13.608602"
+      "expired": true,
+      "posted_at": "2026-12-11T16:27:13.608602",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBHPZWVVVMYEKDH",
@@ -2428,7 +2457,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-13T23:25:18.429228",
+      "posted_at": "2026-12-14T04:36:57.209354",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2454,7 +2483,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-13T23:25:18.429241",
+      "posted_at": "2026-12-14T04:36:57.209364",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2480,7 +2509,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-13T23:25:18.429248",
+      "posted_at": "2026-12-14T04:36:57.209372",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
