@@ -275,6 +275,17 @@
       "video_path": "",
       "published_at": "2026-12-13T05:09:54.154445",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_18",
+      "theme": "Type-C Audio, DAC Adapters & Wired Earphones",
+      "max_price": 499,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-14T04:20:11.413790",
+      "skipped": true
     }
   ]
 }
