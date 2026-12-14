@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-14T04:36:57.555599",
+  "updated_at": "2026-12-14T04:45:55.017583",
   "stats": {
     "total_deals": 128,
     "active_deals": 2,
     "expired_deals": 126,
-    "avg_discount": "48%",
+    "avg_discount": "34%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-13T13:42:01.323804",
-      "verified_at": "2026-12-14T04:36:57.555599"
+      "posted_at": "2026-12-13T13:42:01.323804"
     },
     {
       "asin": "B0FR9GSWR8",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-13T00:21:58.186702",
-      "verified_at": "2026-12-14T04:36:57.555599"
+      "posted_at": "2026-12-13T00:21:58.186702"
     },
     {
       "asin": "FK_ACCHSCQXX7EGN5EV",
@@ -135,31 +133,6 @@
       "expired_at": "2026-12-14T04:36:57.555599"
     },
     {
-      "asin": "B00CBRJ34E",
-      "title": "Parachute Advansed Coco Nourish Body Lotion",
-      "store": "Amazon India",
-      "category": "beauty",
-      "category_label": "Beauty & Care",
-      "deal_price": "₹162",
-      "deal_price_num": 162,
-      "original_price": "₹430",
-      "discount": "63% OFF",
-      "discount_num": 63,
-      "image": "https://m.media-amazon.com/images/I/51Zz+g49hvL.jpg",
-      "url": "https://amazon.in/dp/B00CBRJ34E?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-11T16:27:13.608602",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "FK_PWBHPZWVVVMYEKDH",
       "title": "Callmate 20000 mAh 23 W Power Bank",
       "store": "Flipkart",
@@ -184,6 +157,31 @@
       "posted_at": "2026-12-12T08:20:33.933390",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-12T08:20:41.671298"
+    },
+    {
+      "asin": "B00CBRJ34E",
+      "title": "Parachute Advansed Coco Nourish Body Lotion",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹162",
+      "deal_price_num": 162,
+      "original_price": "₹430",
+      "discount": "63% OFF",
+      "discount_num": 63,
+      "image": "https://m.media-amazon.com/images/I/51Zz+g49hvL.jpg",
+      "url": "https://amazon.in/dp/B00CBRJ34E?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-11T16:27:13.608602",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B01N1FT6QP",
@@ -2457,7 +2455,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-14T04:36:57.209354",
+      "posted_at": "2026-12-14T04:45:55.017075",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2483,7 +2481,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-14T04:36:57.209364",
+      "posted_at": "2026-12-14T04:45:55.017088",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2509,7 +2507,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-14T04:36:57.209372",
+      "posted_at": "2026-12-14T04:45:55.017096",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
