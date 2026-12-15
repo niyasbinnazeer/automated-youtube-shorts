@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-15T15:43:20.356610",
+  "updated_at": "2026-12-15T23:41:32.090445",
   "stats": {
     "total_deals": 130,
     "active_deals": 2,
     "expired_deals": 128,
-    "avg_discount": "49%",
+    "avg_discount": "65%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-15T15:43:18.074430",
-      "verified_at": "2026-12-15T15:43:20.356610"
+      "posted_at": "2026-12-15T15:43:18.074430"
     },
     {
       "asin": "B0CP2K2XN8",
@@ -105,8 +104,33 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-14T21:37:52.544154",
-      "verified_at": "2026-12-15T15:43:20.356610"
+      "posted_at": "2026-12-14T21:37:52.544154"
+    },
+    {
+      "asin": "FK_ACCHSCQXX7EGN5EV",
+      "title": "boAt Airdopes Harry Potter, 35dB ANC,4 Mics,ENx,Spatial Audio,55H Battery,App Support Bluetooth",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,899",
+      "deal_price_num": 1899,
+      "original_price": "₹4,999",
+      "discount": "62% OFF",
+      "discount_num": 62,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/f/w/7/-original-imahthv6tjf4ebbs.jpeg?q=85",
+      "url": "https://fktr.in/9r5n1xA",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-14T04:36:52.661147",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-14T04:36:57.555599"
     },
     {
       "asin": "B0DZ6LLZTT",
@@ -157,32 +181,6 @@
       "expired": true,
       "posted_at": "2026-12-13T00:21:58.186702",
       "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
-      "asin": "FK_ACCHSCQXX7EGN5EV",
-      "title": "boAt Airdopes Harry Potter, 35dB ANC,4 Mics,ENx,Spatial Audio,55H Battery,App Support Bluetooth",
-      "store": "Flipkart",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹1,899",
-      "deal_price_num": 1899,
-      "original_price": "₹4,999",
-      "discount": "62% OFF",
-      "discount_num": 62,
-      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/f/w/7/-original-imahthv6tjf4ebbs.jpeg?q=85",
-      "url": "https://fktr.in/9r5n1xA",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Flipkart Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-14T04:36:52.661147",
-      "expired_reason": "Product page removed (404)",
-      "expired_at": "2026-12-14T04:36:57.555599"
     },
     {
       "asin": "FK_PWBHPZWVVVMYEKDH",
@@ -2507,7 +2505,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-15T15:43:20.171044",
+      "posted_at": "2026-12-15T23:41:32.090078",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2533,7 +2531,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-15T15:43:20.171057",
+      "posted_at": "2026-12-15T23:41:32.090088",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2559,7 +2557,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-15T15:43:20.171067",
+      "posted_at": "2026-12-15T23:41:32.090094",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
