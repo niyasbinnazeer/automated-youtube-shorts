@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T04:20:01.851545",
+  "updated_at": "2026-12-15T11:08:03.983228",
   "stats": {
     "total_deals": 129,
     "active_deals": 3,
@@ -2479,7 +2479,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-15T04:20:01.851243",
+      "posted_at": "2026-12-15T11:08:03.982749",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2505,7 +2505,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-15T04:20:01.851253",
+      "posted_at": "2026-12-15T11:08:03.982765",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2531,7 +2531,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-15T04:20:01.851257",
+      "posted_at": "2026-12-15T11:08:03.982772",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
