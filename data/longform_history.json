@@ -323,6 +323,17 @@
       "video_id": "t6kRjRwQu_Y",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-12-16T06:34:58.589932"
+    },
+    {
+      "topic_id": "topic_21",
+      "theme": "Study Table Lamps & Rechargeable Lights",
+      "max_price": 699,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-16T21:38:25.214091",
+      "skipped": true
     }
   ]
 }
