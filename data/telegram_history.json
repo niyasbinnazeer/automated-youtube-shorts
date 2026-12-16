@@ -1568,5 +1568,32 @@
     "price": "₹747",
     "discount": "63% OFF",
     "image": "https://m.media-amazon.com/images/I/71Hq4fQz2ML.jpg"
+  },
+  "FK_TMRGT5SGVTJEGHZT": {
+    "asin": "FK_TMRGT5SGVTJEGHZT",
+    "title": "BEARDO Chrome Beast Grooming Kit Multipurpose, Full Body Groomer | Trimmer For Men | Trimmer 90 min  Runtime 40 Length Settings",
+    "store": "Flipkart",
+    "category": "beauty",
+    "category_label": "Beauty & Grooming",
+    "deal_price": "₹1,259",
+    "deal_price_num": 1259,
+    "original_price": "₹2,499",
+    "discount": "49% OFF",
+    "discount_num": 49,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/p/c/j/-original-imah8mkhu8ehrsba.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/p/c/j/-original-imah8mkhu8ehrsba.jpeg?q=85",
+    "url": "https://fktr.in/9EJG3on",
+    "badge": "HOT DEAL",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 49% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-16T07:29:30.557017",
+    "timestamp": "2026-12-16T07:29:30.557028",
+    "price": "₹1,259"
   }
 }

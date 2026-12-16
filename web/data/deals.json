@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16T06:52:53.467455",
+  "updated_at": "2026-12-16T07:29:34.967500",
   "stats": {
-    "total_deals": 130,
+    "total_deals": 131,
     "active_deals": 2,
-    "expired_deals": 128,
-    "avg_discount": "65%",
+    "expired_deals": 129,
+    "avg_discount": "59%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-15T15:43:18.074430"
+      "posted_at": "2026-12-15T15:43:18.074430",
+      "verified_at": "2026-12-16T07:29:34.967500"
     },
     {
       "asin": "B0CP2K2XN8",
@@ -104,7 +105,34 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-14T21:37:52.544154"
+      "posted_at": "2026-12-14T21:37:52.544154",
+      "verified_at": "2026-12-16T07:29:34.967500"
+    },
+    {
+      "asin": "FK_TMRGT5SGVTJEGHZT",
+      "title": "BEARDO Chrome Beast Grooming Kit Multipurpose, Full Body Groomer | Trimmer For Men | Trimmer 90 min  Runtime 40 Length Settings",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹1,259",
+      "deal_price_num": 1259,
+      "original_price": "₹2,499",
+      "discount": "49% OFF",
+      "discount_num": 49,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/p/c/j/-original-imah8mkhu8ehrsba.jpeg?q=85",
+      "url": "https://fktr.in/9EJG3on",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-16T07:29:30.557028",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-16T07:29:34.967500"
     },
     {
       "asin": "FK_ACCHSCQXX7EGN5EV",
@@ -2505,7 +2533,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-16T06:52:53.467031",
+      "posted_at": "2026-12-16T07:29:34.795812",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2531,7 +2559,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-16T06:52:53.467044",
+      "posted_at": "2026-12-16T07:29:34.795825",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2557,7 +2585,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-16T06:52:53.467051",
+      "posted_at": "2026-12-16T07:29:34.795833",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
