@@ -297,6 +297,32 @@
       "video_path": "",
       "published_at": "2026-12-15T10:44:00.581677",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_20",
+      "theme": "Wi-Fi Range Extenders & Gigabit LAN Gear",
+      "max_price": 999,
+      "asins": [
+        "B0BPMB2ND2",
+        "B0GQTW2XKH",
+        "B0GWJRXLGH",
+        "B08CSKJT2R",
+        "B0H29M4ZNJ",
+        "B0FDL2PX55",
+        "B0HPG5BF3T"
+      ],
+      "titles": [
+        "Sounce Cat6 Ethernet Cable 10 Meter/ 550",
+        "Zebronics PC4PCAT6 Ethernet LAN Cable",
+        "Zebronics PC4PCAT6 Ethernet LAN Cable",
+        "FEDUS Cat6 Ethernet Cable",
+        "Portronics Net X2 CAT-6 Ethernet Cable 2M",
+        "ATEVON RJ45 1 to 2 LAN Y",
+        "Cablet 10M Cat6 Ethernet Cable"
+      ],
+      "video_id": "t6kRjRwQu_Y",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-12-16T06:34:58.589932"
     }
   ]
 }
