@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-17T18:47:41.455863",
+  "updated_at": "2026-12-17T21:30:09.194163",
   "stats": {
-    "total_deals": 136,
+    "total_deals": 137,
     "active_deals": 4,
-    "expired_deals": 132,
-    "avg_discount": "59%",
+    "expired_deals": 133,
+    "avg_discount": "54%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T17:31:00.260704"
+      "posted_at": "2026-12-17T17:31:00.260704",
+      "verified_at": "2026-12-17T21:30:09.194163"
     },
     {
       "asin": "B0CV7GMSJY",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T11:56:38.509329"
+      "posted_at": "2026-12-17T11:56:38.509329",
+      "verified_at": "2026-12-17T21:30:09.194163"
     },
     {
       "asin": "B0DGQNLJX7",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-17T00:05:44.706444"
+      "posted_at": "2026-12-17T00:05:44.706444",
+      "verified_at": "2026-12-17T21:30:09.194163"
     },
     {
       "asin": "B01M64AP2W",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-16T18:14:17.221187"
+      "posted_at": "2026-12-16T18:14:17.221187",
+      "verified_at": "2026-12-17T21:30:09.194163"
+    },
+    {
+      "asin": "FK_SMWHKE4Y5KHNDYKE",
+      "title": "Fastrack Jupiter R3 BT Calling | Premium Round Dial | Fast Charging | 5 days Battery Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,549",
+      "deal_price_num": 1549,
+      "original_price": "₹2,499",
+      "discount": "38% OFF",
+      "discount_num": 38,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/p/o/i/-original-imahhbg7ycbzjh94.jpeg?q=85",
+      "url": "https://fktr.in/UkwZhaO",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-17T21:30:04.997405",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-17T21:30:09.194163"
     },
     {
       "asin": "FK_PWBHAVYSBAZXRD8F",
@@ -2655,7 +2685,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T18:47:41.455410",
+      "posted_at": "2026-12-17T21:30:09.058895",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2681,7 +2711,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T18:47:41.455422",
+      "posted_at": "2026-12-17T21:30:09.058907",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2707,7 +2737,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T18:47:41.455430",
+      "posted_at": "2026-12-17T21:30:09.058914",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
