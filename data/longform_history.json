@@ -334,6 +334,17 @@
       "video_path": "",
       "published_at": "2026-12-16T21:38:25.214091",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_22",
+      "theme": "TWS Earbuds With Active Noise Cancellation",
+      "max_price": 1499,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-17T18:18:07.554403",
+      "skipped": true
     }
   ]
 }
