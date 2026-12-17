@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-17T00:05:46.995261",
+  "updated_at": "2026-12-17T05:44:16.841465",
   "stats": {
-    "total_deals": 133,
+    "total_deals": 134,
     "active_deals": 3,
-    "expired_deals": 130,
-    "avg_discount": "67%",
+    "expired_deals": 131,
+    "avg_discount": "66%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-17T00:05:44.706444",
-      "verified_at": "2026-12-17T00:05:46.995261"
+      "verified_at": "2026-12-17T05:44:16.841465"
     },
     {
       "asin": "B01M64AP2W",
@@ -106,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-16T18:14:17.221187",
-      "verified_at": "2026-12-17T00:05:46.995261"
+      "verified_at": "2026-12-17T05:44:16.841465"
     },
     {
       "asin": "B0DN1RWNSQ",
@@ -131,32 +131,33 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-15T15:43:18.074430",
-      "verified_at": "2026-12-17T00:05:46.995261"
+      "verified_at": "2026-12-17T05:44:16.841465"
     },
     {
-      "asin": "B0CP2K2XN8",
-      "title": "SaleOn 8.3X5 Inch Portable Storage Organizer",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹298",
-      "deal_price_num": 298,
-      "original_price": "₹900",
-      "discount": "67% OFF",
-      "discount_num": 67,
-      "image": "https://m.media-amazon.com/images/I/814GTqb4fEL.jpg",
-      "url": "https://amazon.in/dp/B0CP2K2XN8?tag=dealcircuit08-21",
+      "asin": "FK_PWBHAVYSBAZXRD8F",
+      "title": "boAt 20000 mAh 35 W Compact Pocket Size Power Bank",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹2,099",
+      "deal_price_num": 2099,
+      "original_price": "₹5,499",
+      "discount": "61% OFF",
+      "discount_num": 61,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/minutes_enrichment_original/-enriched-original-PWBHAVYSBAZXRD8F_0.jpg?q=85",
+      "url": "https://fktr.in/qrMLuav",
       "badge": "MEGA DROP",
       "features": [
-        "Verified Amazon India Authentic Item",
+        "Verified Flipkart Authentic Item",
         "Verified Price Crash",
         "Fast Doorstep Delivery"
       ],
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-14T21:37:52.544154",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-17T05:44:12.222046",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-17T05:44:16.841465"
     },
     {
       "asin": "FK_TMRGT5SGVTJEGHZT",
@@ -183,6 +184,31 @@
       "posted_at": "2026-12-16T07:29:30.557028",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-16T07:29:34.967500"
+    },
+    {
+      "asin": "B0CP2K2XN8",
+      "title": "SaleOn 8.3X5 Inch Portable Storage Organizer",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹298",
+      "deal_price_num": 298,
+      "original_price": "₹900",
+      "discount": "67% OFF",
+      "discount_num": 67,
+      "image": "https://m.media-amazon.com/images/I/814GTqb4fEL.jpg",
+      "url": "https://amazon.in/dp/B0CP2K2XN8?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-14T21:37:52.544154",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHSCQXX7EGN5EV",
@@ -2583,7 +2609,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T00:05:46.820785",
+      "posted_at": "2026-12-17T05:44:16.714432",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2609,7 +2635,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T00:05:46.820798",
+      "posted_at": "2026-12-17T05:44:16.714442",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2635,7 +2661,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T00:05:46.820806",
+      "posted_at": "2026-12-17T05:44:16.714448",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
