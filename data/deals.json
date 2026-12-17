@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-17T05:44:16.841465",
+  "updated_at": "2026-12-17T10:20:55.293965",
   "stats": {
     "total_deals": 134,
     "active_deals": 3,
     "expired_deals": 131,
-    "avg_discount": "66%",
+    "avg_discount": "68%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-17T00:05:44.706444",
-      "verified_at": "2026-12-17T05:44:16.841465"
+      "posted_at": "2026-12-17T00:05:44.706444"
     },
     {
       "asin": "B01M64AP2W",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-16T18:14:17.221187",
-      "verified_at": "2026-12-17T05:44:16.841465"
+      "posted_at": "2026-12-16T18:14:17.221187"
     },
     {
       "asin": "B0DN1RWNSQ",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-15T15:43:18.074430",
-      "verified_at": "2026-12-17T05:44:16.841465"
+      "posted_at": "2026-12-15T15:43:18.074430"
     },
     {
       "asin": "FK_PWBHAVYSBAZXRD8F",
@@ -2609,7 +2606,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T05:44:16.714432",
+      "posted_at": "2026-12-17T10:20:55.293664",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2635,7 +2632,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T05:44:16.714442",
+      "posted_at": "2026-12-17T10:20:55.293677",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2661,7 +2658,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-17T05:44:16.714448",
+      "posted_at": "2026-12-17T10:20:55.293682",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
