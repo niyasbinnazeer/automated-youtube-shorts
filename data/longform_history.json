@@ -345,6 +345,17 @@
       "video_path": "",
       "published_at": "2026-12-17T18:18:07.554403",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_01",
+      "theme": "Useful Everyday Tech Gadgets",
+      "max_price": 499,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-18T18:02:38.931975",
+      "skipped": true
     }
   ]
 }
