@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-18T14:35:22.073644",
+  "updated_at": "2026-12-18T17:53:59.448137",
   "stats": {
-    "total_deals": 140,
-    "active_deals": 6,
+    "total_deals": 141,
+    "active_deals": 7,
     "expired_deals": 134,
-    "avg_discount": "47%",
+    "avg_discount": "48%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B09D8BQM7C",
+      "title": "DOCTOR EXTRA SOFT Care Diabetic Orthopedic Pregnancy",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹451",
+      "deal_price_num": 451,
+      "original_price": "₹1,000",
+      "discount": "55% OFF",
+      "discount_num": 55,
+      "image": "https://m.media-amazon.com/images/I/71Ke9+T8eAL.jpg",
+      "url": "https://amazon.in/dp/B09D8BQM7C?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-18T17:53:57.170304",
+      "verified_at": "2026-12-18T17:53:59.448137"
+    },
+    {
       "asin": "B07S65MHTR",
       "title": "minimalist 10% Niacinamide Face Serum 30ml with Zinc",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T06:04:10.637634"
+      "posted_at": "2026-12-18T06:04:10.637634",
+      "verified_at": "2026-12-18T17:53:59.448137"
     },
     {
       "asin": "B01CCGW4OE",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T00:55:26.034063"
+      "posted_at": "2026-12-18T00:55:26.034063",
+      "verified_at": "2026-12-18T17:53:59.448137"
     },
     {
       "asin": "B083973WX4",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T17:31:00.260704"
+      "posted_at": "2026-12-17T17:31:00.260704",
+      "verified_at": "2026-12-18T17:53:59.448137"
     },
     {
       "asin": "B0CV7GMSJY",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T11:56:38.509329"
+      "posted_at": "2026-12-17T11:56:38.509329",
+      "verified_at": "2026-12-18T17:53:59.448137"
     },
     {
       "asin": "B0DGQNLJX7",
@@ -2755,7 +2784,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T14:35:22.073170",
+      "posted_at": "2026-12-18T17:53:59.321559",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2781,7 +2810,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T14:35:22.073183",
+      "posted_at": "2026-12-18T17:53:59.321568",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2807,7 +2836,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T14:35:22.073191",
+      "posted_at": "2026-12-18T17:53:59.321575",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
