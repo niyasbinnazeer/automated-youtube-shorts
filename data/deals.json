@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-18T00:55:28.248254",
+  "updated_at": "2026-12-18T06:04:12.883850",
   "stats": {
-    "total_deals": 138,
-    "active_deals": 5,
+    "total_deals": 139,
+    "active_deals": 6,
     "expired_deals": 133,
-    "avg_discount": "53%",
+    "avg_discount": "47%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B07S65MHTR",
+      "title": "minimalist 10% Niacinamide Face Serum 30ml with Zinc",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹474",
+      "deal_price_num": 474,
+      "original_price": "₹600",
+      "discount": "21% OFF",
+      "discount_num": 21,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B07S65MHTR?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-18T06:04:10.637634",
+      "verified_at": "2026-12-18T06:04:12.883850"
+    },
+    {
       "asin": "B01CCGW4OE",
       "title": "Cetaphil Gentle Skin Hydrating Face Wash 118ml",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-18T00:55:26.034063",
-      "verified_at": "2026-12-18T00:55:28.248254"
+      "verified_at": "2026-12-18T06:04:12.883850"
     },
     {
       "asin": "B083973WX4",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-17T17:31:00.260704",
-      "verified_at": "2026-12-18T00:55:28.248254"
+      "verified_at": "2026-12-18T06:04:12.883850"
     },
     {
       "asin": "B0CV7GMSJY",
@@ -131,7 +156,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-17T11:56:38.509329",
-      "verified_at": "2026-12-18T00:55:28.248254"
+      "verified_at": "2026-12-18T06:04:12.883850"
     },
     {
       "asin": "B0DGQNLJX7",
@@ -156,7 +181,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-17T00:05:44.706444",
-      "verified_at": "2026-12-18T00:55:28.248254"
+      "verified_at": "2026-12-18T06:04:12.883850"
     },
     {
       "asin": "B01M64AP2W",
@@ -180,8 +205,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-16T18:14:17.221187",
-      "verified_at": "2026-12-18T00:55:28.248254"
+      "posted_at": "2026-12-16T18:14:17.221187"
     },
     {
       "asin": "FK_SMWHKE4Y5KHNDYKE",
@@ -2710,7 +2734,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T00:55:28.118581",
+      "posted_at": "2026-12-18T06:04:12.740714",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2736,7 +2760,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T00:55:28.118591",
+      "posted_at": "2026-12-18T06:04:12.740726",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2762,7 +2786,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T00:55:28.118598",
+      "posted_at": "2026-12-18T06:04:12.740732",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
