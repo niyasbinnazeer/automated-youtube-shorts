@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18T18:32:36.418312",
+  "updated_at": "2026-12-18T21:28:13.866236",
   "stats": {
-    "total_deals": 141,
+    "total_deals": 142,
     "active_deals": 7,
-    "expired_deals": 134,
+    "expired_deals": 135,
     "avg_discount": "48%",
     "coupons_active": 4
   },
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0827J697Z",
+      "title": "HP KM 180 Wired Mouse and Keyboard",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹899",
+      "deal_price_num": 899,
+      "original_price": "₹1,600",
+      "discount": "44% OFF",
+      "discount_num": 44,
+      "image": "https://m.media-amazon.com/images/I/61kFc04CmgL.jpg",
+      "url": "https://amazon.in/dp/B0827J697Z?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-18T21:28:11.618042",
+      "verified_at": "2026-12-18T21:28:13.866236"
+    },
+    {
       "asin": "B09D8BQM7C",
       "title": "DOCTOR EXTRA SOFT Care Diabetic Orthopedic Pregnancy",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T17:53:57.170304"
+      "posted_at": "2026-12-18T17:53:57.170304",
+      "verified_at": "2026-12-18T21:28:13.866236"
     },
     {
       "asin": "B07S65MHTR",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T06:04:10.637634"
+      "posted_at": "2026-12-18T06:04:10.637634",
+      "verified_at": "2026-12-18T21:28:13.866236"
     },
     {
       "asin": "B01CCGW4OE",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T00:55:26.034063"
+      "posted_at": "2026-12-18T00:55:26.034063",
+      "verified_at": "2026-12-18T21:28:13.866236"
     },
     {
       "asin": "B083973WX4",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T17:31:00.260704"
+      "posted_at": "2026-12-17T17:31:00.260704",
+      "verified_at": "2026-12-18T21:28:13.866236"
     },
     {
       "asin": "B0CV7GMSJY",
@@ -223,8 +252,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-16T18:14:17.221187"
+      "expired": true,
+      "posted_at": "2026-12-16T18:14:17.221187",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBH47ZDKZSZKJ3G",
@@ -2779,7 +2809,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T18:32:36.418044",
+      "posted_at": "2026-12-18T21:28:13.725666",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2805,7 +2835,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T18:32:36.418052",
+      "posted_at": "2026-12-18T21:28:13.725678",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2831,7 +2861,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T18:32:36.418057",
+      "posted_at": "2026-12-18T21:28:13.725684",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
