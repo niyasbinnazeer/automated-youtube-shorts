@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-19T19:31:56.288040",
+  "updated_at": "2026-12-19T22:32:39.005432",
   "stats": {
     "total_deals": 147,
     "active_deals": 5,
     "expired_deals": 142,
-    "avg_discount": "46%",
+    "avg_discount": "43%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-19T19:31:54.008772",
-      "verified_at": "2026-12-19T19:31:56.288040"
+      "verified_at": "2026-12-19T22:32:39.005432"
     },
     {
       "asin": "B089MT841W",
@@ -106,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-19T11:16:40.060402",
-      "verified_at": "2026-12-19T19:31:56.288040"
+      "verified_at": "2026-12-19T22:32:39.005432"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -131,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-19T05:51:49.664627",
-      "verified_at": "2026-12-19T19:31:56.288040"
+      "verified_at": "2026-12-19T22:32:39.005432"
     },
     {
       "asin": "B09D8BQM7C",
@@ -156,7 +156,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-18T17:53:57.170304",
-      "verified_at": "2026-12-19T19:31:56.288040"
+      "verified_at": "2026-12-19T22:32:39.005432"
     },
     {
       "asin": "B01CCGW4OE",
@@ -181,32 +181,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-18T00:55:26.034063",
-      "verified_at": "2026-12-19T19:31:56.288040"
-    },
-    {
-      "asin": "B083973WX4",
-      "title": "Orient Electric Areva Portable Room Heater",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹1,539",
-      "deal_price_num": 1539,
-      "original_price": "₹3,570",
-      "discount": "57% OFF",
-      "discount_num": 57,
-      "image": "https://m.media-amazon.com/images/I/71QfC+NELFL.jpg",
-      "url": "https://amazon.in/dp/B083973WX4?tag=dealcircuit08-21",
-      "badge": "LOOT DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-17T17:31:00.260704",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "verified_at": "2026-12-19T22:32:39.005432"
     },
     {
       "asin": "FK_SMWGGKT5FYQHNRJP",
@@ -363,6 +338,31 @@
       "posted_at": "2026-12-17T21:30:04.997405",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-17T21:30:09.194163"
+    },
+    {
+      "asin": "B083973WX4",
+      "title": "Orient Electric Areva Portable Room Heater",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹1,539",
+      "deal_price_num": 1539,
+      "original_price": "₹3,570",
+      "discount": "57% OFF",
+      "discount_num": 57,
+      "image": "https://m.media-amazon.com/images/I/71QfC+NELFL.jpg",
+      "url": "https://amazon.in/dp/B083973WX4?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-17T17:31:00.260704",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0CV7GMSJY",
@@ -2940,7 +2940,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T19:31:56.116416",
+      "posted_at": "2026-12-19T22:32:38.831755",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2966,7 +2966,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T19:31:56.116429",
+      "posted_at": "2026-12-19T22:32:38.831777",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2992,7 +2992,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T19:31:56.116436",
+      "posted_at": "2026-12-19T22:32:38.831793",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
