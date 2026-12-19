@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-19T00:48:40.261836",
+  "updated_at": "2026-12-19T05:51:51.891925",
   "stats": {
-    "total_deals": 143,
-    "active_deals": 4,
+    "total_deals": 144,
+    "active_deals": 5,
     "expired_deals": 139,
-    "avg_discount": "49%",
+    "avg_discount": "42%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0H7SCVXYP",
+      "title": "OnePlus N6x 4GB+128GB Ice Blue 7000mAh Battery",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹19,997",
+      "deal_price_num": 19997,
+      "original_price": "₹28,980",
+      "discount": "31% OFF",
+      "discount_num": 31,
+      "image": "https://m.media-amazon.com/images/I/61PRoytn3wL.jpg",
+      "url": "https://amazon.in/dp/B0H7SCVXYP?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-19T05:51:49.664627",
+      "verified_at": "2026-12-19T05:51:51.891925"
+    },
+    {
       "asin": "B09D8BQM7C",
       "title": "DOCTOR EXTRA SOFT Care Diabetic Orthopedic Pregnancy",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-18T17:53:57.170304",
-      "verified_at": "2026-12-19T00:48:40.261836"
+      "verified_at": "2026-12-19T05:51:51.891925"
     },
     {
       "asin": "B01CCGW4OE",
@@ -89,7 +114,7 @@
       "store": "Amazon India",
       "category": "beauty",
       "category_label": "Beauty & Care",
-      "deal_price": "₹321",
+      "deal_price": "₹326",
       "deal_price_num": 321,
       "original_price": "₹450",
       "discount": "30% OFF",
@@ -106,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-18T00:55:26.034063",
-      "verified_at": "2026-12-19T00:48:40.261836"
+      "verified_at": "2026-12-19T05:51:51.891925"
     },
     {
       "asin": "B083973WX4",
@@ -130,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T17:31:00.260704"
+      "posted_at": "2026-12-17T17:31:00.260704",
+      "verified_at": "2026-12-19T05:51:51.891925"
     },
     {
       "asin": "B0CV7GMSJY",
@@ -154,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T11:56:38.509329"
+      "posted_at": "2026-12-17T11:56:38.509329",
+      "verified_at": "2026-12-19T05:51:51.891925"
     },
     {
       "asin": "FK_ACCHG64EPB72QZQY",
@@ -209,57 +236,6 @@
       "expired_at": "2026-12-19T00:48:40.261836"
     },
     {
-      "asin": "B07S65MHTR",
-      "title": "minimalist 10% Niacinamide Face Serum 30ml with Zinc",
-      "store": "Amazon India",
-      "category": "beauty",
-      "category_label": "Beauty & Care",
-      "deal_price": "₹474",
-      "deal_price_num": 474,
-      "original_price": "₹600",
-      "discount": "21% OFF",
-      "discount_num": 21,
-      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B07S65MHTR?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-18T06:04:10.637634",
-      "expired_reason": "Product page removed (404)",
-      "expired_at": "2026-12-19T00:48:40.261836"
-    },
-    {
-      "asin": "B0DGQNLJX7",
-      "title": "ZOUK Women's Office Essential Bag",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹1,549",
-      "deal_price_num": 1549,
-      "original_price": "₹5,530",
-      "discount": "72% OFF",
-      "discount_num": 72,
-      "image": "https://m.media-amazon.com/images/I/61-+y-5fJAL.jpg",
-      "url": "https://amazon.in/dp/B0DGQNLJX7?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-17T00:05:44.706444",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "FK_PWBH47ZDKZSZKJ3G",
       "title": "boAt 20000 mAh 22.5 W Compact Pocket Size Power Bank",
       "store": "Flipkart",
@@ -284,6 +260,32 @@
       "posted_at": "2026-12-18T12:35:18.785767",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-18T12:35:24.701028"
+    },
+    {
+      "asin": "B07S65MHTR",
+      "title": "minimalist 10% Niacinamide Face Serum 30ml with Zinc",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹474",
+      "deal_price_num": 474,
+      "original_price": "₹600",
+      "discount": "21% OFF",
+      "discount_num": 21,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B07S65MHTR?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-18T06:04:10.637634",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-19T00:48:40.261836"
     },
     {
       "asin": "FK_SMWHKE4Y5KHNDYKE",
@@ -336,6 +338,31 @@
       "posted_at": "2026-12-17T05:44:12.222046",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-17T05:44:16.841465"
+    },
+    {
+      "asin": "B0DGQNLJX7",
+      "title": "ZOUK Women's Office Essential Bag",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹1,549",
+      "deal_price_num": 1549,
+      "original_price": "₹5,530",
+      "discount": "72% OFF",
+      "discount_num": 72,
+      "image": "https://m.media-amazon.com/images/I/61-+y-5fJAL.jpg",
+      "url": "https://amazon.in/dp/B0DGQNLJX7?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-17T00:05:44.706444",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B01M64AP2W",
@@ -2837,7 +2864,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T00:48:40.090208",
+      "posted_at": "2026-12-19T05:51:51.763376",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2863,7 +2890,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T00:48:40.090221",
+      "posted_at": "2026-12-19T05:51:51.763388",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2889,7 +2916,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T00:48:40.090229",
+      "posted_at": "2026-12-19T05:51:51.763394",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
