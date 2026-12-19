@@ -1773,5 +1773,32 @@
     "price": "₹599",
     "discount": "59% OFF",
     "image": "https://m.media-amazon.com/images/I/51DGcy8eBCL._SL1000_.jpg"
+  },
+  "FK_SMWGGKT5FYQHNRJP": {
+    "asin": "FK_SMWGGKT5FYQHNRJP",
+    "title": "Noise Icon Buzz 1.69\" Display with Bluetooth Calling, Built-In Games, Voice Assistant Smartwatch",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Wearables",
+    "deal_price": "₹1,299",
+    "deal_price_num": 1299,
+    "original_price": "₹4,999",
+    "discount": "74% OFF",
+    "discount_num": 74,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/s/3/l/-original-imah2thyufannsyg.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/s/3/l/-original-imah2thyufannsyg.jpeg?q=85",
+    "url": "https://fktr.in/VdkAXo1",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 74% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-19T15:58:39.838702",
+    "timestamp": "2026-12-19T15:58:39.838710",
+    "price": "₹1,299"
   }
 }
