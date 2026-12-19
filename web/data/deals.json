@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-18T21:28:13.866236",
+  "updated_at": "2026-12-19T00:48:40.261836",
   "stats": {
-    "total_deals": 142,
-    "active_deals": 7,
-    "expired_deals": 135,
-    "avg_discount": "48%",
+    "total_deals": 143,
+    "active_deals": 4,
+    "expired_deals": 139,
+    "avg_discount": "49%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,31 +59,6 @@
   ],
   "deals": [
     {
-      "asin": "B0827J697Z",
-      "title": "HP KM 180 Wired Mouse and Keyboard",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹899",
-      "deal_price_num": 899,
-      "original_price": "₹1,600",
-      "discount": "44% OFF",
-      "discount_num": 44,
-      "image": "https://m.media-amazon.com/images/I/61kFc04CmgL.jpg",
-      "url": "https://amazon.in/dp/B0827J697Z?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-18T21:28:11.618042",
-      "verified_at": "2026-12-18T21:28:13.866236"
-    },
-    {
       "asin": "B09D8BQM7C",
       "title": "DOCTOR EXTRA SOFT Care Diabetic Orthopedic Pregnancy",
       "store": "Amazon India",
@@ -106,32 +81,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-18T17:53:57.170304",
-      "verified_at": "2026-12-18T21:28:13.866236"
-    },
-    {
-      "asin": "B07S65MHTR",
-      "title": "minimalist 10% Niacinamide Face Serum 30ml with Zinc",
-      "store": "Amazon India",
-      "category": "beauty",
-      "category_label": "Beauty & Care",
-      "deal_price": "₹474",
-      "deal_price_num": 474,
-      "original_price": "₹600",
-      "discount": "21% OFF",
-      "discount_num": 21,
-      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
-      "url": "https://amazon.in/dp/B07S65MHTR?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-18T06:04:10.637634",
-      "verified_at": "2026-12-18T21:28:13.866236"
+      "verified_at": "2026-12-19T00:48:40.261836"
     },
     {
       "asin": "B01CCGW4OE",
@@ -156,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-18T00:55:26.034063",
-      "verified_at": "2026-12-18T21:28:13.866236"
+      "verified_at": "2026-12-19T00:48:40.261836"
     },
     {
       "asin": "B083973WX4",
@@ -180,8 +130,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-17T17:31:00.260704",
-      "verified_at": "2026-12-18T21:28:13.866236"
+      "posted_at": "2026-12-17T17:31:00.260704"
     },
     {
       "asin": "B0CV7GMSJY",
@@ -208,6 +157,84 @@
       "posted_at": "2026-12-17T11:56:38.509329"
     },
     {
+      "asin": "FK_ACCHG64EPB72QZQY",
+      "title": "TRIGGR Wukong 35dB ANC, 4-mic ENC, Dual Pairing, 60H Battery, Monkey-king Design, v6.0 Bluetooth Gaming",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹999",
+      "deal_price_num": 999,
+      "original_price": "₹4,999",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/e/l/x/-original-imahqsvkarhutkxb.jpeg?q=85",
+      "url": "https://fktr.in/pA7Xt41",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-19T00:48:35.977912",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-19T00:48:40.261836"
+    },
+    {
+      "asin": "B0827J697Z",
+      "title": "HP KM 180 Wired Mouse and Keyboard",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹899",
+      "deal_price_num": 899,
+      "original_price": "₹1,600",
+      "discount": "44% OFF",
+      "discount_num": 44,
+      "image": "https://m.media-amazon.com/images/I/61kFc04CmgL.jpg",
+      "url": "https://amazon.in/dp/B0827J697Z?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-18T21:28:11.618042",
+      "expired_reason": "Currently Out of Stock",
+      "expired_at": "2026-12-19T00:48:40.261836"
+    },
+    {
+      "asin": "B07S65MHTR",
+      "title": "minimalist 10% Niacinamide Face Serum 30ml with Zinc",
+      "store": "Amazon India",
+      "category": "beauty",
+      "category_label": "Beauty & Care",
+      "deal_price": "₹474",
+      "deal_price_num": 474,
+      "original_price": "₹600",
+      "discount": "21% OFF",
+      "discount_num": 21,
+      "image": "https://m.media-amazon.com/images/I/61+btxzpfDL._SL1500_.jpg",
+      "url": "https://amazon.in/dp/B07S65MHTR?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-18T06:04:10.637634",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-19T00:48:40.261836"
+    },
+    {
       "asin": "B0DGQNLJX7",
       "title": "ZOUK Women's Office Essential Bag",
       "store": "Amazon India",
@@ -228,32 +255,8 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-17T00:05:44.706444"
-    },
-    {
-      "asin": "B01M64AP2W",
-      "title": "Pigeon Polypropylene Mini Handy and Compact Chopper",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹169",
-      "deal_price_num": 169,
-      "original_price": "₹540",
-      "discount": "69% OFF",
-      "discount_num": 69,
-      "image": "https://m.media-amazon.com/images/I/51RXzjrUmkL._SL1000_.jpg",
-      "url": "https://amazon.in/dp/B01M64AP2W?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-16T18:14:17.221187",
+      "posted_at": "2026-12-17T00:05:44.706444",
       "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
@@ -333,6 +336,31 @@
       "posted_at": "2026-12-17T05:44:12.222046",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-17T05:44:16.841465"
+    },
+    {
+      "asin": "B01M64AP2W",
+      "title": "Pigeon Polypropylene Mini Handy and Compact Chopper",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹169",
+      "deal_price_num": 169,
+      "original_price": "₹540",
+      "discount": "69% OFF",
+      "discount_num": 69,
+      "image": "https://m.media-amazon.com/images/I/51RXzjrUmkL._SL1000_.jpg",
+      "url": "https://amazon.in/dp/B01M64AP2W?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-16T18:14:17.221187",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRGT5SGVTJEGHZT",
@@ -2809,7 +2837,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T21:28:13.725666",
+      "posted_at": "2026-12-19T00:48:40.090208",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2835,7 +2863,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T21:28:13.725678",
+      "posted_at": "2026-12-19T00:48:40.090221",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2861,7 +2889,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-18T21:28:13.725684",
+      "posted_at": "2026-12-19T00:48:40.090229",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
