@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-19T15:58:44.998004",
+  "updated_at": "2026-12-19T18:02:05.533570",
   "stats": {
     "total_deals": 146,
     "active_deals": 5,
     "expired_deals": 141,
-    "avg_discount": "49%",
+    "avg_discount": "46%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T11:16:40.060402",
-      "verified_at": "2026-12-19T15:58:44.998004"
+      "posted_at": "2026-12-19T11:16:40.060402"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T05:51:49.664627",
-      "verified_at": "2026-12-19T15:58:44.998004"
+      "posted_at": "2026-12-19T05:51:49.664627"
     },
     {
       "asin": "B09D8BQM7C",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T17:53:57.170304",
-      "verified_at": "2026-12-19T15:58:44.998004"
+      "posted_at": "2026-12-18T17:53:57.170304"
     },
     {
       "asin": "B01CCGW4OE",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T00:55:26.034063",
-      "verified_at": "2026-12-19T15:58:44.998004"
+      "posted_at": "2026-12-18T00:55:26.034063"
     },
     {
       "asin": "B083973WX4",
@@ -207,31 +203,6 @@
       "posted_at": "2026-12-19T15:58:39.838710",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-19T15:58:44.998004"
-    },
-    {
-      "asin": "B0CV7GMSJY",
-      "title": "Presto! Active Wash Detergent Powder",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹249",
-      "deal_price_num": 249,
-      "original_price": "₹400",
-      "discount": "38% OFF",
-      "discount_num": 38,
-      "image": "https://m.media-amazon.com/images/I/71sw37D5N1L.jpg",
-      "url": "https://amazon.in/dp/B0CV7GMSJY?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-17T11:56:38.509329",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHG64EPB72QZQY",
@@ -362,6 +333,31 @@
       "posted_at": "2026-12-17T21:30:04.997405",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-17T21:30:09.194163"
+    },
+    {
+      "asin": "B0CV7GMSJY",
+      "title": "Presto! Active Wash Detergent Powder",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹249",
+      "deal_price_num": 249,
+      "original_price": "₹400",
+      "discount": "38% OFF",
+      "discount_num": 38,
+      "image": "https://m.media-amazon.com/images/I/71sw37D5N1L.jpg",
+      "url": "https://amazon.in/dp/B0CV7GMSJY?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-17T11:56:38.509329",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_PWBHAVYSBAZXRD8F",
@@ -2914,7 +2910,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T15:58:44.828455",
+      "posted_at": "2026-12-19T18:02:05.533256",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2940,7 +2936,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T15:58:44.828467",
+      "posted_at": "2026-12-19T18:02:05.533265",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2966,7 +2962,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T15:58:44.828475",
+      "posted_at": "2026-12-19T18:02:05.533270",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
