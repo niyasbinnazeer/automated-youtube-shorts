@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-19T13:47:56.142765",
+  "updated_at": "2026-12-19T15:58:44.998004",
   "stats": {
-    "total_deals": 145,
-    "active_deals": 6,
-    "expired_deals": 139,
-    "avg_discount": "45%",
+    "total_deals": 146,
+    "active_deals": 5,
+    "expired_deals": 141,
+    "avg_discount": "49%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T11:16:40.060402"
+      "posted_at": "2026-12-19T11:16:40.060402",
+      "verified_at": "2026-12-19T15:58:44.998004"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T05:51:49.664627"
+      "posted_at": "2026-12-19T05:51:49.664627",
+      "verified_at": "2026-12-19T15:58:44.998004"
     },
     {
       "asin": "B09D8BQM7C",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T17:53:57.170304"
+      "posted_at": "2026-12-18T17:53:57.170304",
+      "verified_at": "2026-12-19T15:58:44.998004"
     },
     {
       "asin": "B01CCGW4OE",
@@ -152,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T00:55:26.034063"
+      "posted_at": "2026-12-18T00:55:26.034063",
+      "verified_at": "2026-12-19T15:58:44.998004"
     },
     {
       "asin": "B083973WX4",
@@ -179,6 +183,32 @@
       "posted_at": "2026-12-17T17:31:00.260704"
     },
     {
+      "asin": "FK_SMWGGKT5FYQHNRJP",
+      "title": "Noise Icon Buzz 1.69\" Display with Bluetooth Calling, Built-In Games, Voice Assistant Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹1,299",
+      "deal_price_num": 1299,
+      "original_price": "₹4,999",
+      "discount": "74% OFF",
+      "discount_num": 74,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/s/3/l/-original-imah2thyufannsyg.jpeg?q=85",
+      "url": "https://fktr.in/VdkAXo1",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-19T15:58:39.838710",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-19T15:58:44.998004"
+    },
+    {
       "asin": "B0CV7GMSJY",
       "title": "Presto! Active Wash Detergent Powder",
       "store": "Amazon India",
@@ -199,8 +229,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-17T11:56:38.509329"
+      "expired": true,
+      "posted_at": "2026-12-17T11:56:38.509329",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHG64EPB72QZQY",
@@ -2883,7 +2914,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T13:47:56.142315",
+      "posted_at": "2026-12-19T15:58:44.828455",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2909,7 +2940,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T13:47:56.142329",
+      "posted_at": "2026-12-19T15:58:44.828467",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2935,7 +2966,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-19T13:47:56.142336",
+      "posted_at": "2026-12-19T15:58:44.828475",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
