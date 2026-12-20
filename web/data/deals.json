@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T18:07:48.728847",
+  "updated_at": "2026-12-20T20:44:15.073166",
   "stats": {
-    "total_deals": 150,
+    "total_deals": 151,
     "active_deals": 5,
-    "expired_deals": 145,
-    "avg_discount": "51%",
+    "expired_deals": 146,
+    "avg_discount": "53%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0DN1WCX1Z",
+      "title": "Boldfit Unisex Winter Gloves with Touchscreen Fingers",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹199",
+      "deal_price_num": 199,
+      "original_price": "₹600",
+      "discount": "67% OFF",
+      "discount_num": 67,
+      "image": "https://m.media-amazon.com/images/I/810Hhuk7ODL.jpg",
+      "url": "https://amazon.in/dp/B0DN1WCX1Z?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-20T20:44:12.817594",
+      "verified_at": "2026-12-20T20:44:15.073166"
+    },
+    {
       "asin": "B0CSMKSKQZ",
       "title": "Portronics Konnect X 3A Unbreakable Nylon Braided",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-20T17:37:31.136734"
+      "posted_at": "2026-12-20T17:37:31.136734",
+      "verified_at": "2026-12-20T20:44:15.073166"
     },
     {
       "asin": "B0GTRXVQ8N",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-20T06:47:52.580189"
+      "posted_at": "2026-12-20T06:47:52.580189",
+      "verified_at": "2026-12-20T20:44:15.073166"
     },
     {
       "asin": "B0GY916SGS",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T19:31:54.008772"
+      "posted_at": "2026-12-19T19:31:54.008772",
+      "verified_at": "2026-12-20T20:44:15.073166"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T05:51:49.664627"
+      "posted_at": "2026-12-19T05:51:49.664627",
+      "verified_at": "2026-12-20T20:44:15.073166"
     },
     {
       "asin": "B09D8BQM7C",
@@ -175,8 +204,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-18T17:53:57.170304"
+      "expired": true,
+      "posted_at": "2026-12-18T17:53:57.170304",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWH7NZFFHG9TGFY",
@@ -3012,7 +3042,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T18:07:48.728421",
+      "posted_at": "2026-12-20T20:44:14.914879",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3038,7 +3068,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T18:07:48.728434",
+      "posted_at": "2026-12-20T20:44:14.914892",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3064,7 +3094,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T18:07:48.728441",
+      "posted_at": "2026-12-20T20:44:14.914899",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
