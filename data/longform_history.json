@@ -367,6 +367,17 @@
       "video_path": "",
       "published_at": "2026-12-19T17:32:08.259762",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_23",
+      "theme": "Smart Weighing Scales & Health Gadgets",
+      "max_price": 799,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-20T17:40:44.741492",
+      "skipped": true
     }
   ]
 }
