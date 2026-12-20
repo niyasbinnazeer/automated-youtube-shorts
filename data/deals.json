@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T14:00:35.833532",
+  "updated_at": "2026-12-20T17:37:33.314542",
   "stats": {
-    "total_deals": 149,
-    "active_deals": 4,
+    "total_deals": 150,
+    "active_deals": 5,
     "expired_deals": 145,
-    "avg_discount": "43%",
+    "avg_discount": "51%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0CSMKSKQZ",
+      "title": "Portronics Konnect X 3A Unbreakable Nylon Braided",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹171",
+      "deal_price_num": 171,
+      "original_price": "₹900",
+      "discount": "81% OFF",
+      "discount_num": 81,
+      "image": "https://m.media-amazon.com/images/I/61qsIhub23L.jpg",
+      "url": "https://amazon.in/dp/B0CSMKSKQZ?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-20T17:37:31.136734",
+      "verified_at": "2026-12-20T17:37:33.314542"
+    },
+    {
       "asin": "B0GTRXVQ8N",
       "title": "realme narzo 100 Lite 5G",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-20T06:47:52.580189"
+      "posted_at": "2026-12-20T06:47:52.580189",
+      "verified_at": "2026-12-20T17:37:33.314542"
     },
     {
       "asin": "B0GY916SGS",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T19:31:54.008772"
+      "posted_at": "2026-12-19T19:31:54.008772",
+      "verified_at": "2026-12-20T17:37:33.314542"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T05:51:49.664627"
+      "posted_at": "2026-12-19T05:51:49.664627",
+      "verified_at": "2026-12-20T17:37:33.314542"
     },
     {
       "asin": "B09D8BQM7C",
@@ -152,7 +180,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T17:53:57.170304"
+      "posted_at": "2026-12-18T17:53:57.170304",
+      "verified_at": "2026-12-20T17:37:33.314542"
     },
     {
       "asin": "FK_SMWH7NZFFHG9TGFY",
@@ -2988,7 +3017,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T14:00:35.833183",
+      "posted_at": "2026-12-20T17:37:33.213425",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3014,7 +3043,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T14:00:35.833193",
+      "posted_at": "2026-12-20T17:37:33.213433",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3040,7 +3069,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T14:00:35.833201",
+      "posted_at": "2026-12-20T17:37:33.213438",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
