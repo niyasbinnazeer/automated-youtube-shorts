@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T09:43:18.458052",
+  "updated_at": "2026-12-20T12:58:44.538684",
   "stats": {
-    "total_deals": 148,
+    "total_deals": 149,
     "active_deals": 4,
-    "expired_deals": 144,
-    "avg_discount": "43%",
+    "expired_deals": 145,
+    "avg_discount": "51%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-20T06:47:52.580189"
+      "posted_at": "2026-12-20T06:47:52.580189",
+      "verified_at": "2026-12-20T12:58:44.538684"
     },
     {
       "asin": "B0GY916SGS",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T19:31:54.008772"
+      "posted_at": "2026-12-19T19:31:54.008772",
+      "verified_at": "2026-12-20T12:58:44.538684"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T05:51:49.664627"
+      "posted_at": "2026-12-19T05:51:49.664627",
+      "verified_at": "2026-12-20T12:58:44.538684"
     },
     {
       "asin": "B09D8BQM7C",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-18T17:53:57.170304"
+      "posted_at": "2026-12-18T17:53:57.170304",
+      "verified_at": "2026-12-20T12:58:44.538684"
+    },
+    {
+      "asin": "FK_SMWH7NZFFHG9TGFY",
+      "title": "Noise Icon 2 Gen 2 - 1.81 Display, BT Calling, 500 NITS Brightness Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹999",
+      "deal_price_num": 999,
+      "original_price": "₹5,999",
+      "discount": "83% OFF",
+      "discount_num": 83,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/b/h/6/-enriched-transparent-original-imahchsyh9crexcq.png?q=85",
+      "url": "https://fktr.in/y9OvzmE",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-20T12:58:39.506662",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-20T12:58:44.538684"
     },
     {
       "asin": "FK_SMWGGKT5FYQHNRJP",
@@ -2962,7 +2992,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T09:43:18.457575",
+      "posted_at": "2026-12-20T12:58:44.349292",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -2988,7 +3018,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T09:43:18.457588",
+      "posted_at": "2026-12-20T12:58:44.349307",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3014,7 +3044,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T09:43:18.457598",
+      "posted_at": "2026-12-20T12:58:44.349315",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },

@@ -1814,5 +1814,32 @@
     "price": "₹13,999",
     "discount": "44% OFF",
     "image": "https://m.media-amazon.com/images/I/81vHnwGKVSL.jpg"
+  },
+  "FK_SMWH7NZFFHG9TGFY": {
+    "asin": "FK_SMWH7NZFFHG9TGFY",
+    "title": "Noise Icon 2 Gen 2 - 1.81 Display, BT Calling, 500 NITS Brightness Smartwatch",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Wearables",
+    "deal_price": "₹999",
+    "deal_price_num": 999,
+    "original_price": "₹5,999",
+    "discount": "83% OFF",
+    "discount_num": 83,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/b/h/6/-enriched-transparent-original-imahchsyh9crexcq.png?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/b/h/6/-enriched-transparent-original-imahchsyh9crexcq.png?q=85",
+    "url": "https://fktr.in/y9OvzmE",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 83% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-20T12:58:39.506655",
+    "timestamp": "2026-12-20T12:58:39.506662",
+    "price": "₹999"
   }
 }
