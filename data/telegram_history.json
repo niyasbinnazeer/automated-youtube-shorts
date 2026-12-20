@@ -1855,5 +1855,32 @@
     "price": "₹199",
     "discount": "67% OFF",
     "image": "https://m.media-amazon.com/images/I/810Hhuk7ODL.jpg"
+  },
+  "FK_ACCHK6BYDHWYMDSN": {
+    "asin": "FK_ACCHK6BYDHWYMDSN",
+    "title": "myxes M19 True Wireless Earbuds Powerful Bass ,Smart Touch Control LED Display M64 Bluetooth",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Audio",
+    "deal_price": "₹348",
+    "deal_price_num": 348,
+    "original_price": "₹1,999",
+    "discount": "82% OFF",
+    "discount_num": 82,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/6/y/w/m19-true-wireless-earbuds-powerful-bass-smart-touch-control-led-original-imahhugfsasnjtnf.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/6/y/w/m19-true-wireless-earbuds-powerful-bass-smart-touch-control-led-original-imahhugfsasnjtnf.jpeg?q=85",
+    "url": "https://fktr.in/0kQk7n2",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 82% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-20T23:52:22.881441",
+    "timestamp": "2026-12-20T23:52:22.881450",
+    "price": "₹348"
   }
 }
