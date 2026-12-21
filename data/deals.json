@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-21T10:59:18.615047",
+  "updated_at": "2026-12-21T11:05:14.340063",
   "stats": {
     "total_deals": 154,
     "active_deals": 4,
     "expired_deals": 150,
-    "avg_discount": "60%",
+    "avg_discount": "59%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-20T20:44:12.817594",
-      "verified_at": "2026-12-21T10:59:18.615047"
+      "posted_at": "2026-12-20T20:44:12.817594"
     },
     {
       "asin": "B0CSMKSKQZ",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-20T17:37:31.136734",
-      "verified_at": "2026-12-21T10:59:18.615047"
+      "posted_at": "2026-12-20T17:37:31.136734"
     },
     {
       "asin": "B0GTRXVQ8N",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-20T06:47:52.580189",
-      "verified_at": "2026-12-21T10:59:18.615047"
+      "posted_at": "2026-12-20T06:47:52.580189"
     },
     {
       "asin": "B0GY916SGS",
@@ -155,8 +152,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-19T19:31:54.008772",
-      "verified_at": "2026-12-21T10:59:18.615047"
+      "posted_at": "2026-12-19T19:31:54.008772"
     },
     {
       "asin": "B0HS16Y88T",
@@ -183,31 +179,6 @@
       "posted_at": "2026-12-21T10:59:16.334482",
       "expired_reason": "Currently Out of Stock",
       "expired_at": "2026-12-21T10:59:18.615047"
-    },
-    {
-      "asin": "B0H7SCVXYP",
-      "title": "OnePlus N6x 4GB+128GB Ice Blue 7000mAh Battery",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹19,997",
-      "deal_price_num": 19997,
-      "original_price": "₹28,980",
-      "discount": "31% OFF",
-      "discount_num": 31,
-      "image": "https://m.media-amazon.com/images/I/61PRoytn3wL.jpg",
-      "url": "https://amazon.in/dp/B0H7SCVXYP?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-19T05:51:49.664627",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0BPYPDN96",
@@ -338,6 +309,31 @@
       "posted_at": "2026-12-19T11:16:40.060402",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-20T06:47:54.788900"
+    },
+    {
+      "asin": "B0H7SCVXYP",
+      "title": "OnePlus N6x 4GB+128GB Ice Blue 7000mAh Battery",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹19,997",
+      "deal_price_num": 19997,
+      "original_price": "₹28,980",
+      "discount": "31% OFF",
+      "discount_num": 31,
+      "image": "https://m.media-amazon.com/images/I/61PRoytn3wL.jpg",
+      "url": "https://amazon.in/dp/B0H7SCVXYP?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-19T05:51:49.664627",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHG64EPB72QZQY",
@@ -3120,7 +3116,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T10:59:18.450325",
+      "posted_at": "2026-12-21T11:05:14.339633",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3146,7 +3142,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T10:59:18.450337",
+      "posted_at": "2026-12-21T11:05:14.339646",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3172,7 +3168,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T10:59:18.450348",
+      "posted_at": "2026-12-21T11:05:14.339655",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
