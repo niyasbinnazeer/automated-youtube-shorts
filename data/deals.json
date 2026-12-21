@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-21T20:04:43.002894",
+  "updated_at": "2026-12-21T21:55:25.836407",
   "stats": {
     "total_deals": 155,
     "active_deals": 3,
     "expired_deals": 152,
-    "avg_discount": "60%",
+    "avg_discount": "64%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-20T20:44:12.817594",
-      "verified_at": "2026-12-21T20:04:43.002894"
+      "posted_at": "2026-12-20T20:44:12.817594"
     },
     {
       "asin": "B0CSMKSKQZ",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-20T17:37:31.136734",
-      "verified_at": "2026-12-21T20:04:43.002894"
+      "posted_at": "2026-12-20T17:37:31.136734"
     },
     {
       "asin": "B0GTRXVQ8N",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-20T06:47:52.580189",
-      "verified_at": "2026-12-21T20:04:43.002894"
+      "posted_at": "2026-12-20T06:47:52.580189"
     },
     {
       "asin": "FK_TMRH2Z49Z9EEQ5HG",
@@ -158,31 +155,6 @@
       "posted_at": "2026-12-21T20:04:38.638380",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-21T20:04:43.002894"
-    },
-    {
-      "asin": "B0GY916SGS",
-      "title": "Campus Women's Spero Walking Shoes",
-      "store": "Amazon India",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹899",
-      "deal_price_num": 899,
-      "original_price": "₹1,600",
-      "discount": "44% OFF",
-      "discount_num": 44,
-      "image": "https://m.media-amazon.com/images/I/71nubNfTppL.jpg",
-      "url": "https://amazon.in/dp/B0GY916SGS?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-19T19:31:54.008772",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0HS16Y88T",
@@ -287,6 +259,31 @@
       "posted_at": "2026-12-20T12:58:39.506662",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-20T12:58:44.538684"
+    },
+    {
+      "asin": "B0GY916SGS",
+      "title": "Campus Women's Spero Walking Shoes",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹899",
+      "deal_price_num": 899,
+      "original_price": "₹1,600",
+      "discount": "44% OFF",
+      "discount_num": 44,
+      "image": "https://m.media-amazon.com/images/I/71nubNfTppL.jpg",
+      "url": "https://amazon.in/dp/B0GY916SGS?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-19T19:31:54.008772",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWGGKT5FYQHNRJP",
@@ -3146,7 +3143,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T20:04:42.857496",
+      "posted_at": "2026-12-21T21:55:25.836093",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3172,7 +3169,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T20:04:42.857509",
+      "posted_at": "2026-12-21T21:55:25.836103",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3198,7 +3195,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T20:04:42.857518",
+      "posted_at": "2026-12-21T21:55:25.836111",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
