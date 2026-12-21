@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-21T03:16:40.792789",
+  "updated_at": "2026-12-21T10:59:18.615047",
   "stats": {
-    "total_deals": 153,
-    "active_deals": 5,
-    "expired_deals": 148,
-    "avg_discount": "57%",
+    "total_deals": 154,
+    "active_deals": 4,
+    "expired_deals": 150,
+    "avg_discount": "60%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-20T20:44:12.817594",
-      "verified_at": "2026-12-21T03:16:40.792789"
+      "verified_at": "2026-12-21T10:59:18.615047"
     },
     {
       "asin": "B0CSMKSKQZ",
@@ -106,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-20T17:37:31.136734",
-      "verified_at": "2026-12-21T03:16:40.792789"
+      "verified_at": "2026-12-21T10:59:18.615047"
     },
     {
       "asin": "B0GTRXVQ8N",
@@ -131,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-20T06:47:52.580189",
-      "verified_at": "2026-12-21T03:16:40.792789"
+      "verified_at": "2026-12-21T10:59:18.615047"
     },
     {
       "asin": "B0GY916SGS",
@@ -156,7 +156,33 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-19T19:31:54.008772",
-      "verified_at": "2026-12-21T03:16:40.792789"
+      "verified_at": "2026-12-21T10:59:18.615047"
+    },
+    {
+      "asin": "B0HS16Y88T",
+      "title": "Christmas Ornaments – Stars",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹296",
+      "deal_price_num": 296,
+      "original_price": "₹4,220",
+      "discount": "93% OFF",
+      "discount_num": 93,
+      "image": "https://m.media-amazon.com/images/I/81CsXaOiuZL.jpg",
+      "url": "https://amazon.in/dp/B0HS16Y88T?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-21T10:59:16.334482",
+      "expired_reason": "Currently Out of Stock",
+      "expired_at": "2026-12-21T10:59:18.615047"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -179,8 +205,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-19T05:51:49.664627"
+      "expired": true,
+      "posted_at": "2026-12-19T05:51:49.664627",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0BPYPDN96",
@@ -3093,7 +3120,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T03:16:40.662935",
+      "posted_at": "2026-12-21T10:59:18.450325",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3119,7 +3146,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T03:16:40.662950",
+      "posted_at": "2026-12-21T10:59:18.450337",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3145,7 +3172,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-21T03:16:40.662957",
+      "posted_at": "2026-12-21T10:59:18.450348",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
