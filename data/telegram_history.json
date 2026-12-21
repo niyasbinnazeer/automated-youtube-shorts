@@ -1896,5 +1896,32 @@
     "price": "₹296",
     "discount": "93% OFF",
     "image": "https://m.media-amazon.com/images/I/81CsXaOiuZL.jpg"
+  },
+  "FK_TMRH2Z49Z9EEQ5HG": {
+    "asin": "FK_TMRH2Z49Z9EEQ5HG",
+    "title": "One Plus OP 11 Cordless Professional Hair Trimmer Titanium coated blade waterproof Trimmer 120 min  Runtime 12 Length Settings",
+    "store": "Flipkart",
+    "category": "beauty",
+    "category_label": "Beauty & Grooming",
+    "deal_price": "₹498",
+    "deal_price_num": 498,
+    "original_price": "₹1,500",
+    "discount": "66% OFF",
+    "discount_num": 66,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/4/e/m/0-5-12-mm-op-11-cordless-professional-hair-trimmer-titanium-original-imahehx3ugrgjdcw.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/trimmer/4/e/m/0-5-12-mm-op-11-cordless-professional-hair-trimmer-titanium-original-imahehx3ugrgjdcw.jpeg?q=85",
+    "url": "https://fktr.in/MWF31iQ",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 66% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-21T20:04:38.638369",
+    "timestamp": "2026-12-21T20:04:38.638380",
+    "price": "₹498"
   }
 }
