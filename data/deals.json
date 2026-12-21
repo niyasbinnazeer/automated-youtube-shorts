@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T23:52:27.188565",
+  "updated_at": "2026-12-21T03:16:40.792789",
   "stats": {
-    "total_deals": 152,
+    "total_deals": 153,
     "active_deals": 5,
-    "expired_deals": 147,
-    "avg_discount": "58%",
+    "expired_deals": 148,
+    "avg_discount": "57%",
     "coupons_active": 4
   },
   "coupons": [
@@ -81,7 +81,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-20T20:44:12.817594",
-      "verified_at": "2026-12-20T23:52:27.188565"
+      "verified_at": "2026-12-21T03:16:40.792789"
     },
     {
       "asin": "B0CSMKSKQZ",
@@ -106,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-20T17:37:31.136734",
-      "verified_at": "2026-12-20T23:52:27.188565"
+      "verified_at": "2026-12-21T03:16:40.792789"
     },
     {
       "asin": "B0GTRXVQ8N",
@@ -131,7 +131,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-20T06:47:52.580189",
-      "verified_at": "2026-12-20T23:52:27.188565"
+      "verified_at": "2026-12-21T03:16:40.792789"
     },
     {
       "asin": "B0GY916SGS",
@@ -156,7 +156,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-19T19:31:54.008772",
-      "verified_at": "2026-12-20T23:52:27.188565"
+      "verified_at": "2026-12-21T03:16:40.792789"
     },
     {
       "asin": "B0H7SCVXYP",
@@ -181,6 +181,32 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-19T05:51:49.664627"
+    },
+    {
+      "asin": "B0BPYPDN96",
+      "title": "Fresh Chrysanthemum/Shevanti Flower Yellow",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹138",
+      "deal_price_num": 138,
+      "original_price": "₹600",
+      "discount": "77% OFF",
+      "discount_num": 77,
+      "image": "https://m.media-amazon.com/images/I/61y171hdhJL.jpg",
+      "url": "https://amazon.in/dp/B0BPYPDN96?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-21T03:16:38.565088",
+      "expired_reason": "Currently Out of Stock",
+      "expired_at": "2026-12-21T03:16:40.792789"
     },
     {
       "asin": "FK_ACCHK6BYDHWYMDSN",
@@ -3067,7 +3093,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T23:52:27.006030",
+      "posted_at": "2026-12-21T03:16:40.662935",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3093,7 +3119,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T23:52:27.006043",
+      "posted_at": "2026-12-21T03:16:40.662950",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3119,7 +3145,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-20T23:52:27.006051",
+      "posted_at": "2026-12-21T03:16:40.662957",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
