@@ -378,6 +378,17 @@
       "video_path": "",
       "published_at": "2026-12-20T17:40:44.741492",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_03",
+      "theme": "Work From Home Desk Setup Upgrades",
+      "max_price": 799,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-21T21:37:59.901076",
+      "skipped": true
     }
   ]
 }
