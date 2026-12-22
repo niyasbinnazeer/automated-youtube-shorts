@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-22T02:06:52.659642",
+  "updated_at": "2026-12-22T08:49:13.272574",
   "stats": {
-    "total_deals": 155,
+    "total_deals": 156,
     "active_deals": 3,
-    "expired_deals": 152,
+    "expired_deals": 153,
     "avg_discount": "64%",
     "coupons_active": 4
   },
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0CQGH5DFF",
+      "title": "One94Store Cute Panda Silicone Night Light",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹359",
+      "deal_price_num": 359,
+      "original_price": "₹990",
+      "discount": "64% OFF",
+      "discount_num": 64,
+      "image": "https://m.media-amazon.com/images/I/71hUAaIjpaL.jpg",
+      "url": "https://amazon.in/dp/B0CQGH5DFF?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-22T08:49:11.052960",
+      "verified_at": "2026-12-22T08:49:13.272574"
+    },
+    {
       "asin": "B0DN1WCX1Z",
       "title": "Boldfit Unisex Winter Gloves with Touchscreen Fingers",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-20T20:44:12.817594",
-      "verified_at": "2026-12-22T02:06:52.659642"
+      "verified_at": "2026-12-22T08:49:13.272574"
     },
     {
       "asin": "B0CSMKSKQZ",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-20T17:37:31.136734",
-      "verified_at": "2026-12-22T02:06:52.659642"
+      "verified_at": "2026-12-22T08:49:13.272574"
     },
     {
       "asin": "B0GTRXVQ8N",
@@ -129,9 +154,9 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
+      "expired": true,
       "posted_at": "2026-12-20T06:47:52.580189",
-      "verified_at": "2026-12-22T02:06:52.659642"
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRH2Z49Z9EEQ5HG",
@@ -3146,7 +3171,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-22T02:06:52.565723",
+      "posted_at": "2026-12-22T08:49:13.145559",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3172,7 +3197,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-22T02:06:52.565734",
+      "posted_at": "2026-12-22T08:49:13.145572",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3198,7 +3223,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-22T02:06:52.565743",
+      "posted_at": "2026-12-22T08:49:13.145578",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
