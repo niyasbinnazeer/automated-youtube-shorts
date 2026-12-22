@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-22T08:49:13.272574",
+  "updated_at": "2026-12-22T10:41:14.921471",
   "stats": {
     "total_deals": 156,
     "active_deals": 3,
     "expired_deals": 153,
-    "avg_discount": "64%",
+    "avg_discount": "70%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-22T08:49:11.052960",
-      "verified_at": "2026-12-22T08:49:13.272574"
+      "posted_at": "2026-12-22T08:49:11.052960"
     },
     {
       "asin": "B0DN1WCX1Z",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-20T20:44:12.817594",
-      "verified_at": "2026-12-22T08:49:13.272574"
+      "posted_at": "2026-12-20T20:44:12.817594"
     },
     {
       "asin": "B0CSMKSKQZ",
@@ -130,33 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-20T17:37:31.136734",
-      "verified_at": "2026-12-22T08:49:13.272574"
-    },
-    {
-      "asin": "B0GTRXVQ8N",
-      "title": "realme narzo 100 Lite 5G",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹13,999",
-      "deal_price_num": 13999,
-      "original_price": "₹24,990",
-      "discount": "44% OFF",
-      "discount_num": 44,
-      "image": "https://m.media-amazon.com/images/I/81vHnwGKVSL.jpg",
-      "url": "https://amazon.in/dp/B0GTRXVQ8N?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-20T06:47:52.580189",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-20T17:37:31.136734"
     },
     {
       "asin": "FK_TMRH2Z49Z9EEQ5HG",
@@ -287,6 +259,31 @@
       "posted_at": "2026-12-20T12:58:39.506662",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-20T12:58:44.538684"
+    },
+    {
+      "asin": "B0GTRXVQ8N",
+      "title": "realme narzo 100 Lite 5G",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹13,999",
+      "deal_price_num": 13999,
+      "original_price": "₹24,990",
+      "discount": "44% OFF",
+      "discount_num": 44,
+      "image": "https://m.media-amazon.com/images/I/81vHnwGKVSL.jpg",
+      "url": "https://amazon.in/dp/B0GTRXVQ8N?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-20T06:47:52.580189",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0GY916SGS",
@@ -3171,7 +3168,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-22T08:49:13.145559",
+      "posted_at": "2026-12-22T10:41:14.921176",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3197,7 +3194,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-22T08:49:13.145572",
+      "posted_at": "2026-12-22T10:41:14.921184",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3223,7 +3220,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-22T08:49:13.145578",
+      "posted_at": "2026-12-22T10:41:14.921189",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
