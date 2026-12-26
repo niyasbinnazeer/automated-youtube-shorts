@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-26T10:30:28.669461",
+  "updated_at": "2026-12-26T10:56:20.077960",
   "stats": {
-    "total_deals": 157,
-    "active_deals": 4,
-    "expired_deals": 153,
-    "avg_discount": "76%",
+    "total_deals": 158,
+    "active_deals": 0,
+    "expired_deals": 158,
+    "avg_discount": "75%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,32 @@
   ],
   "deals": [
     {
+      "asin": "FK_ACCHCYDFUSZB8FYG",
+      "title": "PTron Bassbuds Rogue w/ 40ms Game Mode, 50Hrs Playtime, Pristine Sound, AI-ENC Calls Bluetooth Gaming",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹649",
+      "deal_price_num": 649,
+      "original_price": "₹2,299",
+      "discount": "71% OFF",
+      "discount_num": 71,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/f/8/i/-enriched-transparent-original-imahd3njraprz7gz.png?q=85",
+      "url": "https://fktr.in/peqW3ZM",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-26T10:56:14.905826",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-26T10:56:20.077960"
+    },
+    {
       "asin": "B0FGQKM377",
       "title": "Meera Smooth & Shine Shampoo with Rice",
       "store": "Amazon India",
@@ -79,8 +105,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-22T16:22:21.177853"
+      "expired": true,
+      "posted_at": "2026-12-22T16:22:21.177853",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0CQGH5DFF",
@@ -103,8 +130,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-22T08:49:11.052960"
+      "expired": true,
+      "posted_at": "2026-12-22T08:49:11.052960",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0DN1WCX1Z",
@@ -127,8 +155,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-20T20:44:12.817594"
+      "expired": true,
+      "posted_at": "2026-12-20T20:44:12.817594",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B0CSMKSKQZ",
@@ -151,8 +180,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-20T17:37:31.136734"
+      "expired": true,
+      "posted_at": "2026-12-20T17:37:31.136734",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_TMRH2Z49Z9EEQ5HG",
@@ -3192,7 +3222,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-26T10:30:28.669087",
+      "posted_at": "2026-12-26T10:56:19.926940",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3218,7 +3248,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-26T10:30:28.669098",
+      "posted_at": "2026-12-26T10:56:19.926952",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3244,7 +3274,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-26T10:30:28.669104",
+      "posted_at": "2026-12-26T10:56:19.926960",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
