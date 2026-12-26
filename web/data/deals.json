@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-26T10:56:20.077960",
+  "updated_at": "2026-12-26T14:36:40.433910",
   "stats": {
     "total_deals": 158,
     "active_deals": 0,
     "expired_deals": 158,
-    "avg_discount": "75%",
+    "avg_discount": "54%",
     "coupons_active": 4
   },
   "coupons": [
@@ -135,56 +135,6 @@
       "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
-      "asin": "B0DN1WCX1Z",
-      "title": "Boldfit Unisex Winter Gloves with Touchscreen Fingers",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹199",
-      "deal_price_num": 199,
-      "original_price": "₹600",
-      "discount": "67% OFF",
-      "discount_num": 67,
-      "image": "https://m.media-amazon.com/images/I/810Hhuk7ODL.jpg",
-      "url": "https://amazon.in/dp/B0DN1WCX1Z?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-20T20:44:12.817594",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
-      "asin": "B0CSMKSKQZ",
-      "title": "Portronics Konnect X 3A Unbreakable Nylon Braided",
-      "store": "Amazon India",
-      "category": "audio",
-      "category_label": "Electronics & Audio",
-      "deal_price": "₹171",
-      "deal_price_num": 171,
-      "original_price": "₹900",
-      "discount": "81% OFF",
-      "discount_num": 81,
-      "image": "https://m.media-amazon.com/images/I/61qsIhub23L.jpg",
-      "url": "https://amazon.in/dp/B0CSMKSKQZ?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-20T17:37:31.136734",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
       "asin": "FK_TMRH2Z49Z9EEQ5HG",
       "title": "One Plus OP 11 Cordless Professional Hair Trimmer Titanium coated blade waterproof Trimmer 120 min  Runtime 12 Length Settings",
       "store": "Flipkart",
@@ -287,6 +237,56 @@
       "posted_at": "2026-12-20T23:52:22.881450",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-20T23:52:27.188565"
+    },
+    {
+      "asin": "B0DN1WCX1Z",
+      "title": "Boldfit Unisex Winter Gloves with Touchscreen Fingers",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹199",
+      "deal_price_num": 199,
+      "original_price": "₹600",
+      "discount": "67% OFF",
+      "discount_num": 67,
+      "image": "https://m.media-amazon.com/images/I/810Hhuk7ODL.jpg",
+      "url": "https://amazon.in/dp/B0DN1WCX1Z?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-20T20:44:12.817594",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
+    },
+    {
+      "asin": "B0CSMKSKQZ",
+      "title": "Portronics Konnect X 3A Unbreakable Nylon Braided",
+      "store": "Amazon India",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹171",
+      "deal_price_num": 171,
+      "original_price": "₹900",
+      "discount": "81% OFF",
+      "discount_num": 81,
+      "image": "https://m.media-amazon.com/images/I/61qsIhub23L.jpg",
+      "url": "https://amazon.in/dp/B0CSMKSKQZ?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-20T17:37:31.136734",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWH7NZFFHG9TGFY",
@@ -3222,7 +3222,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-26T10:56:19.926940",
+      "posted_at": "2026-12-26T14:36:40.433436",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3248,7 +3248,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-26T10:56:19.926952",
+      "posted_at": "2026-12-26T14:36:40.433449",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3274,7 +3274,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-26T10:56:19.926960",
+      "posted_at": "2026-12-26T14:36:40.433457",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
