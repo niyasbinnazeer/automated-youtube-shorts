@@ -122,6 +122,29 @@ Variation number {take}: if above 0, choose a different hook and action from the
     }
 
 
+def _rupees_in_words(n: int) -> str:
+    """999 -> "nine hundred and ninety-nine", 1499 -> "one thousand four hundred and ninety-nine" (Indian grouping)."""
+    ones = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+           "seventeen eighteen nineteen".split()
+    tens = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+    def under_100(x):
+        return ones[x] if x < 20 else tens[x // 10] + ("-" + ones[x % 10] if x % 10 else "")
+
+    def under_1000(x):
+        h, r = divmod(x, 100)
+        return (ones[h] + " hundred" + (" and " + under_100(r) if r else "")) if h else under_100(r)
+
+    parts = []
+    for size, name in ((10_000_000, "crore"), (100_000, "lakh"), (1000, "thousand")):
+        if n >= size:
+            parts.append(under_1000(n // size) + " " + name)
+            n %= size
+    if n or not parts:
+        parts.append(under_1000(n))
+    return " ".join(parts)
+
+
 def _frame_jpg(video: Path, t: float, out: Path) -> bytes:
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, t):.2f}", "-i", str(video), "-frames:v", "1",
                     "-vf", "scale=480:-2", "-q:v", "4", str(out)], check=True)
@@ -245,7 +268,9 @@ def make_video(deal: Dict[str, Any], images: List[Path], work: Path, output: Pat
     product_photo = Path(source).read_bytes()
 
     lines = [play["hook"], play["card1_line"], play["s3_line"], play["price_line"], CLOSING]
-    voice = _voice(lines, work / "voice")
+    spoken = list(lines)  # captions show "₹999"-style numbers; the voice says the price in words so it can't be misread
+    spoken[3] = f"It's {_rupees_in_words(int(plan['price']))} rupees on Amazon right now."
+    voice = _voice(spoken, work / "voice")
     vfile = [work / "voice" / v["file"] for v in voice]
     vlen = [v["dur"] for v in voice]
 
