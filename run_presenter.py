@@ -51,6 +51,7 @@ def main() -> None:
     parser.add_argument("--hours", type=float, default=float(os.getenv("REVIEW_HOURS", "5")), help="how long to wait for a button press")
     parser.add_argument("--redos", type=int, default=2)
     parser.add_argument("--min-discount", type=int, default=35)
+    parser.add_argument("--make-only", action="store_true", help="make the video and stop, with no Telegram review (tests)")
     args = parser.parse_args()
     review.review_chat()  # stop early if the review chat is missing
 
@@ -79,6 +80,9 @@ def main() -> None:
         except Exception as e:
             review.send_message(f"Presenter video for {deal['title'][:80]} failed while being made: {str(e)[:300]}")
             raise
+        if args.make_only:
+            print(f"Made {made['video']}")
+            return
         caption = (f"Presenter video to review{' (take ' + str(take + 1) + ')' if take else ''}: {deal['title'][:120]}\n"
                    f"Price checked: {deal.get('deal_price')}"
                    + (f" (MRP {deal.get('original_price')})" if deal.get("original_price") else "")
