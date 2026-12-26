@@ -182,12 +182,16 @@ def _voice(lines: List[str], out_dir: Path) -> List[Dict[str, Any]]:
 def _split_at_pauses(whole: Path, count: int, out_dir: Path, lines: Optional[List[str]] = None) -> List[Path]:
     """Cuts one recording into `count` pieces at the pauses between lines: for each line break, the longest pause near
     where the text says it should fall (by letter count). Raises if it can't find enough pauses."""
-    found = subprocess.run(["ffmpeg", "-v", "info", "-i", str(whole), "-af", "silencedetect=noise=-38dB:d=0.18",
-                            "-f", "null", "-"], capture_output=True, text=True).stderr
-    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", found)]
-    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", found)]
     total = _seconds(whole)
-    gaps = [(e - st, (st + e) / 2) for st, e in zip(starts, ends) if 0.3 < st and e < total - 0.3]
+    gaps: List[tuple] = []
+    for setting in ("noise=-38dB:d=0.18", "noise=-35dB:d=0.1", "noise=-32dB:d=0.08"):  # some voices pause only briefly
+        found = subprocess.run(["ffmpeg", "-v", "info", "-i", str(whole), "-af", f"silencedetect={setting}",
+                                "-f", "null", "-"], capture_output=True, text=True).stderr
+        starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", found)]
+        ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", found)]
+        gaps = [(e - st, (st + e) / 2) for st, e in zip(starts, ends) if 0.3 < st and e < total - 0.3]
+        if len(gaps) >= count - 1:
+            break
     if len(gaps) < count - 1:
         raise RuntimeError(f"found {len(gaps)} pauses for {count} lines")
     weights = [max(1, len(t)) for t in (lines or [""] * count)]
