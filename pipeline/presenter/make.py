@@ -66,7 +66,9 @@ Facts you may use (the ONLY facts): {features_text or "none"}
 
 Return:
 - hook: what she says while holding the product up beside her face, 8 to 16 words, natural Indian English, names the product,
-  no price, no number that is not in the facts, no hype words like "insane" or "crazy".
+  no price, no number that is not in the facts, no hype words like "insane" or "crazy". She is presenting the product, not
+  reviewing it: she never says she owns it, bought it, has used, tried or tested it, or loves it (no "I've been using", "my
+  daily", "I love"). Talk about the product itself, e.g. "If you want cheap earbuds for calls, look at the boAt Airdopes 141."
 - hold: how she holds this product so it is clearly visible beside her face (one short clause, e.g. "holding the closed earbuds case").
 - action: what she physically does with the product at the desk in one short sentence, slow and simple, small hand movements,
   e.g. "She slips one earbud into her right ear and smiles", "She plugs the cable into her phone and picks the phone up".
@@ -80,8 +82,11 @@ Variation number {take}: if above 0, choose a different hook and action from the
 
     hook = re.sub(r"\s+", " ", str(ai.get("hook", ""))).strip()
     allowed = set(re.findall(r"\d+(?:\.\d+)?", f"{title} {features_text}"))
-    if not hook or len(hook.split()) > 20 or any(n not in allowed for n in re.findall(r"\d+(?:\.\d+)?", hook)):
-        hook = f"This is the {short_name}, and here's why it's worth a look."
+    claims_use = re.search(r"\b(i've|i have|i'm using|i use|i used|i tried|i tested|i bought|i got|i love|i own|my daily|"
+                           r"been using|using these|using this|using it)\b", hook, re.I)
+    if (not hook or claims_use or len(hook.split()) > 20
+            or any(n not in allowed for n in re.findall(r"\d+(?:\.\d+)?", hook))):
+        hook = f"Here's a closer look at the {short_name}, and why it's worth it."
     hold = str(ai.get("hold", "")).strip() or "holding the product"
     action = str(ai.get("action", "")).strip() or "She turns the product in her hands, looks at it closely and smiles"
     after = str(ai.get("after", "")).strip() or "the product resting on the desk in front of her"
