@@ -53,7 +53,12 @@ def execute_deal_pipeline(
     title = deal["title"]
     deal_price = deal.get("deal_price") or deal.get("price") or "Special Price"
     original_price = deal.get("original_price") or ""
-    discount = deal.get("discount") or "LIMITED DEAL"
+    discount = deal.get("discount") or ""
+    # Never show an MRP or "% OFF" that contradicts the price (the voice, the screen and the title all use these)
+    from pipeline.deal_checks import reconcile_prices
+    original_price, discount, price_note = reconcile_prices(deal_price, original_price, discount)
+    if price_note:
+        print(f"⚠️ Price check: {price_note}")
     features = deal.get("features") or ""
     affiliate_url = deal.get("affiliate_url") or deal.get("url") or ""
     images = deal.get("images") or []
@@ -144,7 +149,7 @@ def execute_deal_pipeline(
         title=title,
         background_music_path=bg_music if bg_music.exists() else None,
         subtitles_path=ass_path if enable_subtitles else None,
-        music_volume=0.12,
+        music_volume=0.08,
         voice_volume=1.25,
     )
     print(f"✓ Video rendered successfully: {rendered_video.name}")

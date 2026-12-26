@@ -40,7 +40,7 @@ async def generate_voiceover(
     ssml_text: str,
     output_path: Union[str, Path],
     voice: str = DEFAULT_VOICE,
-    rate: str = "+18%",
+    rate: str = "+8%",
     pitch: str = "+0Hz",
 ) -> str:
     """Synthesizes high-fidelity Indian Neural voiceover MP3 and returns output filepath."""
@@ -63,7 +63,7 @@ async def generate_voiceover_with_subtitles(
     output_audio_path: Union[str, Path],
     output_ass_path: Optional[Union[str, Path]] = None,
     voice: str = DEFAULT_VOICE,
-    rate: str = "+18%",
+    rate: str = "+8%",
     pitch: str = "+0Hz",
 ) -> Tuple[Path, Optional[Path], float]:
     """Generates voiceover MP3 and synchronized ASS subtitle file with word-level timings."""
@@ -112,7 +112,7 @@ def generate_voiceover_sync(
     text: str,
     output_path: Union[str, Path],
     voice: str = DEFAULT_VOICE,
-    rate: str = "+18%",
+    rate: str = "+8%",
     pitch: str = "+0Hz",
     generate_subtitles: bool = True,
 ) -> Tuple[Path, Optional[Path], float]:

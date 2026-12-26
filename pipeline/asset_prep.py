@@ -139,6 +139,56 @@ def analyze_product_visual_profile(image_path: Union[str, Path]) -> dict:
         }
 
 
+def _trimmed_photo(src: Path) -> Image.Image:
+    """The product photo with plain white margins trimmed off."""
+    with Image.open(src).convert("RGB") as im:
+        rgb = im.copy()
+    diff = ImageChops.difference(rgb, Image.new("RGB", rgb.size, (255, 255, 255))).convert("L")
+    bbox = diff.point(lambda p: 255 if p > 14 else 0).getbbox()
+    if bbox and (bbox[2] - bbox[0]) > 60 and (bbox[3] - bbox[1]) > 60:
+        pad_x, pad_y = int((bbox[2] - bbox[0]) * 0.05), int((bbox[3] - bbox[1]) * 0.05)
+        rgb = rgb.crop((max(0, bbox[0] - pad_x), max(0, bbox[1] - pad_y),
+                        min(rgb.width, bbox[2] + pad_x), min(rgb.height, bbox[3] + pad_y)))
+    return rgb
+
+
+def _product_card(src: Path) -> Image.Image:
+    """The whole photo on a rounded white card: always shows the real product, never a broken cut-out."""
+    photo = _trimmed_photo(src)
+    pad = max(18, int(max(photo.size) * 0.04))
+    w, h = photo.width + pad * 2, photo.height + pad * 2
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([(0, 0), (w - 1, h - 1)], radius=max(24, int(min(w, h) * 0.06)), fill=255)
+    base = Image.new("RGBA", (w, h), (255, 255, 255, 255))
+    base.paste(photo, (pad, pad))
+    card.paste(base, (0, 0), mask)
+    card.info["card"] = True
+    return card
+
+
+def _solid_or_card(cutout: Image.Image, src: Path) -> Image.Image:
+    """Makes a cut-out fully solid, or swaps it for the card when the cut-out can't be trusted."""
+    arr = np.array(cutout.convert("RGBA"))
+    alpha = arr[:, :, 3]
+    solid = alpha >= 128
+    with Image.open(src) as im:
+        src_area = float(im.width * im.height)
+    coverage = float(solid.sum()) / max(1.0, src_area)
+    fg = arr[:, :, :3][solid]
+    if fg.size == 0 or coverage < 0.05:
+        return _product_card(src)
+    lum = fg @ np.array([0.299, 0.587, 0.114])
+    flat = float(np.std(fg.astype(np.float32), axis=0).mean()) < 14.0  # a blank silhouette, not a photo
+    light = float(lum.mean()) > 205.0  # white/silver product: the cut-out eats its edges and looks see-through
+    if flat or light:
+        return _product_card(src)
+    # No half-transparent pixels inside the product (that's what made products look like ghosts)
+    hard = Image.fromarray(np.where(solid, 255, 0).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius=0.8))
+    arr[:, :, 3] = np.array(hard)
+    return Image.fromarray(arr, "RGBA")
+
+
 def extract_floating_product_cutout(
     image_path: Union[str, Path],
     target_max_w: int = 740,
@@ -147,13 +197,21 @@ def extract_floating_product_cutout(
     zoom_crop: str = "full",
     spotlight_rgba: Tuple[int, int, int, int] = (240, 252, 255, 200),
     rim_rgba: Tuple[int, int, int, int] = (255, 255, 255, 255),
+    force_card: bool = False,
 ) -> Image.Image:
-    """Extracts a 100% transparent floating product cutout (ZERO white box), tilted at a dynamic hero angle with high-contrast studio spotlight."""
+    """Extracts a transparent floating product cutout, tilted at a hero angle with a studio spotlight.
+
+    Falls back to the photo on a clean white card when cutting it out would go wrong: light products
+    on white, flat or tiny cut-outs (they come out see-through or as blank shapes), and photos that
+    aren't plain studio shots (force_card).
+    """
     src = Path(image_path).resolve()
     cutout: Optional[Image.Image] = None
+    if force_card:
+        cutout = _product_card(src)
 
     # 1. AI Background Removal via rembg (u2net)
-    session = _get_rembg_session()
+    session = _get_rembg_session() if cutout is None else None
     if session is not None:
         try:
             from rembg import remove
@@ -185,6 +243,12 @@ def extract_floating_product_cutout(
             fallback_cut = Image.fromarray(arr, "RGBA")
             bbox = fallback_cut.getbbox()
             cutout = fallback_cut.crop(bbox) if bbox else fallback_cut
+
+    if not force_card:
+        cutout = _solid_or_card(cutout, src)
+    if cutout.info.get("card"):
+        tilt_angle *= 0.3  # a tilted photo card looks crooked; keep it nearly straight
+        zoom_crop = "full"  # crop variations would cut into the card's corners
 
     # Optional detail crop variation while keeping full transparent alpha
     cw, ch = cutout.size
@@ -306,8 +370,10 @@ def get_montserrat_font(size: int, black: bool = True) -> ImageFont.FreeTypeFont
     """Resolve Montserrat font with system fallbacks."""
     candidates = [
         Path("assets/fonts/Montserrat-Black.ttf"),
+        Path("/usr/share/fonts/truetype/montserrat/Montserrat-Black.ttf"),  # apt fonts-montserrat (GitHub runner)
         Path("/Users/niyasn/Library/Fonts/Montserrat-Black.ttf"),
         Path("assets/fonts/Montserrat-ExtraBold.ttf"),
+        Path("/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf"),
         Path("/Users/niyasn/Library/Fonts/Montserrat-ExtraBold.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial Black.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
@@ -659,31 +725,25 @@ def create_creator_header_pill(
     return banner
 
 
-def create_bottom_cta_pill(width: int = 1080, height: int = 90) -> Image.Image:
-    """Persistent bottom conversion badge directing viewers to DealCircuit.in & Channel Bio."""
+def create_bottom_cta_pill(width: int = 1080, height: int = 110) -> Image.Image:
+    """Bottom badge pointing viewers to the link, big enough to read on a phone."""
     canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
-
-    pill_w = 780
-    pill_h = 64
+    text = "DEAL LINK IN BIO  |  DEALCIRCUIT.IN"
+    font_cta = get_montserrat_font(36, black=True)
+    tb = draw.textbbox((0, 0), text, font=font_cta)
+    pill_w = min(width - 120, (tb[2] - tb[0]) + 90)
+    pill_h = 84
     x0 = (width - pill_w) // 2
     y0 = (height - pill_h) // 2
-
     draw.rounded_rectangle(
         [(x0, y0), (x0 + pill_w, y0 + pill_h)],
-        radius=32,
-        fill=(14, 18, 30, 235),
-        outline=(0, 229, 255, 220),
-        width=2,
+        radius=42,
+        fill=(14, 18, 30, 240),
+        outline=(0, 229, 255, 230),
+        width=3,
     )
-    font_cta = get_montserrat_font(23, black=True)
-    draw.text(
-        (width // 2, height // 2),
-        "SHOP AT DEALCIRCUIT.IN  |  LINK IN CHANNEL BIO",
-        font=font_cta,
-        fill=(0, 229, 255),
-        anchor="mm",
-    )
+    draw.text((width // 2, height // 2), text, font=font_cta, fill=(0, 229, 255), anchor="mm")
     return canvas
 
 
@@ -732,17 +792,24 @@ def create_ambient_motion_background(
 
 
 def infer_category_hashtag(title: str) -> str:
-    """Infers a sleek lowercase hashtag like '#audiodeals' or '#techdeals' matching the reference video's '#sportswear'."""
+    """Picks the small category tag shown at the top ('#audiodeals', '#chargingdeals', ...), matching whole words."""
     low = (title or "").lower()
-    if any(k in low for k in ["earbud", "headphone", "neckband", "airdopes", "buds", "speaker", "audio", "bullets", "rockerz"]):
+
+    def has(*patterns: str) -> bool:
+        return any(re.search(rf"\b{p}\b", low) for p in patterns)
+
+    if has("earbuds?", "earphones?", "headphones?", "neckband", "airdopes", "buds", "speakers?", "soundbar",
+           "audio", "bullets", "rockerz", "bassheads", "tws"):
         return "#audiodeals"
-    if any(k in low for k in ["charger", "adapter", "cable", "power bank", "powerbank", "konnect", "type-c", "usb"]):
+    if has("charger", "adapter", "adaptor", "cable", "power ?bank", "powerbank", "konnect", "type-c", "type c", "usb"):
         return "#chargingdeals"
-    if any(k in low for k in ["watch", "smartwatch", "band", "fitness", "ring"]):
+    if has("smart ?watch", "watch", "fitness band", "smart ring"):
         return "#wearables"
-    if any(k in low for k in ["iphone", "samsung", "oneplus", "xiaomi", "realme", "phone", "smartphone", "laptop", "macbook"]):
+    if has("iphone", "smartphone", "phone", "5g", "laptop", "macbook", "vivobook", "ideapad", "omnibook", "tablet"):
         return "#smarttech"
-    if any(k in low for k in ["shoe", "sneaker", "jeans", "shirt", "fashion", "puma", "nike", "levis"]):
+    if has("case", "cover", "tempered glass", "screen guard"):
+        return "#phonegear"
+    if has("shoes?", "sneakers?", "jeans", "shirt", "puma", "nike", "levis"):
         return "#sportswear"
     return "#techdeals"
 
@@ -786,26 +853,26 @@ def create_hashtag_pill_sprite(
 def create_floating_spec_pill_sprite(spec_text: str) -> Image.Image:
     """Creates a compact floating spec tag that animates in alongside the 3D cutout (pure ASCII, zero missing glyph boxes)."""
     clean = re.sub(r"[^\x20-\x7E]", "", (spec_text or "VERIFIED DEAL")).strip().upper()
-    if len(clean) > 28:
-        clean = clean[:26].rstrip() + ".."
-    font = get_montserrat_font(26, black=True)
+    if len(clean) > 26:
+        clean = clean[:24].rstrip() + ".."
+    font = get_montserrat_font(34, black=True)
     dummy = Image.new("RGBA", (10, 10))
     d = ImageDraw.Draw(dummy)
     bbox = d.textbbox((0, 0), clean, font=font)
     tw = bbox[2] - bbox[0]
-    pill_w = tw + 52
-    pill_h = 56
+    pill_w = tw + 60
+    pill_h = 66
     pad = 12
     canvas = Image.new("RGBA", (pill_w + pad * 2, pill_h + pad * 2), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     draw.rounded_rectangle(
         [(pad, pad + 6), (pad + pill_w, pad + pill_h + 6)],
-        radius=28,
+        radius=33,
         fill=(0, 0, 0, 150),
     )
     draw.rounded_rectangle(
         [(pad, pad), (pad + pill_w, pad + pill_h)],
-        radius=28,
+        radius=33,
         fill=(6, 12, 28, 240),
         outline=(255, 230, 0, 255),
         width=3,
@@ -820,6 +887,17 @@ def create_floating_spec_pill_sprite(spec_text: str) -> Image.Image:
     return canvas
 
 
+def _fit_font(draw: ImageDraw.ImageDraw, text: str, sizes: Tuple[int, ...], max_w: int, black: bool = True):
+    """Largest font from sizes whose text fits max_w."""
+    font = None
+    for size in sizes:
+        font = get_montserrat_font(size, black=black)
+        b = draw.textbbox((0, 0), text, font=font)
+        if b[2] - b[0] <= max_w:
+            return font
+    return font
+
+
 def create_poster_headline_sprites(
     title: str,
     deal_price: str,
@@ -827,83 +905,65 @@ def create_poster_headline_sprites(
     discount: str = "",
     width: int = 1080,
 ) -> Tuple[Image.Image, Image.Image, Image.Image]:
-    """Creates the 3 split-line poster typography sprites for masked upward reveal (matching 'END OF / SEASON SALE / UP TO 50% OFF').
+    """The three headline lines under the product.
 
     Returns:
-      - line1_sprite (1080x96): Shortened Uppercase Product Name (e.g. 'ONEPLUS BULLETS Z3')
-      - line2_sprite (1080x96): Bold Sale / Discount Headline (e.g. 'FLASH SALE • 22% OFF')
-      - line3_sprite (1080x84): Wide-tracked Price Drop + MRP Strikethrough ('ONLY RS. 1,799  •  MRP RS. 2,299')
+      - line1 (1080x96): short product name that says what it is ('BOAT AIRDOPES 219 EARBUDS')
+      - line2 (1080x96): discount line ('MEGA DROP - 75% OFF'), or 'TODAY'S DEAL' without a trusted discount
+      - line3 (1080x120): the price, big, with the MRP struck through beside it when there is one
     """
+    from pipeline.deal_checks import screen_name
+
     clean_deal = clean_currency(deal_price) or "SPECIAL PRICE"
     clean_mrp = clean_currency(original_price)
+    max_text_w = width - 140  # keeps text clear of the screen edges and the right-hand buttons
 
-    # Line 1: Concise 3-4 word Brand + Model headline
-    words = (title or "SMART TECH DEAL").upper().split()
-    dangling = {"TO", "FOR", "WITH", "AND", "OR", "IN", "ON", "OF", "BY", "FROM", "AT", "A", "AN", "THE", "IN-EAR"}
-    short_w = []
-    for w in words:
-        if len(" ".join(short_w + [w])) <= 22 and len(short_w) < 4:
-            short_w.append(w)
-        else:
-            break
-    while len(short_w) > 2 and short_w[-1] in dangling:
-        short_w.pop()
-    line1_text = " ".join(short_w) if short_w else "FLASH TECH DROP"
-
-    font_l1 = get_montserrat_font(62 if len(line1_text) <= 18 else 52, black=True)
+    line1_text = screen_name(title) or "TODAY'S TECH DEAL"
     line1 = Image.new("RGBA", (width, 96), (0, 0, 0, 0))
     d1 = ImageDraw.Draw(line1)
+    font_l1 = _fit_font(d1, line1_text, (62, 56, 50, 44), max_text_w)
     d1.text((width // 2 + 3, 52), line1_text, font=font_l1, fill=(0, 6, 22, 190), anchor="mm")
     d1.text((width // 2, 48), line1_text, font=font_l1, fill=(255, 255, 255, 255), anchor="mm")
 
-    # Line 2: Sale / Discount Headline ('END OF SEASON SALE' equivalent)
     disc_raw = (discount or "").strip().upper()
     if "%" in disc_raw:
         disc_clean = disc_raw if "OFF" in disc_raw else f"{disc_raw} OFF"
         line2_text = f"MEGA DROP - {disc_clean}"
     else:
-        line2_text = "FLASH SEASON SALE"
-
-    font_l2 = get_montserrat_font(60 if len(line2_text) <= 19 else 52, black=True)
+        line2_text = "TODAY'S DEAL PRICE"
     line2 = Image.new("RGBA", (width, 96), (0, 0, 0, 0))
     d2 = ImageDraw.Draw(line2)
+    font_l2 = _fit_font(d2, line2_text, (60, 54, 48), max_text_w)
     d2.text((width // 2 + 3, 52), line2_text, font=font_l2, fill=(0, 6, 22, 190), anchor="mm")
     d2.text((width // 2, 48), line2_text, font=font_l2, fill=(255, 255, 255, 255), anchor="mm")
 
-    # Line 3: Wide-tracked Price Subheadline ('UP TO 50% OFF' equivalent)
-    line3 = Image.new("RGBA", (width, 86), (0, 0, 0, 0))
+    # Line 3: the price is the biggest text on screen after the product name
+    line3 = Image.new("RGBA", (width, 120), (0, 0, 0, 0))
     d3 = ImageDraw.Draw(line3)
-    font_l3_bold = get_montserrat_font(38, black=True)
-    font_l3_reg = get_montserrat_font(32, black=False)
-
+    cy = 60
+    price_text = clean_deal.upper()
     if clean_mrp and clean_mrp != clean_deal:
-        left_part = f"ONLY {clean_deal}"
-        mid_part = "   |   "
-        right_part = f"MRP {clean_mrp}"
-        b_left = d3.textbbox((0, 0), left_part, font=font_l3_bold)
-        b_mid = d3.textbbox((0, 0), mid_part, font=font_l3_reg)
-        b_right = d3.textbbox((0, 0), right_part, font=font_l3_reg)
-        w_left = b_left[2] - b_left[0]
-        w_mid = b_mid[2] - b_mid[0]
-        w_right = b_right[2] - b_right[0]
-        total_w = w_left + w_mid + w_right
+        mrp_text = f"MRP {clean_mrp}".upper()
+        gap = 34
+        for p_size, m_size in ((92, 44), (82, 40), (72, 36), (64, 32)):
+            font_p = get_montserrat_font(p_size, black=True)
+            font_m = get_montserrat_font(m_size, black=False)
+            bp = d3.textbbox((0, 0), price_text, font=font_p)
+            bm = d3.textbbox((0, 0), mrp_text, font=font_m)
+            total_w = (bp[2] - bp[0]) + gap + (bm[2] - bm[0])
+            if total_w <= max_text_w:
+                break
         start_x = (width - total_w) // 2
-        cy = 43
-
-        d3.text((start_x + 2, cy + 2), left_part, font=font_l3_bold, fill=(0, 6, 22, 180), anchor="lm")
-        d3.text((start_x, cy), left_part, font=font_l3_bold, fill=(255, 230, 0, 255), anchor="lm")
-
-        mx = start_x + w_left
-        d3.text((mx, cy), mid_part, font=font_l3_reg, fill=(200, 215, 245, 230), anchor="lm")
-
-        rx = mx + w_mid
-        d3.text((rx, cy), right_part, font=font_l3_reg, fill=(180, 196, 230, 235), anchor="lm")
-        # Crisp crimson strikethrough line across MRP
-        d3.line([(rx - 4, cy + 10), (rx + w_right + 4, cy - 10)], fill=(255, 65, 85, 255), width=4)
+        d3.text((start_x + 3, cy + 4), price_text, font=font_p, fill=(0, 6, 22, 200), anchor="lm")
+        d3.text((start_x, cy), price_text, font=font_p, fill=(255, 230, 0, 255), anchor="lm")
+        mx = start_x + (bp[2] - bp[0]) + gap
+        d3.text((mx, cy + 6), mrp_text, font=font_m, fill=(200, 212, 238, 240), anchor="lm")
+        mw = bm[2] - bm[0]
+        d3.line([(mx - 2, cy + 7), (mx + mw + 2, cy + 7)], fill=(255, 65, 85, 255), width=5)
     else:
-        sub_text = f"NOW ONLY {clean_deal}   •   LIMITED STOCK"
-        d3.text((width // 2 + 2, 45), sub_text, font=font_l3_bold, fill=(0, 6, 22, 180), anchor="mm")
-        d3.text((width // 2, 43), sub_text, font=font_l3_bold, fill=(255, 230, 0, 255), anchor="mm")
+        font_p = _fit_font(d3, price_text, (96, 86, 76, 66), max_text_w)
+        d3.text((width // 2 + 3, cy + 4), price_text, font=font_p, fill=(0, 6, 22, 200), anchor="mm")
+        d3.text((width // 2, cy), price_text, font=font_p, fill=(255, 230, 0, 255), anchor="mm")
 
     return line1, line2, line3
 
