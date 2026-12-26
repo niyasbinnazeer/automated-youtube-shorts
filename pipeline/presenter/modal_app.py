@@ -158,17 +158,20 @@ def pictures(face_prompt: str, face: bytes, product: bytes, shots: list) -> dict
     for n, shot in enumerate(shots):
         if shot.get("base_image"):
             open(f"{work}/{shot['id']}_base.png", "wb").write(shot["base_image"])
-        try:
-            results[shot["id"]] = _run_wgp({
-                "model_type": "qwen_image_edit_plus2_20B", "prompt": shot["prompt"],
-                "video_prompt_type": "I",
-                "image_refs": ([f"{work}/{shot['id']}_base.png"] if shot.get("base_only") else
-                               [f"{work}/{shot['id']}_base.png" if shot.get("base_image") else f"{work}/face.png",
-                                f"{work}/product.png"]),
-                "resolution": "720x1280", "num_inference_steps": 30, "guidance_scale": 4, "seed": shot.get("seed", 31 + n),
-                "batch_size": 1, "denoising_strength": 1.0, "model_mode": 0},
-                f"{work}/{shot['id']}", 0, kinds)
-        except Exception as error:
-            print("picture failed for", shot["id"], error, flush=True)
+        for attempt in range(2):  # a CUDA graph capture error now and then (Dec 26) clears on a second try
+            try:
+                results[shot["id"]] = _run_wgp({
+                    "model_type": "qwen_image_edit_plus2_20B", "prompt": shot["prompt"],
+                    "video_prompt_type": "I",
+                    "image_refs": ([f"{work}/{shot['id']}_base.png"] if shot.get("base_only") else
+                                   [f"{work}/{shot['id']}_base.png" if shot.get("base_image") else f"{work}/face.png",
+                                    f"{work}/product.png"]),
+                    "resolution": "720x1280", "num_inference_steps": 30, "guidance_scale": 4,
+                    "seed": shot.get("seed", 31 + n) + 100 * attempt,
+                    "batch_size": 1, "denoising_strength": 1.0, "model_mode": 0},
+                    f"{work}/{shot['id']}_{attempt}", 0, kinds)
+                break
+            except Exception as error:
+                print("picture failed for", shot["id"], "attempt", attempt + 1, error, flush=True)
         ckpts.commit()
     return results
