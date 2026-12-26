@@ -33,6 +33,39 @@ def music_credit_for(music_path: Optional[Union[str, Path]]) -> str:
     return MUSIC_CREDITS.get(Path(str(music_path)).name, "")
 
 
+
+def _brand_and_type(title: str):
+    from pipeline.deal_checks import display_name, product_type
+    brand = re.sub(r"[^a-z0-9]", "", display_name(title, max_chars=30).split(" ")[0].lower())
+    kind = re.sub(r"[^a-z0-9]", "", product_type(title).lower())
+    return (brand if len(brand) >= 2 else ""), kind
+
+
+def shorts_hashtags(title: str) -> str:
+    """Hashtags for the description: the two the channel always uses, then product type, brand and the India finds tag.
+
+    YouTube shows the first three above the title, so the broad deal tags come first.
+    """
+    brand, kind = _brand_and_type(title)
+    tags = ["#Shorts", "#amazondeals", "#techdeals"]
+    if kind:
+        tags.append("#" + kind)
+    if brand and brand != kind:
+        tags.append("#" + brand)
+    tags.append("#amazonfindsindia")
+    return " ".join(tags)
+
+
+def _product_tags(title: str) -> list:
+    brand, kind = _brand_and_type(title)
+    out = []
+    if kind:
+        out += [kind, f"{kind} deal", f"best {kind} under budget"]
+    if brand:
+        out += [brand, f"{brand} deal"]
+    return out
+
+
 def format_youtube_metadata(
     title: str,
     deal_price: str,
@@ -95,7 +128,7 @@ def format_youtube_metadata(
         "This video contains affiliate links. When you purchase through links in this description, I earn an affiliate commission at zero additional cost to you.",
         "",
     ] + ([music_credit, ""] if music_credit else []) + [
-        "#Shorts #TechShorts #AmazonFinds #AmazonDeals #TechGadgets #Gadgets2026 #DealCircuit",
+        shorts_hashtags(title),
     ])
 
     link_label = f"DIRECT DEAL LINK ({discount})" if disc_clean and "%" in disc_clean else "DIRECT DEAL LINK"
@@ -121,7 +154,9 @@ def format_youtube_metadata(
         "viral gadgets",
         "deals of the day",
         "amazon affiliate",
-    ]
+        "amazon deals india",
+        "amazon finds india",
+    ] + _product_tags(title)
 
     # YouTube Data API prohibits < and > in title and description
     clean_desc = re.sub(r"[<>]", "", "\n".join(desc_lines))

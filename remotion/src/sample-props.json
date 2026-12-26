@@ -1,0 +1,66 @@
+{
+ "brand": "Sony",
+ "model": "WH-1000XM5",
+ "kicker": "Flagship silence, now",
+ "price": 19989,
+ "mrp": 34990,
+ "features": [
+  {
+   "big": "30",
+   "unit": "hrs",
+   "text": "of battery"
+  },
+  {
+   "big": "8",
+   "unit": "mics",
+   "text": "that wipe out noise"
+  },
+  {
+   "big": "3",
+   "unit": "min",
+   "text": "charge, 3 hrs play"
+  }
+ ],
+ "lines": [
+  {
+   "file": "sample/vo0.mp3",
+   "text": "Sony XM5. Now just nineteen nine eighty nine.",
+   "start": 0.15,
+   "dur": 4.122
+  },
+  {
+   "file": "sample/vo1.mp3",
+   "text": "Thirty hours of battery.",
+   "start": 4.572,
+   "dur": 1.394
+  },
+  {
+   "file": "sample/vo2.mp3",
+   "text": "Eight mics that wipe out noise.",
+   "start": 6.266,
+   "dur": 1.706
+  },
+  {
+   "file": "sample/vo3.mp3",
+   "text": "A three minute charge, three hours of music.",
+   "start": 8.272,
+   "dur": 3.116
+  },
+  {
+   "file": "sample/vo4.mp3",
+   "text": "That is forty three percent off. You save over fifteen thousand rupees.",
+   "start": 11.688,
+   "dur": 4.373
+  },
+  {
+   "file": "sample/vo5.mp3",
+   "text": "Grab it from the link in bio.",
+   "start": 16.361,
+   "dur": 1.359
+  }
+ ],
+ "product": "sample/product.png",
+ "music": null,
+ "musicStart": 0,
+ "label": "Don't miss it"
+}

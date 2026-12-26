@@ -140,3 +140,20 @@ YouTube requires native YouTube Shopping product tag stickers to be attached thr
 3. Open YouTube Studio on your phone $\to$ tap **Edit** $\to$ **Products** $\to$ select the product $\to$ change visibility to **Public**.
 4. Time required: **~20 seconds** per video.
 
+
+## Motion graphics Shorts (Remotion)
+
+Shorts are rendered by the Remotion project in `remotion/` (the look approved on Dec 26, 2026):
+a hook with the price, up to 3 features, the price drop, then "link in bio", with word-by-word captions.
+
+- `pipeline/short_plan.py` words the Short. Prices and savings come only from the checked deal data;
+  Gemini only words the hook phrase and features, and any number it uses must be in the deal's feature text.
+- `pipeline/gemini_voice.py` records each line with Gemini's voice in an Indian English style, about 12% slower
+  than its default. If Gemini can't voice the whole Short, it uses Microsoft's Indian English voice instead.
+- `pipeline/voice_rotation.py` switches between the female (Kore) and male (Puck) voice in random runs of
+  1 to 3 Shorts; the state is kept in `data/voice_rotation.json`.
+- `pipeline/remotion_render.py` renders the video. If Remotion fails, the pipeline falls back to the classic renderer.
+  `python run_pipeline.py --renderer classic` forces the old look.
+
+Preview or tweak the design: `cd remotion && npm ci && npx remotion studio` (uses `src/sample-props.json`).
+Fonts in `remotion/public/fonts` are Inter Tight, Instrument Serif and JetBrains Mono (SIL Open Font License).
