@@ -40,7 +40,13 @@ def download_product_image(image_url: str, save_path: Union[str, Path]) -> Path:
 
     # Convert/verify with PIL
     with Image.open(path) as img:
-        img_rgb = img.convert("RGB")
+        if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+            # Put transparent product photos on white; a plain convert("RGB") shows the hidden pixels as grey bands
+            rgba = img.convert("RGBA")
+            img_rgb = Image.new("RGB", rgba.size, (255, 255, 255))
+            img_rgb.paste(rgba, mask=rgba.split()[-1])
+        else:
+            img_rgb = img.convert("RGB")
         img_rgb.save(path, "JPEG", quality=95)
 
     return path

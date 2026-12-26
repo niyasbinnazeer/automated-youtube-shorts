@@ -89,7 +89,7 @@ def animate(shots: list) -> list:
         open(f"{work}/frame.png", "wb").write(shot["picture"])
         settings = {
             "model_type": "i2v_2_2_Enhanced_Lightning_v2", "prompt": shot["prompt"],
-            "negative_prompt": "blurry, distorted hands, extra fingers, warped product, text, watermark, cartoon",
+            "negative_prompt": shot.get("negative_prompt") or "blurry, distorted hands, extra fingers, warped product, text, watermark, cartoon",
             "image_prompt_type": "S", "image_start": f"{work}/frame.png",
             "resolution": RESOLUTION, "video_length": 81, "seed": 11 + n,
             "num_inference_steps": 4, "guidance_phases": 2, "switch_threshold": 900,
@@ -165,7 +165,7 @@ def pictures(face_prompt: str, face: bytes, product: bytes, shots: list) -> dict
                 "image_refs": ([f"{work}/{shot['id']}_base.png"] if shot.get("base_only") else
                                [f"{work}/{shot['id']}_base.png" if shot.get("base_image") else f"{work}/face.png",
                                 f"{work}/product.png"]),
-                "resolution": "720x1280", "num_inference_steps": 30, "guidance_scale": 4, "seed": 31 + n,
+                "resolution": "720x1280", "num_inference_steps": 30, "guidance_scale": 4, "seed": shot.get("seed", 31 + n),
                 "batch_size": 1, "denoising_strength": 1.0, "model_mode": 0},
                 f"{work}/{shot['id']}", 0, kinds)
         except Exception as error:
