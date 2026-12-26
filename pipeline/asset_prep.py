@@ -189,23 +189,8 @@ def _solid_or_card(cutout: Image.Image, src: Path) -> Image.Image:
     return Image.fromarray(arr, "RGBA")
 
 
-def extract_floating_product_cutout(
-    image_path: Union[str, Path],
-    target_max_w: int = 740,
-    target_max_h: int = 600,
-    tilt_angle: float = -15.0,
-    zoom_crop: str = "full",
-    spotlight_rgba: Tuple[int, int, int, int] = (240, 252, 255, 200),
-    rim_rgba: Tuple[int, int, int, int] = (255, 255, 255, 255),
-    force_card: bool = False,
-) -> Image.Image:
-    """Extracts a transparent floating product cutout, tilted at a hero angle with a studio spotlight.
-
-    Falls back to the photo on a clean white card when cutting it out would go wrong: light products
-    on white, flat or tiny cut-outs (they come out see-through or as blank shapes), and photos that
-    aren't plain studio shots (force_card).
-    """
-    src = Path(image_path).resolve()
+def _cutout_or_card(src: Path, force_card: bool = False) -> Image.Image:
+    """Transparent product cut-out (rembg, then white-background stripping), or the product card when a cut-out can't be trusted."""
     cutout: Optional[Image.Image] = None
     if force_card:
         cutout = _product_card(src)
@@ -246,6 +231,43 @@ def extract_floating_product_cutout(
 
     if not force_card:
         cutout = _solid_or_card(cutout, src)
+    return cutout
+
+
+def product_cutout_plain(image_path: Union[str, Path], max_side: int = 1000, force_card: bool = False) -> Image.Image:
+    """The product alone on a transparent background, sharpened, with no glow, rim or tilt (the Remotion renderer adds its own light)."""
+    cutout = _cutout_or_card(Path(image_path).resolve(), force_card)
+    rgb = cutout.convert("RGB")
+    alpha = cutout.split()[-1]
+    rgb = ImageEnhance.Sharpness(rgb).enhance(1.25)
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.06)
+    rgb = ImageEnhance.Color(rgb).enhance(1.08)
+    out = Image.merge("RGBA", (*rgb.split(), alpha))
+    scale = min(1.0, max_side / max(out.size))
+    if scale < 1.0:
+        out = out.resize((int(out.width * scale), int(out.height * scale)), Image.Resampling.LANCZOS)
+    out.info["card"] = bool(cutout.info.get("card"))
+    return out
+
+
+def extract_floating_product_cutout(
+    image_path: Union[str, Path],
+    target_max_w: int = 740,
+    target_max_h: int = 600,
+    tilt_angle: float = -15.0,
+    zoom_crop: str = "full",
+    spotlight_rgba: Tuple[int, int, int, int] = (240, 252, 255, 200),
+    rim_rgba: Tuple[int, int, int, int] = (255, 255, 255, 255),
+    force_card: bool = False,
+) -> Image.Image:
+    """Extracts a transparent floating product cutout, tilted at a hero angle with a studio spotlight.
+
+    Falls back to the photo on a clean white card when cutting it out would go wrong: light products
+    on white, flat or tiny cut-outs (they come out see-through or as blank shapes), and photos that
+    aren't plain studio shots (force_card).
+    """
+    src = Path(image_path).resolve()
+    cutout = _cutout_or_card(src, force_card)
     if cutout.info.get("card"):
         tilt_angle *= 0.3  # a tilted photo card looks crooked; keep it nearly straight
         zoom_crop = "full"  # crop variations would cut into the card's corners

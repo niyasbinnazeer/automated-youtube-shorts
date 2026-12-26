@@ -41,6 +41,7 @@ def execute_deal_pipeline(
     music_path: str = "assets/music/tech_cipher.mp3",
     cta_mode: str = "auto",
     enable_subtitles: bool = True,
+    renderer: Optional[str] = None,
 ) -> Path:
     """Executes end-to-end Short creation: Scriptwriting -> Voiceover -> Compositing -> YouTube Upload -> History Log."""
     base_dir = Path(__file__).resolve().parent
@@ -74,34 +75,6 @@ def execute_deal_pipeline(
     print(f"   CTA Mode:   {cta_mode}")
     print("=" * 65)
 
-    # 1. AI Scriptwriting
-    print("\n[Phase 1/4] Generating viral high-retention script...")
-    script = generate_short_script(
-        title=title,
-        deal_price=deal_price,
-        original_price=original_price,
-        discount=discount,
-        features=features,
-        cta_mode=cta_mode,
-    )
-    print(f"✓ Script generated:\n  \"{script}\"")
-
-    # 2. Neural Voiceover & Word-Synced Captions
-    print(f"\n[Phase 2/4] Synthesizing Indian Neural Voiceover & Subtitles ({voice})...")
-    voice_target = temp_dir / f"voice_{safe_slug}.mp3"
-    audio_path, ass_path, duration = generate_voiceover_sync(
-        text=script,
-        output_path=voice_target,
-        voice=voice,
-        generate_subtitles=enable_subtitles,
-    )
-    print(f"✓ Voiceover ready: {audio_path.name} ({duration:.2f}s)")
-    if ass_path:
-        print(f"✓ Kinetic Subtitles: {ass_path.name} (MarginV=580 Safe Zone)")
-
-    # 3. Creator-Grade Video Assembly
-    print("\n[Phase 3/4] Rendering 9:16 Short with Dual-Engine Cards & Snappy Concat Cuts...")
-    output_target = output_dir / f"{safe_slug}_short.mp4"
     bg_music = Path(music_path)
     if not bg_music.is_absolute():
         bg_music = base_dir / bg_music
@@ -138,21 +111,65 @@ def execute_deal_pipeline(
         else:
             raise ValueError(f"No valid images available for {title}.")
 
-    rendered_video = render_short_video(
-        image_paths=local_images,
-        voiceover_path=audio_path,
-        output_path=output_target,
-        deal_price=deal_price,
-        original_price=original_price,
-        discount=discount,
-        features=features,
-        title=title,
-        background_music_path=bg_music if bg_music.exists() else None,
-        subtitles_path=ass_path if enable_subtitles else None,
-        music_volume=0.08,
-        voice_volume=1.25,
-    )
-    print(f"✓ Video rendered successfully: {rendered_video.name}")
+
+    # Remotion motion graphics renderer (default). Falls back to the classic renderer if anything goes wrong.
+    renderer = (renderer or os.getenv("RENDERER", "remotion")).strip().lower()
+    rendered_video: Optional[Path] = None
+    if renderer == "remotion":
+        try:
+            rendered_video = _render_remotion_short(
+                title=title, deal_price=deal_price, original_price=original_price, discount=discount,
+                features=features, images=local_images, bg_music=bg_music if bg_music.exists() else None,
+                output_target=output_dir / f"{safe_slug}_short.mp4", temp_dir=temp_dir, safe_slug=safe_slug,
+            )
+        except Exception as e:
+            print(f"⚠️ Remotion render failed ({e}); using the classic renderer for this Short.")
+            rendered_video = None
+
+    if rendered_video is None:
+        # 1. AI Scriptwriting
+        print("\n[Phase 1/4] Generating viral high-retention script...")
+        script = generate_short_script(
+            title=title,
+            deal_price=deal_price,
+            original_price=original_price,
+            discount=discount,
+            features=features,
+            cta_mode=cta_mode,
+        )
+        print(f"✓ Script generated:\n  \"{script}\"")
+
+        # 2. Neural Voiceover & Word-Synced Captions
+        print(f"\n[Phase 2/4] Synthesizing Indian Neural Voiceover & Subtitles ({voice})...")
+        voice_target = temp_dir / f"voice_{safe_slug}.mp3"
+        audio_path, ass_path, duration = generate_voiceover_sync(
+            text=script,
+            output_path=voice_target,
+            voice=voice,
+            generate_subtitles=enable_subtitles,
+        )
+        print(f"✓ Voiceover ready: {audio_path.name} ({duration:.2f}s)")
+        if ass_path:
+            print(f"✓ Kinetic Subtitles: {ass_path.name} (MarginV=580 Safe Zone)")
+
+        # 3. Creator-Grade Video Assembly
+        print("\n[Phase 3/4] Rendering 9:16 Short with Dual-Engine Cards & Snappy Concat Cuts...")
+        output_target = output_dir / f"{safe_slug}_short.mp4"
+        rendered_video = render_short_video(
+            image_paths=local_images,
+            voiceover_path=audio_path,
+            output_path=output_target,
+            deal_price=deal_price,
+            original_price=original_price,
+            discount=discount,
+            features=features,
+            title=title,
+            background_music_path=bg_music if bg_music.exists() else None,
+            subtitles_path=ass_path if enable_subtitles else None,
+            music_volume=0.08,
+            voice_volume=1.25,
+        )
+        print(f"✓ Video rendered successfully: {rendered_video.name}")
 
     # 4. YouTube Upload
     video_id = ""
@@ -187,6 +204,9 @@ def execute_deal_pipeline(
 
     # 5. Persistent Deal History Logging & Google Sheets/CSV Mobile Tagging Tracker
     record_posted_deal(deal, video_path=str(rendered_video))
+    if renderer == "remotion":
+        from pipeline.voice_rotation import advance
+        advance()  # female and male voices take turns in runs of 1 to 3 Shorts
     try:
         from pipeline.tracker import log_deal_to_trackers
         from pipeline.fetch_deal import extract_asin
@@ -213,6 +233,33 @@ def execute_deal_pipeline(
     print("=" * 65)
 
     return rendered_video
+
+
+def _render_remotion_short(title, deal_price, original_price, discount, features, images, bg_music, output_target, temp_dir, safe_slug) -> Path:
+    """Plan -> Gemini voice -> Remotion render. Raises on any failure so the caller can fall back."""
+    from pipeline.short_plan import build_short_plan, plan_script_text
+    from pipeline.gemini_voice import make_voice_lines
+    from pipeline.remotion_render import render_with_remotion
+    from pipeline.asset_prep import product_cutout_plain, is_studio_product_image
+
+    print("\n[Phase 1/4] Planning the Short (hook, features, price, link in bio)...")
+    plan = build_short_plan(title, deal_price, original_price, discount, features)
+    print(f"✓ Script: \"{plan_script_text(plan)}\"")
+
+    print("\n[Phase 2/4] Recording the voiceover (Gemini, Indian English)...")
+    from pipeline.voice_rotation import current_voice
+    gender, gemini_voice, edge_voice = current_voice()
+    print(f"   Voice for this Short: {gender} ({gemini_voice})")
+    voice_dir = temp_dir / f"voice_{safe_slug}"
+    voice_lines = make_voice_lines(plan["lines"], voice_dir, voice=gemini_voice, edge_voice=edge_voice)
+
+    print("\n[Phase 3/4] Rendering the motion graphics Short with Remotion...")
+    studio = [p for p in images if is_studio_product_image(p)]
+    source = studio[0] if studio else images[0]
+    cut = product_cutout_plain(source, force_card=not studio)
+    product_png = temp_dir / f"product_{safe_slug}.png"
+    cut.save(product_png)
+    return render_with_remotion(plan, voice_lines, voice_dir, product_png, output_target, music=bg_music, run_name=safe_slug)
 
 
 def run_autonomous_discovery(
@@ -249,7 +296,8 @@ def main():
     parser.add_argument("--no-upload", action="store_true", help="Disable YouTube upload (local render only)")
     parser.add_argument("--privacy", type=str, default="public", choices=["public", "unlisted", "private"], help="YouTube privacy status (default: public)")
     parser.add_argument("--music", type=str, default="assets/music/tech_cipher.mp3", help="Background music track (default: safe tech_cipher.mp3)")
-    parser.add_argument("--voice", type=str, default="en-IN-NeerjaNeural", help="Neural voice model")
+    parser.add_argument("--voice", type=str, default="en-IN-NeerjaNeural", help="Microsoft voice for the classic renderer")
+    parser.add_argument("--renderer", type=str, default="", choices=["", "remotion", "classic"], help="remotion (default, motion graphics) or classic (the old ffmpeg look)")
     parser.add_argument("--title", type=str, default="", help="Manual product title override")
     parser.add_argument("--price", type=str, default="", help="Manual deal price override")
     parser.add_argument("--mrp", type=str, default="", help="Manual MRP override")
@@ -258,6 +306,8 @@ def main():
     parser.add_argument("--affiliate-url", type=str, default="", help="Manual affiliate URL override")
 
     args = parser.parse_args()
+    if args.renderer:
+        os.environ["RENDERER"] = args.renderer
 
     # Determine execution mode:
     # If no URL, no demo, no manual title provided -> 100% Autonomous Deal Discovery Mode
