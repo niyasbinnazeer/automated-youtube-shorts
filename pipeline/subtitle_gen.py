@@ -119,6 +119,20 @@ def parse_srt_entries(srt_content: str) -> List[Tuple[float, float, str]]:
     return coalesced
 
 
+DANGLING_WORDS = {"TO", "ON", "IS", "A", "AN", "THE", "OF", "FOR", "WITH", "AND", "OR", "IN", "AT", "BY",
+                  "YOUR", "JUST", "ONLY", "FROM", "RS.", "RS"}
+UNITS = {"HZ", "MAH", "W", "GB", "TB", "MM", "HOURS", "HOUR", "H", "HRS", "%", "PERCENT", "INCH", "INCHES", "DB", "K", "OFF", "OFF!", "OFF."}
+
+
+def _dangling(word: str) -> bool:
+    return word.strip(".,!?:;").upper() in DANGLING_WORDS and not word.endswith((".", "!", "?", ","))
+
+
+def _is_unit_after_number(prev_word: str, next_word: str) -> bool:
+    return any(ch.isdigit() for ch in prev_word) and next_word.upper() in UNITS or (
+        any(ch.isdigit() for ch in prev_word) and next_word.strip(".,!?:;").upper() in UNITS)
+
+
 def generate_ass_subtitles(
     srt_content: str,
     output_path: Union[str, Path],
@@ -168,24 +182,33 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         chunk = [words[i]]
         char_len = len(words[i][2])
         k = i + 1
-        while k < n and len(chunk) < max_chunk_words:
+        while k < n:
             prev_end = chunk[-1][1]
             prev_word = chunk[-1][2]
             next_start, _, next_word = words[k]
             pause_gap = next_start - prev_end
+            # A chunk may run one word long when it would otherwise end on "TO", "ON", "IS"... or split "144 HZ"
+            must_join = _dangling(prev_word) or _is_unit_after_number(prev_word, next_word)
 
+            if len(chunk) >= max_chunk_words and not (must_join and len(chunk) < max_chunk_words + 1):
+                break
             # Break chunk if there is a natural sentence/comma pause (>= 0.16s)
-            if pause_gap >= 0.16:
+            if pause_gap >= 0.16 and not _is_unit_after_number(prev_word, next_word):
                 break
             # Break if previous word ended a sentence or if adding next word exceeds line width
             if prev_word.endswith((".", "!", "?", ",")):
                 break
-            if char_len + 1 + len(next_word) > max_chunk_chars and len(chunk) >= 2:
+            if char_len + 1 + len(next_word) > max_chunk_chars + (6 if must_join else 0) and len(chunk) >= 2:
                 break
 
             chunk.append(words[k])
             char_len += 1 + len(next_word)
             k += 1
+
+        # Don't leave a little word hanging at the end of a caption; it starts the next one instead
+        while len(chunk) > 1 and k < n and _dangling(chunk[-1][2]):
+            chunk.pop()
+            k -= 1
 
         chunk_words = [c[2] for c in chunk]
 

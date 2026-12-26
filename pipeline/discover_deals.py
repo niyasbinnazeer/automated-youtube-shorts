@@ -311,6 +311,27 @@ def is_already_posted(asin_or_url: str, history_path: Path = HISTORY_FILE) -> bo
     return False
 
 
+REPEAT_WINDOW_DAYS = 21
+
+
+def posted_same_product_recently(title: str, history_path: Path = HISTORY_FILE, days: int = REPEAT_WINDOW_DAYS) -> bool:
+    """True when the same product (by name, not ASIN) went out recently: listings and colour variants get new ASINs."""
+    from datetime import timedelta
+    from pipeline.deal_checks import same_product_key
+    key = same_product_key(title)
+    if len(key.split()) < 2:
+        return False
+    cutoff = datetime.now() - timedelta(days=days)
+    for record in load_history(history_path):
+        try:
+            when = datetime.fromisoformat(str(record.get("posted_at", ""))[:26])
+        except ValueError:
+            continue
+        if when >= cutoff and same_product_key(record.get("title", "")) == key:
+            return True
+    return False
+
+
 def record_posted_deal(
     deal: Dict[str, Any],
     video_path: Optional[str] = None,
@@ -395,6 +416,8 @@ def discover_top_deal(
         reason = niche_skip_reason(deal.get("full_title") or deal.get("title", ""))
         if reason:
             return reason
+        if posted_same_product_recently(deal.get("title", ""), history_path=history_path):
+            return f"same product posted in the last {REPEAT_WINDOW_DAYS} days"
         if not deal.get("images"):
             return "no product images"
         if not deal.get("deal_price") or deal.get("deal_price") == "Special Price":

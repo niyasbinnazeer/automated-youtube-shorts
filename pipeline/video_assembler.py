@@ -48,6 +48,10 @@ except Exception:
     DEFAULT_FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 
 
+END_HOLD_SECONDS = 0.9   # still end frame after the voice
+PRODUCT_CENTER_Y = 690.0  # product sits between the category tag (y 145-265) and the name (y 1000)
+
+
 def get_audio_duration(audio_path: Union[str, Path]) -> float:
     """Return exact audio duration in seconds."""
     audio = MP3(str(audio_path))
@@ -66,8 +70,10 @@ def build_sfx_timeline_track(
     ding_file = sfx_dir / "ding.mp3"
     pop_file = sfx_dir / "pop.mp3"
 
-    if not (whoosh_file.exists() and ding_file.exists() and pop_file.exists()):
+    if not (ding_file.exists() and pop_file.exists()):
         return None
+    if not whoosh_file.exists():
+        transition_times = []  # no whoosh file: keep the pop and the ding only
 
     inputs = []
     filter_parts = []
@@ -207,9 +213,11 @@ def render_short_video(
     raw_audio_dur = get_audio_duration(voiceover_path)
     last_sub_end = _get_last_subtitle_end(subtitles_path)
     if last_sub_end:
-        duration = min(raw_audio_dur, last_sub_end)
+        spoken = min(raw_audio_dur, last_sub_end)
     else:
-        duration = max(2.0, raw_audio_dur - 0.35)
+        spoken = max(2.0, raw_audio_dur - 0.35)
+    # Hold a clean still end frame (product, price, link) for a moment after the voice ends
+    duration = spoken + END_HOLD_SECONDS
     total_frames = int(duration * fps)
 
     valid_images = [Path(p).resolve() for p in image_paths if Path(p).exists()]
@@ -218,7 +226,9 @@ def render_short_video(
 
     # Filter for studio product shots so dark cluttered infographic posters are excluded from 3D cutout extraction
     studio_images = [p for p in valid_images if is_studio_product_image(p)]
-    if not studio_images:
+    card_only = not studio_images
+    if card_only:
+        # Lifestyle photos and ad graphics: show the photo itself on a card, never a cut-out of a person or a poster
         studio_images = [valid_images[0]]
 
     # Analyze product brightness & dominant color to select a high-contrast complementary background theme
@@ -247,13 +257,20 @@ def render_short_video(
         frame_rgb = (blue_grad * (1.0 - dark_mask) + dark_arr * dark_mask).astype(np.uint8)
         bg_ring.append(Image.fromarray(frame_rgb, "RGB"))
 
-    # 2. Extract 4 Dynamic 3D Floating Transparent Product Cutouts (ZERO White Box!)
-    pose_configs = [
-        (studio_images[0], -15.0, "full", 740, 590),
-        (studio_images[1 % len(studio_images)], -8.0, "macro_center" if len(studio_images) == 1 else "full", 770, 620),
-        (studio_images[2 % len(studio_images)], 11.0, "macro_top" if len(studio_images) == 1 else "full", 740, 590),
-        (studio_images[3 % len(studio_images)], -13.0, "full", 750, 600),
-    ]
+    # 2. Four product poses. With one photo, vary the crop and size so the picture actually changes.
+    # (Cropped "detail" poses were dropped: they cut the product with a hard straight edge.)
+    if len(studio_images) == 1:
+        pose_configs = [
+            (studio_images[0], -8.0, "full", 840, 520),
+            (studio_images[0], 0.0, "full", 940, 560),
+            (studio_images[0], 7.0, "full", 800, 500),
+            (studio_images[0], -3.0, "full", 900, 540),
+        ]
+    else:
+        pose_configs = [
+            (studio_images[i % len(studio_images)], tilt, "full", 860, 530)
+            for i, tilt in enumerate((-8.0, -5.0, 7.0, -6.0))
+        ]
     floating_poses: List[Image.Image] = []
     for src_p, tilt, crop_m, mw, mh in pose_configs:
         floating_poses.append(
@@ -265,6 +282,7 @@ def render_short_video(
                 zoom_crop=crop_m,
                 spotlight_rgba=theme["spotlight_rgba"],
                 rim_rgba=theme["rim_rgba"],
+                force_card=card_only,
             )
         )
 
@@ -278,7 +296,7 @@ def render_short_video(
         discount=discount,
         width=width,
     )
-    cta_sprite = create_bottom_cta_pill(width=width, height=90)
+    cta_sprite = create_bottom_cta_pill(width=width, height=110)
 
     # Floating spec pills for scenes 1..3
     raw_feats = [f.strip(" -•*.;:") for f in re.split(r"[;,\n|]+", features or "") if f.strip()]
@@ -293,8 +311,11 @@ def render_short_video(
 
     # 4. Scene Transition Timings & SFX Track
     scene_duration = 3.4
+    # No new pose in the last stretch, so the video ends on a settled frame instead of mid-transition
+    last_scene_start_limit = spoken - 1.2
     total_scenes = max(1, int(duration / scene_duration) + 1)
-    transition_times = [round(i * scene_duration, 2) for i in range(1, total_scenes) if i * scene_duration < duration - 0.5]
+    transition_times = [round(i * scene_duration, 2) for i in range(1, total_scenes) if i * scene_duration < last_scene_start_limit]
+    max_scene_idx = len(transition_times)
     sfx_track_path = temp_dir / "sfx_timeline.mp3"
     sfx_ready = build_sfx_timeline_track(transition_times, duration, sfx_track_path, ffmpeg)
 
@@ -340,14 +361,19 @@ def render_short_video(
     # Audio mixing
     audio_inputs = ["[voice]"]
     fade_start = max(0.0, duration - 1.2)
+    voice_out = "[voice_main][voice_key]" if has_music else "[voice]"
     filter_chains.append(
-        f"[{voice_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={voice_volume}[voice]"
+        f"[{voice_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={voice_volume},"
+        f"apad=pad_dur={END_HOLD_SECONDS + 0.5:.2f}" + (",asplit=2" if has_music else "") + voice_out
     )
     if has_music:
+        audio_inputs = ["[voice_main]"]
         filter_chains.append(
             f"[{music_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,lowpass=f=7200,volume={music_volume},"
-            f"afade=t=out:st={fade_start:.2f}:d=1.2[bg_music]"
+            f"afade=t=out:st={fade_start:.2f}:d=1.2[bg_raw]"
         )
+        # Duck the music whenever the voice speaks, so the music never covers the words
+        filter_chains.append("[bg_raw][voice_key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[bg_music]")
         audio_inputs.append("[bg_music]")
     if has_sfx:
         filter_chains.append(
@@ -384,66 +410,51 @@ def render_short_video(
             t = f / float(fps)
             canvas = bg_ring[f % cycle_frames].copy()
 
-            # A. Top Hashtag Pill ('#audiodeals' / '#techdeals') — slides down t=0.45s..0.88s
-            if t >= 0.45:
-                u_hash = (t - 0.45) / 0.43
-                p_hash = _ease_out_cubic(u_hash)
-                hy = int(-110 + (145 - (-110)) * p_hash)
-                _paste_with_opacity(canvas, hashtag_sprite, hw_x, hy, min(1.0, u_hash * 2.0))
+            # A. Top category tag: on screen from the first frame
+            _paste_with_opacity(canvas, hashtag_sprite, hw_x, 145, 1.0)
 
-            # B. Floating 3D Product Cutout — drops in from top (t=0.22s..0.82s), hovers, and switches pose every 3.4s
-            if t >= 0.22:
-                scene_idx = int(t // scene_duration)
-                scene_t = t - (scene_idx * scene_duration)
-                pose = floating_poses[scene_idx % len(floating_poses)]
-                pw, ph = pose.size
+            # B. Product: on screen from the first frame (a short settle, no empty opening), a new pose every
+            #    3.4 s with a slow push-in, and no new pose in the final stretch
+            scene_idx = min(int(t // scene_duration), max_scene_idx)
+            scene_t = t - (scene_idx * scene_duration)
+            pose = floating_poses[scene_idx % len(floating_poses)]
+            if scene_idx == 0:
+                p_prod = _ease_out_cubic(t / 0.35)
+                base_cy = PRODUCT_CENTER_Y + 40.0 * (1.0 - p_prod)
+                prod_opacity = 1.0
+            else:
+                p_prod = _ease_out_cubic(scene_t / 0.40)
+                base_cy = PRODUCT_CENTER_Y - 90.0 * (1.0 - p_prod)
+                prod_opacity = min(1.0, 0.25 + scene_t / 0.30)
+            scene_len = (transition_times[scene_idx] if scene_idx < len(transition_times) else duration) - (
+                scene_idx * scene_duration)
+            push = 1.0 + 0.06 * min(1.0, scene_t / max(0.5, scene_len))
+            if push > 1.001:
+                pose = pose.resize((int(pose.width * push), int(pose.height * push)), Image.Resampling.BILINEAR)
+            pw, ph = pose.size
+            hover_y = math.sin(t * 2.8) * 10.0
+            hover_x = math.cos(t * 1.8) * 6.0
+            px = int((width - pw) // 2 + hover_x)
+            py = int(base_cy - (ph // 2) + hover_y)
+            _paste_with_opacity(canvas, pose, px, py, prod_opacity)
 
-                if scene_idx == 0:
-                    u_prod = (t - 0.22) / 0.60
-                    p_prod = _ease_out_cubic(u_prod)
-                    base_cy = -360.0 + (615.0 - (-360.0)) * p_prod
-                    prod_opacity = min(1.0, u_prod * 1.8)
-                else:
-                    # Subsequent pose transition: snappy slide-in from top-right over 0.40s
-                    u_prod = scene_t / 0.40
-                    p_prod = _ease_out_cubic(u_prod)
-                    base_cy = 480.0 + (615.0 - 480.0) * p_prod
-                    prod_opacity = min(1.0, u_prod * 2.2)
+            # Feature tag above the product on scenes 2+ (between the category tag and the product)
+            if scene_idx >= 1 and scene_t >= 0.18:
+                spec_sp = spec_sprites[(scene_idx - 1) % len(spec_sprites)]
+                u_spec = (scene_t - 0.18) / 0.35
+                sx = (width - spec_sp.width) // 2
+                sy = int(262 + 10 * _ease_out_cubic(u_spec))
+                _paste_with_opacity(canvas, spec_sp, sx, sy, min(1.0, u_spec * 2.0))
 
-                # Continuous 3D floating bobbing motion
-                hover_y = math.sin(t * 2.8) * 14.0
-                hover_x = math.cos(t * 1.8) * 7.0
-                px = int((width - pw) // 2 + hover_x)
-                py = int(base_cy - (ph // 2) + hover_y)
-                _paste_with_opacity(canvas, pose, px, py, prod_opacity)
+            # C. Name, discount and price: on screen from the first frame
+            canvas.paste(line1_sprite, (0, 1000), line1_sprite)
+            canvas.paste(line2_sprite, (0, 1090), line2_sprite)
+            canvas.paste(line3_sprite, (0, 1178), line3_sprite)
 
-                # Floating Spec Callout Badge on Scenes 1, 2, 3+
-                if scene_idx >= 1 and scene_t >= 0.18:
-                    spec_sp = spec_sprites[(scene_idx - 1) % len(spec_sprites)]
-                    u_spec = (scene_t - 0.18) / 0.35
-                    p_spec = _ease_out_cubic(u_spec)
-                    sx = (width - spec_sp.width) // 2
-                    sy = int(265 + (295 - 265) * p_spec)
-                    _paste_with_opacity(canvas, spec_sp, sx, sy, min(1.0, u_spec * 2.0))
-
-            # C. Masked Split-Line Poster Typography Reveal (Y=990..1270)
-            # Line 1: Product Name ('ONEPLUS BULLETS Z3') — t=0.55s..0.90s
-            if t >= 0.55:
-                _paste_masked_reveal(canvas, line1_sprite, 0, 990, (t - 0.55) / 0.35)
-
-            # Line 2: Sale / Discount Headline ('MEGA DROP • 22% OFF') — t=0.70s..1.05s
-            if t >= 0.70:
-                _paste_masked_reveal(canvas, line2_sprite, 0, 1082, (t - 0.70) / 0.35)
-
-            # Line 3: Price Subheadline ('ONLY RS. 1,799 • MRP RS. 2,299') — t=1.15s..1.58s
-            if t >= 1.15:
-                _paste_masked_reveal(canvas, line3_sprite, 0, 1178, (t - 1.15) / 0.43)
-
-            # D. Bottom Conversion CTA Badge ('SHOP AT DEALCIRCUIT.IN • LINK IN CHANNEL BIO') — t=1.35s..1.75s
-            if t >= 1.35:
-                u_cta = (t - 1.35) / 0.40
-                p_cta = _ease_out_cubic(u_cta)
-                cy_cta = int(1560 - 40 * p_cta)
+            # D. Link badge fades in once the price has been seen
+            if t >= 0.8:
+                u_cta = (t - 0.8) / 0.40
+                cy_cta = int(1500 - 24 * _ease_out_cubic(u_cta))
                 _paste_with_opacity(canvas, cta_sprite, 0, cy_cta, min(1.0, u_cta * 1.8))
 
             proc.stdin.write(canvas.tobytes())

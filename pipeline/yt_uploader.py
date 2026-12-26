@@ -33,6 +33,39 @@ def music_credit_for(music_path: Optional[Union[str, Path]]) -> str:
     return MUSIC_CREDITS.get(Path(str(music_path)).name, "")
 
 
+
+def _brand_and_type(title: str):
+    from pipeline.deal_checks import display_name, product_type
+    brand = re.sub(r"[^a-z0-9]", "", display_name(title, max_chars=30).split(" ")[0].lower())
+    kind = re.sub(r"[^a-z0-9]", "", product_type(title).lower())
+    return (brand if len(brand) >= 2 else ""), kind
+
+
+def shorts_hashtags(title: str) -> str:
+    """Hashtags for the description: the two the channel always uses, then product type, brand and the India finds tag.
+
+    YouTube shows the first three above the title, so the broad deal tags come first.
+    """
+    brand, kind = _brand_and_type(title)
+    tags = ["#Shorts", "#amazondeals", "#techdeals"]
+    if kind:
+        tags.append("#" + kind)
+    if brand and brand != kind:
+        tags.append("#" + brand)
+    tags.append("#amazonfindsindia")
+    return " ".join(tags)
+
+
+def _product_tags(title: str) -> list:
+    brand, kind = _brand_and_type(title)
+    out = []
+    if kind:
+        out += [kind, f"{kind} deal", f"best {kind} under budget"]
+    if brand:
+        out += [brand, f"{brand} deal"]
+    return out
+
+
 def format_youtube_metadata(
     title: str,
     deal_price: str,
@@ -44,35 +77,19 @@ def format_youtube_metadata(
     price_verified: bool = True,
 ) -> Dict[str, Any]:
     """Generates high-CTR title, structured description with primary link at line 1, pinned comment, and SEO tags."""
-    clean_title = title.split("|")[0].split("(")[0].strip(" -:,|")
-    words = clean_title.split()
-    dangling = {"to", "for", "with", "and", "or", "in", "on", "of", "by", "from", "at", "a", "an", "the", "in-ear"}
-    while len(words) > 3 and (len(" ".join(words)) > 48 or words[-1].lower().strip(" -:,|") in dangling):
-        words.pop()
-    clean_title = " ".join(words).strip(" -:,|")
-
+    # Price and product first, so the feed (which cuts titles short) still shows what it is and what it costs
+    from pipeline.deal_checks import display_name
+    clean_title = display_name(title, max_chars=48)
     clean_aff_url = get_clean_affiliate_url(affiliate_url) if affiliate_url else ""
 
-    disc_clean = (discount or "").strip()
+    disc_clean = (discount or "").strip().upper()
     if disc_clean and "%" in disc_clean:
-        disc_tag = f"[{disc_clean.upper() if 'OFF' in disc_clean.upper() else disc_clean.upper() + ' OFF'}] "
+        tail = f" | {disc_clean if 'OFF' in disc_clean else disc_clean + ' OFF'} #Shorts"
     else:
-        disc_tag = "🔥 [FLASH DEAL] "
-
-    suffix = f" Drop! ⚡ Only {deal_price} #Shorts"
-    yt_title = f"{disc_tag}{clean_title}{suffix}"
+        tail = " | Today's Deal #Shorts"
+    yt_title = f"{deal_price} {clean_title}{tail}"
     if len(yt_title) > 98:
-        max_title_len = max(15, 98 - len(disc_tag) - len(suffix) - 2)
-        trimmed_words = []
-        for w in clean_title.split():
-            if len(" ".join(trimmed_words + [w])) <= max_title_len:
-                trimmed_words.append(w)
-            else:
-                break
-        while len(trimmed_words) > 2 and trimmed_words[-1].lower() in dangling:
-            trimmed_words.pop()
-        clean_title = " ".join(trimmed_words) if trimmed_words else clean_title[:max_title_len].rstrip()
-        yt_title = f"{disc_tag}{clean_title}{suffix}"
+        yt_title = f"{deal_price} {display_name(title, max_chars=26)}{tail}"
 
     tg_link = os.getenv("TELEGRAM_CHANNEL_LINK", "https://t.me/DealCircuitDaily")
     wa_link = os.getenv("WHATSAPP_CHANNEL_LINK", "")
@@ -111,7 +128,7 @@ def format_youtube_metadata(
         "This video contains affiliate links. When you purchase through links in this description, I earn an affiliate commission at zero additional cost to you.",
         "",
     ] + ([music_credit, ""] if music_credit else []) + [
-        "#Shorts #TechShorts #AmazonFinds #AmazonDeals #TechGadgets #Gadgets2026 #DealCircuit",
+        shorts_hashtags(title),
     ])
 
     link_label = f"DIRECT DEAL LINK ({discount})" if disc_clean and "%" in disc_clean else "DIRECT DEAL LINK"
@@ -137,7 +154,9 @@ def format_youtube_metadata(
         "viral gadgets",
         "deals of the day",
         "amazon affiliate",
-    ]
+        "amazon deals india",
+        "amazon finds india",
+    ] + _product_tags(title)
 
     # YouTube Data API prohibits < and > in title and description
     clean_desc = re.sub(r"[<>]", "", "\n".join(desc_lines))

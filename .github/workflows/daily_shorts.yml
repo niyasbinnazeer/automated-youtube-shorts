@@ -46,6 +46,27 @@ jobs:
           pip install -r requirements.txt
           pip install "rembg>=2.0.50" "onnxruntime>=1.16.0"
 
+      - name: Set up Node 22 (Remotion renderer)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Install the Remotion renderer
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+
+      - name: Cache Remotion's headless Chrome
+        uses: actions/cache@v4
+        with:
+          path: remotion/node_modules/.remotion
+          key: remotion-chrome-${{ hashFiles('remotion/package-lock.json') }}
+
+      - name: Download Remotion's headless Chrome (skipped when cached)
+        working-directory: remotion
+        run: npx remotion browser ensure
+
       - name: Restore & Verify YouTube OAuth Credentials
         run: |
           if [ -n "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" ]; then
@@ -88,7 +109,7 @@ jobs:
         run: |
           git config --global user.name "Autonomous Shorts Bot"
           git config --global user.email "bot@dealcircuit.daily"
-          git add data/history.json data/tagging_tracker.csv data/tagging_tracker.md web/data/deals.json web/sitemap.xml
+          git add data/history.json data/voice_rotation.json data/tagging_tracker.csv data/tagging_tracker.md web/data/deals.json web/sitemap.xml
           git commit -m "Auto-update deal history & tracker" || echo "No changes to commit"
           for i in 1 2 3; do
             git pull --rebase -X ours origin main && git push origin main && break
