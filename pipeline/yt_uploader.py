@@ -260,6 +260,7 @@ def upload_short_to_youtube(
     privacy_status: str = "unlisted",
     pinned_comment: str = "",
     dry_run: bool = False,
+    synthetic: bool = False,
 ) -> Optional[str]:
     """Uploads video to YouTube using official YouTube Data API v3.
 
@@ -303,6 +304,9 @@ def upload_short_to_youtube(
             "selfDeclaredMadeForKids": False,
         },
     }
+    if synthetic:
+        # YouTube's "altered or synthetic content" setting: required for a realistic AI-generated person
+        body["status"]["containsSyntheticMedia"] = True
 
     media = MediaFileUpload(str(path), chunksize=-1, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)

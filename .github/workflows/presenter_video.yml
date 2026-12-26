@@ -1,0 +1,97 @@
+name: Presenter Video (every 2 days, Telegram approval)
+
+# Every second day the AI presenter video for one deal is made on Modal and sent to Niyas's Telegram.
+# It goes to YouTube only after the Approve button is pressed there (Redo makes a new take, Skip drops it).
+on:
+  schedule:
+    - cron: '30 4 */2 * *'   # 10:00 AM IST on odd days of the month (GitHub may start it late)
+  push:  # test runs from the feature branch only: a hand-written deal, nothing posted
+    branches: [feat/presenter-video]
+    paths: ['pipeline/presenter/**', 'run_presenter.py', 'remotion/src/Presenter.tsx', '.github/workflows/presenter_video.yml']
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Amazon product URL (leave empty to find a deal)'
+        required: false
+        default: ''
+      no_upload:
+        description: 'Test run: Approve only prints the upload, nothing is posted'
+        type: boolean
+        default: false
+
+concurrency: presenter-video
+
+jobs:
+  presenter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: System tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-montserrat
+
+      - name: Python packages
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install "rembg>=2.0.50" "onnxruntime>=1.16.0" "modal==1.7.1"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Remotion renderer and its Chrome
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund && npx remotion browser ensure
+
+      - name: Check the presenter secrets
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          TELEGRAM_REVIEW_CHAT_ID: ${{ secrets.TELEGRAM_REVIEW_CHAT_ID }}
+        run: |
+          test -n "$MODAL_TOKEN_ID" && test -n "$MODAL_TOKEN_SECRET" || { echo "::error::Add MODAL_TOKEN_ID and MODAL_TOKEN_SECRET to the repo secrets"; exit 1; }
+          test -n "$TELEGRAM_REVIEW_CHAT_ID" || { echo "::error::Add TELEGRAM_REVIEW_CHAT_ID (your private chat ID) to the repo secrets"; exit 1; }
+
+      - name: Restore YouTube credentials
+        run: |
+          if [ -n "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" ]; then echo "${{ secrets.YOUTUBE_CLIENT_SECRETS }}" > client_secrets.json; fi
+          if [ -n "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" ]; then echo "${{ secrets.YOUTUBE_TOKEN_BASE64 }}" | base64 -d > token.pickle; fi
+
+      - name: Make, review and post
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG || 'dealcircuit08-21' }}
+          AMAZON_PROXY_URL: ${{ secrets.AMAZON_PROXY_URL }}
+          CREATORS_CREDENTIAL_ID: ${{ secrets.CREATORS_CREDENTIAL_ID }}
+          CREATORS_CREDENTIAL_SECRET: ${{ secrets.CREATORS_CREDENTIAL_SECRET }}
+          CREATORS_CREDENTIAL_VERSION: ${{ secrets.CREATORS_CREDENTIAL_VERSION }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@DealCircuitDaily' }}
+          TELEGRAM_REVIEW_CHAT_ID: ${{ secrets.TELEGRAM_REVIEW_CHAT_ID }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          URL: ${{ inputs.url }}
+          NO_UPLOAD: ${{ inputs.no_upload && '--no-upload' || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then python run_presenter.py --deal-json data/presenter_test/boat_airdopes_141.json --no-upload --redos 0 --hours 0.5
+          elif [ -n "$URL" ]; then python run_presenter.py --url "$URL" $NO_UPLOAD; else python run_presenter.py $NO_UPLOAD; fi
+
+      - name: Save the deal history
+        if: success() && github.event_name != 'push'
+        run: |
+          git config --global user.name "Autonomous Shorts Bot"
+          git config --global user.email "bot@dealcircuit.daily"
+          git add data/history.json || true
+          git commit -m "Presenter video: update deal history" || echo "No changes to commit"
+          for i in 1 2 3; do git pull --rebase -X ours origin main && git push origin main && break; sleep 3; done
