@@ -151,9 +151,64 @@ def _shot_holds_up(first_frame: bytes, clip: Path, length: float, work: Path) ->
 
 
 def _voice(lines: List[str], out_dir: Path) -> List[Dict[str, Any]]:
-    from pipeline.gemini_voice import make_voice_lines
-    return make_voice_lines([{"text": t, "say": t} for t in lines], out_dir, voice=VOICE,
-                            edge_voice="en-IN-NeerjaExpressiveNeural")
+    """Her lines, spoken in ONE text-to-speech request and then cut at the pauses, so every shot has the same voice.
+    (One request per line gave a different-sounding narrator per scene, and the daily free limit of the main voice
+    model ran out partway, so later lines came from another model.) Returns [{file, text, dur}] with line0.wav..."""
+    from pipeline import gemini_voice as gv
+    out_dir.mkdir(parents=True, exist_ok=True)
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    whole = out_dir / "whole_raw.wav"
+    raws: List[Path] = []
+    if key:
+        try:
+            gv._gemini_line("\n\n".join(lines), VOICE, whole, key)
+            raws = _split_at_pauses(whole, len(lines), out_dir, lines)
+        except Exception as error:
+            print(f"⚠️ One-take voice failed ({error}); using Microsoft's Indian English voice for every line.")
+    tempo = float(os.getenv("VOICE_TEMPO", "0.88"))
+    if not raws:
+        raws = [out_dir / f"raw{i}.wav" for i in range(len(lines))]
+        for text, raw in zip(lines, raws):
+            gv._edge_line(text, "en-IN-NeerjaExpressiveNeural", raw)
+        tempo = 1.0
+    result = []
+    for i, (text, raw) in enumerate(zip(lines, raws)):
+        dur = gv._tidy(raw, out_dir / f"line{i}.wav", tempo)
+        result.append({"file": f"line{i}.wav", "text": text, "dur": round(dur, 3)})
+    print("✓ Voice: one take,", [r["dur"] for r in result])
+    return result
+
+
+def _split_at_pauses(whole: Path, count: int, out_dir: Path, lines: Optional[List[str]] = None) -> List[Path]:
+    """Cuts one recording into `count` pieces at the pauses between lines: for each line break, the longest pause near
+    where the text says it should fall (by letter count). Raises if it can't find enough pauses."""
+    found = subprocess.run(["ffmpeg", "-v", "info", "-i", str(whole), "-af", "silencedetect=noise=-38dB:d=0.18",
+                            "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", found)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", found)]
+    total = _seconds(whole)
+    gaps = [(e - st, (st + e) / 2) for st, e in zip(starts, ends) if 0.3 < st and e < total - 0.3]
+    if len(gaps) < count - 1:
+        raise RuntimeError(f"found {len(gaps)} pauses for {count} lines")
+    weights = [max(1, len(t)) for t in (lines or [""] * count)]
+    expected = [total * sum(weights[:i + 1]) / sum(weights) for i in range(count - 1)]
+    cuts, last = [], 0.0
+    for when in expected:
+        options = [(length - 0.35 * abs(mid - when), mid) for length, mid in gaps if mid > last + 0.4 and mid not in cuts]
+        if not options:
+            raise RuntimeError("not enough pauses between lines")
+        last = max(options)[1]
+        cuts.append(last)
+    bounds = [0.0] + cuts + [total]
+    pieces = []
+    for i in range(count):
+        piece = out_dir / f"raw{i}.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(whole), "-ss", f"{bounds[i]:.3f}", "-to", f"{bounds[i + 1]:.3f}",
+                        str(piece)], check=True)
+        if _seconds(piece) < 0.4:
+            raise RuntimeError("a line came out empty")
+        pieces.append(piece)
+    return pieces
 
 
 def _seconds(path: Path) -> float:
