@@ -3,9 +3,10 @@
 Shots (the v6 sample Niyas approved on Dec 26, 2026):
   s1 talk    she holds the product and says the hook
   s2 insert  product close-up from the deal's own photo, first feature
-  s3 action  continues from s1: she lowers the product, turns it and sets it down; second feature in voice-over
+  s3 action  continues from s1 with a small, steady move of the product, checked by Gemini; if it fails the check,
+             a talking shot from s1 instead
   s4 insert  product close-up, today's price
-  s5 talk    starts from s3's last frame: "Today's price and the link are in the description. Would you buy this?"
+  s5 talk    starts from s1's frame: "Today's price and the link are in the description. Would you buy this?"
 
 GPU work runs on Modal (pipeline/presenter/modal_app.py), the edit in Remotion (remotion/src/Presenter.tsx).
 The presenter and her room come from assets/presenter/desk_base.png, so every video shows the same woman at the same desk.
@@ -31,18 +32,25 @@ REAL = ("Photorealistic vertical frame from a video shot on a modern phone, natu
         "real home, no beauty filter, no text, no added logos, no watermark.")
 KEEP_ROOM = ("Change nothing else in Picture 1: the same woman with the same face, hair and clothes, the same room, wall, window, "
              "desk and every object on it, the same light and the same camera angle. Do not add, remove or move any object.")
+GENTLE_ACTIONS = [
+    "She slowly brings the product a little closer to the camera and holds it steady, with a small smile",
+    "She tilts the product slightly toward the camera, holds it still and nods gently",
+]
 CALM_FACE = "Her face stays exactly the same person, with a calm, gentle smile and small, natural expressions."
 WAN_NEGATIVE = ("blurry, distorted hands, extra fingers, warped product, product changing shape or colour, different person, "
                 "face changing, laughing, wide open mouth, grimace, exaggerated expression, new room, text, watermark, cartoon")
 
 
-def _gemini_json(prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def _gemini_json(prompt: str, schema: Dict[str, Any], images: Optional[List[bytes]] = None,
+                 temperature: float = 0.6) -> Optional[Dict[str, Any]]:
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         return None
     model = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0.6}}
+    import base64
+    parts = [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in (images or [])]
+    body = {"contents": [{"parts": parts + [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": temperature}}
     request = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps(body).encode(), headers={"x-goog-api-key": key, "Content-Type": "application/json"})
@@ -53,7 +61,7 @@ def _gemini_json(prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]
             return json.loads("".join(p.get("text", "") for p in reply["candidates"][0]["content"]["parts"]))
         except Exception as error:  # quota, outage or a bad reply: try again, then give up
             if wait is None:
-                print(f"⚠️ Gemini screenplay failed: {error}")
+                print(f"⚠️ Gemini failed: {error}")
                 return None
             time.sleep(wait)
 
@@ -93,10 +101,9 @@ Variation number {take}: if above 0, choose a different hook and action from the
             or any(n not in allowed for n in re.findall(r"\d+(?:\.\d+)?", hook))):
         hook = f"Here's a closer look at the {short_name}, and why it's worth it."
     hold = str(ai.get("hold", "")).strip() or "holding the product"
-    action = str(ai.get("action", "")).strip()
-    if not action or re.search(r"\b(open|opens|opening|takes? out|pulls? out|removes?|inserts?|slips?|puts? (it|them|one|the)|"
-                               r"plugs?|wears?|ear)\b", action, re.I):
-        action = "She slowly lowers the product, turns it toward the camera and sets it down on the desk in front of her"
+    # The product shot keeps to small, steady moves: big turns make the video model invent the product's other sides
+    # (Dec 26 test: a black earbuds case became a box with a gold clasp).
+    action = GENTLE_ACTIONS[take % len(GENTLE_ACTIONS)]
     after = str(ai.get("after", "")).strip()
     if not after or re.search(r"\b(in (both|her) ears?|wearing|open)\b", after, re.I):
         after = "the product resting on the desk in front of her"
@@ -113,6 +120,34 @@ Variation number {take}: if above 0, choose a different hook and action from the
         "price_text": price_text,
         "price_line": f"It's {plan['lines'][0]['say'].split('Now just ')[-1].rstrip('.')} on Amazon right now.",
     }
+
+
+def _frame_jpg(video: Path, t: float, out: Path) -> bytes:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, t):.2f}", "-i", str(video), "-frames:v", "1",
+                    "-vf", "scale=480:-2", "-q:v", "4", str(out)], check=True)
+    return out.read_bytes()
+
+
+def _shot_holds_up(first_frame: bytes, clip: Path, length: float, work: Path) -> bool:
+    """Gemini compares the product shot with its first frame: same woman, same product, same room, natural face.
+    Any doubt (or no answer) means the shot is not used."""
+    from PIL import Image
+    import io
+    ref = work / "qa_ref.jpg"
+    Image.open(io.BytesIO(first_frame)).convert("RGB").resize((480, 854)).save(ref, quality=85)
+    frames = [ref.read_bytes()] + [_frame_jpg(clip, length * f, work / f"qa_{i}.jpg") for i, f in enumerate((0.35, 0.7, 0.98))]
+    verdict = _gemini_json(
+        "Picture 1 is the first frame of a short phone video. Pictures 2 to 4 are later frames of it. Answer strictly: "
+        "is it clearly the same woman with the same face in every frame; is the product in her hand exactly the same object "
+        "(same shape, size and colour, nothing added like clasps, straps or a lid opening) in every frame; is the room the "
+        "same; and does her face look natural (no grimace, no exaggerated mouth, no distortion)? Any doubt means false.",
+        {"type": "OBJECT", "properties": {"same_woman": {"type": "BOOLEAN"}, "same_product": {"type": "BOOLEAN"},
+                                          "same_room": {"type": "BOOLEAN"}, "natural_face": {"type": "BOOLEAN"},
+                                          "problem": {"type": "STRING"}},
+         "required": ["same_woman", "same_product", "same_room", "natural_face", "problem"]},
+        images=frames, temperature=0.1)
+    print("🔎 Product shot check:", verdict)
+    return bool(verdict) and all(verdict.get(k) for k in ("same_woman", "same_product", "same_room", "natural_face"))
 
 
 def _voice(lines: List[str], out_dir: Path) -> List[Dict[str, Any]]:
@@ -167,7 +202,8 @@ def make_video(deal: Dict[str, Any], images: List[Path], work: Path, output: Pat
             "prompt": ("Picture 1 is a frame from the same video: keep exactly the same woman, face, hair, clothes, room, "
                        "desk, window light and camera angle. Picture 2 is the product: keep its exact shape, colour, "
                        f"finish and logo at true real-life size. New frame: she is {play['hold']}, showing the product "
-                       f"to the camera, relaxed smile. Do not add, remove or move anything else in the room. {REAL}")}]).get("s1")
+                       f"to the camera, relaxed smile. The product appears only once, in her hand: no extra pieces or copies on the "
+                       f"desk. Do not add, remove or move anything else in the room. {REAL}")}]).get("s1")
         if not s1:
             raise RuntimeError("Modal did not make the first frame")
         (work / "s1.png").write_bytes(s1)
@@ -182,27 +218,34 @@ def make_video(deal: Dict[str, Any], images: List[Path], work: Path, output: Pat
                                           f"The product keeps exactly its shape and colour. {CALM_FACE} Photorealistic phone video."),
                                "negative_prompt": WAN_NEGATIVE}])
         clips = {}
+        s3_ok = False
         for sid, data, note in wan:
-            if not data:
-                raise RuntimeError(f"Modal could not make shot {sid}: {note[:300]}")
-            (work / "s3.mp4").write_bytes(data)
-            clips["s3"] = work / "s3.mp4"
-        s3_len = round(min(s3_len, _seconds(clips["s3"])), 2)
-        # Her last shot starts from the frame where the product shot is cut, so the two join without a jump.
-        s5_frame = work / "s5.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, s3_len - 0.08):.2f}", "-i", str(clips["s3"]),
-                        "-frames:v", "1", str(s5_frame)], check=True)
+            if data:
+                (work / "s3.mp4").write_bytes(data)
+                clips["s3"] = work / "s3.mp4"
+                s3_len = round(min(s3_len, _seconds(clips["s3"])), 2)
+                s3_ok = _shot_holds_up(s1, clips["s3"], s3_len, work)
+            else:
+                print(f"⚠️ Product shot failed on Modal: {note[:300]}")
+        # Her other talking shots all start from the first frame, so she, the room and the product never drift.
+        talking = [{"id": "s5", "picture": s1, "voice": vfile[4].read_bytes(), "seconds": vlen[4],
+                    "prompt": "She talks to the camera, holding the product still beside her face, small natural nods, "
+                              "subtle relaxed mouth movement, gentle expressions, no exaggerated faces."}]
+        if not s3_ok:
+            print("↩️ The product shot did not hold up, so shot 3 is a talking shot from the first frame instead.")
+            talking.append({"id": "s3", "picture": s1, "voice": vfile[2].read_bytes(), "seconds": vlen[2],
+                            "prompt": "She talks to the camera, holding the product still beside her face, small natural "
+                                      "head movements, subtle relaxed mouth movement, gentle expressions, no exaggerated faces."})
         print("🎥 Closing shot on Modal...")
-        talk_s5 = talk.spawn([
-            {"id": "s5", "picture": s5_frame.read_bytes(), "voice": vfile[4].read_bytes(), "seconds": vlen[4],
-             "prompt": "She talks to the camera with a relaxed smile, small natural nods, subtle relaxed mouth movement, "
-                       "gentle expressions, no exaggerated faces, the product stays where it is."}])
-        for call in (talk_s1, talk_s5):
+        talk_rest = talk.spawn(talking)
+        for call in (talk_s1, talk_rest):
             for sid, data, note in call.get():
                 if not data:
                     raise RuntimeError(f"Modal could not make shot {sid}: {note[:300]}")
                 (work / f"{sid}.mp4").write_bytes(data)
                 clips[sid] = work / f"{sid}.mp4"
+        if not s3_ok:
+            s3_len = round(min(vlen[2] + 0.3, _seconds(clips["s3"])), 2)
 
     card1 = play["card1"]
     segs = [
