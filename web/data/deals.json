@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-27T14:59:01.977023",
+  "updated_at": "2026-12-27T17:07:46.250082",
   "stats": {
-    "total_deals": 159,
-    "active_deals": 1,
+    "total_deals": 160,
+    "active_deals": 2,
     "expired_deals": 158,
-    "avg_discount": "67%",
+    "avg_discount": "78%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0HL3Y2J5Y",
+      "title": "Bloom With Grace Printed Cotton Canvas Tote",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹99",
+      "deal_price_num": 99,
+      "original_price": "₹990",
+      "discount": "90% OFF",
+      "discount_num": 90,
+      "image": "https://m.media-amazon.com/images/I/61UhEmm0F9L.jpg",
+      "url": "https://amazon.in/dp/B0HL3Y2J5Y?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-27T17:07:43.970229",
+      "verified_at": "2026-12-27T17:07:46.250082"
+    },
+    {
       "asin": "B0CZPJRDQN",
       "title": "ADISA Women's Crossbody Sling Bag",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-27T10:43:27.408943"
+      "posted_at": "2026-12-27T10:43:27.408943",
+      "verified_at": "2026-12-27T17:07:46.250082"
     },
     {
       "asin": "FK_ACCHCYDFUSZB8FYG",
@@ -3246,7 +3272,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T14:59:01.976750",
+      "posted_at": "2026-12-27T17:07:46.083918",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3272,7 +3298,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T14:59:01.976759",
+      "posted_at": "2026-12-27T17:07:46.083931",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3298,7 +3324,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T14:59:01.976764",
+      "posted_at": "2026-12-27T17:07:46.083939",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
