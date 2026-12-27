@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-27T10:40:21.367280",
+  "updated_at": "2026-12-27T10:43:29.644980",
   "stats": {
-    "total_deals": 158,
-    "active_deals": 0,
+    "total_deals": 159,
+    "active_deals": 1,
     "expired_deals": 158,
-    "avg_discount": "54%",
+    "avg_discount": "67%",
     "coupons_active": 4
   },
   "coupons": [
@@ -58,6 +58,31 @@
     }
   ],
   "deals": [
+    {
+      "asin": "B0CZPJRDQN",
+      "title": "ADISA Women's Crossbody Sling Bag",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹499",
+      "deal_price_num": 499,
+      "original_price": "₹1,510",
+      "discount": "67% OFF",
+      "discount_num": 67,
+      "image": "https://m.media-amazon.com/images/I/71I4Yx1anzL.jpg",
+      "url": "https://amazon.in/dp/B0CZPJRDQN?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-27T10:43:27.408943",
+      "verified_at": "2026-12-27T10:43:29.644980"
+    },
     {
       "asin": "FK_ACCHCYDFUSZB8FYG",
       "title": "PTron Bassbuds Rogue w/ 40ms Game Mode, 50Hrs Playtime, Pristine Sound, AI-ENC Calls Bluetooth Gaming",
@@ -3222,7 +3247,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T10:40:21.366992",
+      "posted_at": "2026-12-27T10:43:29.495349",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3248,7 +3273,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T10:40:21.367001",
+      "posted_at": "2026-12-27T10:43:29.495364",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3274,7 +3299,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T10:40:21.367005",
+      "posted_at": "2026-12-27T10:43:29.495372",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
