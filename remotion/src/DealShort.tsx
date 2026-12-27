@@ -214,13 +214,29 @@ const Background: React.FC = () => {
 // One product layer for the whole video, gliding between scene positions
 const Product: React.FC<{ src: string; t: Timeline; hasMrp: boolean }> = ({ src, t, hasMrp }) => {
   const f = useCurrentFrame();
-  const feat = t.feat ?? t.price;
-  const keys = [0, feat - 4, feat + 8, t.price - 4, t.price + 8, t.cta - 4, t.cta + 8];
-  const featY = t.feat === null ? 610 : 470;
-  const featS = t.feat === null ? 660 : 440;
-  const y = interpolate(f, keys, [610, 610, featY, featY, 520, 520, 560], { ...clamp, easing: soft });
-  const size = interpolate(f, keys, [660, 660, featS, featS, 520, 520, 560], { ...clamp, easing: soft });
-  const xs = interpolate(f, keys, [0, 0, 0, 0, hasMrp ? -110 : 0, hasMrp ? -110 : 0, 0], { ...clamp, easing: soft });
+  const priceX = hasMrp ? -110 : 0;
+  // Keyframes for the scenes this Short has (a Short without features goes straight from the hook to the price)
+  const stops: { at: number; y: number; size: number; x: number }[] = [{ at: 0, y: 610, size: 660, x: 0 }];
+  if (t.feat !== null) stops.push({ at: t.feat, y: 470, size: 440, x: 0 });
+  stops.push({ at: t.price, y: 520, size: 520, x: priceX });
+  stops.push({ at: t.cta, y: 560, size: 560, x: 0 });
+  const keys: number[] = [0];
+  const ys: number[] = [stops[0].y];
+  const sizes: number[] = [stops[0].size];
+  const xsv: number[] = [stops[0].x];
+  for (let i = 1; i < stops.length; i++) {
+    const prev = stops[i - 1];
+    const cur = stops[i];
+    const a = Math.max(keys[keys.length - 1] + 1, cur.at - 4);
+    const b = a + 12;
+    keys.push(a, b);
+    ys.push(prev.y, cur.y);
+    sizes.push(prev.size, cur.size);
+    xsv.push(prev.x, cur.x);
+  }
+  const y = interpolate(f, keys, ys, { ...clamp, easing: soft });
+  const size = interpolate(f, keys, sizes, { ...clamp, easing: soft });
+  const xs = interpolate(f, keys, xsv, { ...clamp, easing: soft });
   const url = staticFile(src);
   return (
     <Interactive.Div
