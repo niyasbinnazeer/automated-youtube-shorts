@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-27T18:40:35.643508",
+  "updated_at": "2026-12-27T21:26:44.011098",
   "stats": {
-    "total_deals": 160,
+    "total_deals": 161,
     "active_deals": 2,
-    "expired_deals": 158,
+    "expired_deals": 159,
     "avg_discount": "78%",
     "coupons_active": 4
   },
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-27T17:07:43.970229"
+      "posted_at": "2026-12-27T17:07:43.970229",
+      "verified_at": "2026-12-27T21:26:44.011098"
     },
     {
       "asin": "B0CZPJRDQN",
@@ -104,7 +105,34 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-27T10:43:27.408943"
+      "posted_at": "2026-12-27T10:43:27.408943",
+      "verified_at": "2026-12-27T21:26:44.011098"
+    },
+    {
+      "asin": "FK_PWBGXNFK7CZGDHYH",
+      "title": "WINgFI 20000 mAh 22.5 W Compact Power Bank",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹978",
+      "deal_price_num": 978,
+      "original_price": "₹4,499",
+      "discount": "78% OFF",
+      "discount_num": 78,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/f/k/z/200000-200000-200000-wingfi-original-imahp54gzwewrdck.jpeg?q=85",
+      "url": "https://fktr.in/CWwg7c7",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-27T21:26:37.665750",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-27T21:26:44.011098"
     },
     {
       "asin": "FK_ACCHCYDFUSZB8FYG",
@@ -3270,7 +3298,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T18:40:35.643041",
+      "posted_at": "2026-12-27T21:26:43.900833",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3296,7 +3324,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T18:40:35.643054",
+      "posted_at": "2026-12-27T21:26:43.900843",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3322,7 +3350,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T18:40:35.643065",
+      "posted_at": "2026-12-27T21:26:43.900850",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },

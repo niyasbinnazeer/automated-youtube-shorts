@@ -1978,5 +1978,32 @@
     "price": "₹99",
     "discount": "90% OFF",
     "image": "https://m.media-amazon.com/images/I/61UhEmm0F9L.jpg"
+  },
+  "FK_PWBGXNFK7CZGDHYH": {
+    "asin": "FK_PWBGXNFK7CZGDHYH",
+    "title": "WINgFI 20000 mAh 22.5 W Compact Power Bank",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Accessories",
+    "deal_price": "₹978",
+    "deal_price_num": 978,
+    "original_price": "₹4,499",
+    "discount": "78% OFF",
+    "discount_num": 78,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/f/k/z/200000-200000-200000-wingfi-original-imahp54gzwewrdck.jpeg?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/power-bank/f/k/z/200000-200000-200000-wingfi-original-imahp54gzwewrdck.jpeg?q=85",
+    "url": "https://fktr.in/CWwg7c7",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 78% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2026-12-27T21:26:37.665740",
+    "timestamp": "2026-12-27T21:26:37.665750",
+    "price": "₹978"
   }
 }
