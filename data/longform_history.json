@@ -422,6 +422,17 @@
       "video_path": "",
       "published_at": "2026-12-27T18:25:57.345890",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_07",
+      "theme": "Gaming Mice, Pads & Low-Latency Gear",
+      "max_price": 999,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-28T23:18:39.519549",
+      "skipped": true
     }
   ]
 }
