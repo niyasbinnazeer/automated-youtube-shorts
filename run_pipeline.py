@@ -112,7 +112,8 @@ def execute_deal_pipeline(
             raise ValueError(f"No valid images available for {title}.")
 
 
-    # Remotion motion graphics renderer (default). Falls back to the classic renderer if anything goes wrong.
+    # Remotion motion graphics renderer (default). The classic renderer is used only with --renderer classic,
+    # or as a fallback when ALLOW_CLASSIC_FALLBACK=1.
     renderer = (renderer or os.getenv("RENDERER", "remotion")).strip().lower()
     rendered_video: Optional[Path] = None
     if renderer == "remotion":
@@ -123,7 +124,10 @@ def execute_deal_pipeline(
                 output_target=output_dir / f"{safe_slug}_short.mp4", temp_dir=temp_dir, safe_slug=safe_slug,
             )
         except Exception as e:
-            print(f"⚠️ Remotion render failed ({e}); using the classic renderer for this Short.")
+            # Don't post the old look by accident: stop this Short unless the fallback is switched on on purpose
+            if os.getenv("ALLOW_CLASSIC_FALLBACK", "").strip() != "1":
+                raise RuntimeError(f"Remotion render failed, so no Short was posted this run: {e}") from e
+            print(f"⚠️ Remotion render failed ({e}); ALLOW_CLASSIC_FALLBACK=1, so using the classic renderer.")
             rendered_video = None
 
     if rendered_video is None:

@@ -152,8 +152,10 @@ a hook with the price, up to 3 features, the price drop, then "link in bio", wit
   than its default. If Gemini can't voice the whole Short, it uses Microsoft's Indian English voice instead.
 - `pipeline/voice_rotation.py` switches between the female (Kore) and male (Puck) voice in random runs of
   1 to 3 Shorts; the state is kept in `data/voice_rotation.json`.
-- `pipeline/remotion_render.py` renders the video. If Remotion fails, the pipeline falls back to the classic renderer.
-  `python run_pipeline.py --renderer classic` forces the old look.
+- `pipeline/remotion_render.py` renders the video. If Remotion fails, that run posts nothing (set `ALLOW_CLASSIC_FALLBACK=1`
+  to fall back to the old look instead). `python run_pipeline.py --renderer classic` forces the old look.
+- `remotion/check.sh` renders frames for the cases in `remotion/test-props/` (no features, one feature without MRP, three
+  features, a long price); the Remotion check workflow runs it on every pull request that touches `remotion/`.
 
 Preview or tweak the design: `cd remotion && npm ci && npx remotion studio` (uses `src/sample-props.json`).
 Fonts in `remotion/public/fonts` are Inter Tight, Instrument Serif and JetBrains Mono (SIL Open Font License).
