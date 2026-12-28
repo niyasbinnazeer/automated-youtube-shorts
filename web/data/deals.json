@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:26:44.011098",
+  "updated_at": "2026-12-28T01:27:59.348065",
   "stats": {
     "total_deals": 161,
     "active_deals": 2,
@@ -81,7 +81,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-27T17:07:43.970229",
-      "verified_at": "2026-12-27T21:26:44.011098"
+      "verified_at": "2026-12-28T01:27:59.348065"
     },
     {
       "asin": "B0CZPJRDQN",
@@ -106,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-27T10:43:27.408943",
-      "verified_at": "2026-12-27T21:26:44.011098"
+      "verified_at": "2026-12-28T01:27:59.348065"
     },
     {
       "asin": "FK_PWBGXNFK7CZGDHYH",
@@ -3298,7 +3298,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T21:26:43.900833",
+      "posted_at": "2026-12-28T01:27:59.237841",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3324,7 +3324,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T21:26:43.900843",
+      "posted_at": "2026-12-28T01:27:59.237850",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3350,7 +3350,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-27T21:26:43.900850",
+      "posted_at": "2026-12-28T01:27:59.237857",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
