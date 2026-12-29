@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29T17:47:50.057800",
+  "updated_at": "2026-12-29T21:01:26.283857",
   "stats": {
     "total_deals": 164,
     "active_deals": 2,
     "expired_deals": 162,
-    "avg_discount": "72%",
+    "avg_discount": "66%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-29T02:33:17.553201",
-      "verified_at": "2026-12-29T17:47:50.057800"
+      "posted_at": "2026-12-29T02:33:17.553201"
     },
     {
       "asin": "B08Q4P5Q29",
@@ -105,58 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-28T08:35:24.111549",
-      "verified_at": "2026-12-29T17:47:50.057800"
-    },
-    {
-      "asin": "B0HL3Y2J5Y",
-      "title": "Bloom With Grace Printed Cotton Canvas Tote",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹99",
-      "deal_price_num": 99,
-      "original_price": "₹990",
-      "discount": "90% OFF",
-      "discount_num": 90,
-      "image": "https://m.media-amazon.com/images/I/61UhEmm0F9L.jpg",
-      "url": "https://amazon.in/dp/B0HL3Y2J5Y?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-27T17:07:43.970229",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
-    },
-    {
-      "asin": "B0CZPJRDQN",
-      "title": "ADISA Women's Crossbody Sling Bag",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹499",
-      "deal_price_num": 499,
-      "original_price": "₹1,510",
-      "discount": "67% OFF",
-      "discount_num": 67,
-      "image": "https://m.media-amazon.com/images/I/71I4Yx1anzL.jpg",
-      "url": "https://amazon.in/dp/B0CZPJRDQN?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-27T10:43:27.408943",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-28T08:35:24.111549"
     },
     {
       "asin": "FK_SMWHG9B9KWQGTJDB",
@@ -209,6 +157,56 @@
       "posted_at": "2026-12-27T21:26:37.665750",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-27T21:26:44.011098"
+    },
+    {
+      "asin": "B0HL3Y2J5Y",
+      "title": "Bloom With Grace Printed Cotton Canvas Tote",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹99",
+      "deal_price_num": 99,
+      "original_price": "₹990",
+      "discount": "90% OFF",
+      "discount_num": 90,
+      "image": "https://m.media-amazon.com/images/I/61UhEmm0F9L.jpg",
+      "url": "https://amazon.in/dp/B0HL3Y2J5Y?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-27T17:07:43.970229",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
+    },
+    {
+      "asin": "B0CZPJRDQN",
+      "title": "ADISA Women's Crossbody Sling Bag",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹499",
+      "deal_price_num": 499,
+      "original_price": "₹1,510",
+      "discount": "67% OFF",
+      "discount_num": 67,
+      "image": "https://m.media-amazon.com/images/I/71I4Yx1anzL.jpg",
+      "url": "https://amazon.in/dp/B0CZPJRDQN?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-27T10:43:27.408943",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCHCYDFUSZB8FYG",
@@ -3374,7 +3372,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-29T17:47:49.964307",
+      "posted_at": "2026-12-29T21:01:26.283330",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3400,7 +3398,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-29T17:47:49.964316",
+      "posted_at": "2026-12-29T21:01:26.283345",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3426,7 +3424,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-29T17:47:49.964320",
+      "posted_at": "2026-12-29T21:01:26.283353",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
