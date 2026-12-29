@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-29T02:33:19.867972",
+  "updated_at": "2026-12-29T10:00:43.408257",
   "stats": {
-    "total_deals": 163,
+    "total_deals": 164,
     "active_deals": 4,
-    "expired_deals": 159,
+    "expired_deals": 160,
     "avg_discount": "72%",
     "coupons_active": 4
   },
@@ -81,7 +81,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-29T02:33:17.553201",
-      "verified_at": "2026-12-29T02:33:19.867972"
+      "verified_at": "2026-12-29T10:00:43.408257"
     },
     {
       "asin": "B08Q4P5Q29",
@@ -106,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2026-12-28T08:35:24.111549",
-      "verified_at": "2026-12-29T02:33:19.867972"
+      "verified_at": "2026-12-29T10:00:43.408257"
     },
     {
       "asin": "B0HL3Y2J5Y",
@@ -131,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-27T17:07:43.970229",
-      "verified_at": "2026-12-29T02:33:19.867972"
+      "verified_at": "2026-12-29T10:00:43.408257"
     },
     {
       "asin": "B0CZPJRDQN",
@@ -156,7 +156,33 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-27T10:43:27.408943",
-      "verified_at": "2026-12-29T02:33:19.867972"
+      "verified_at": "2026-12-29T10:00:43.408257"
+    },
+    {
+      "asin": "FK_SMWHG9B9KWQGTJDB",
+      "title": "Ubon Glamour 2 Inch HD Display BT Calling BP Monitoring SW121 Smartwatch",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹799",
+      "deal_price_num": 799,
+      "original_price": "₹3,299",
+      "discount": "75% OFF",
+      "discount_num": 75,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/smartwatch/t/s/d/-original-imahquh4vmqe2npz.jpeg?q=85",
+      "url": "https://fktr.in/G9l0oBk",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-29T10:00:38.720459",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2026-12-29T10:00:43.408257"
     },
     {
       "asin": "FK_PWBGXNFK7CZGDHYH",
@@ -3348,7 +3374,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-29T02:33:19.735525",
+      "posted_at": "2026-12-29T10:00:43.249626",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3374,7 +3400,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-29T02:33:19.735535",
+      "posted_at": "2026-12-29T10:00:43.249639",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3400,7 +3426,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-29T02:33:19.735541",
+      "posted_at": "2026-12-29T10:00:43.249647",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
