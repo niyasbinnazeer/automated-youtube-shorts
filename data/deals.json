@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T23:36:52.111315",
+  "updated_at": "2026-12-29T02:33:19.867972",
   "stats": {
-    "total_deals": 162,
-    "active_deals": 3,
+    "total_deals": 163,
+    "active_deals": 4,
     "expired_deals": 159,
-    "avg_discount": "68%",
+    "avg_discount": "72%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0HSTXJRQV",
+      "title": "Red Tape Declan Walking Slip-On Shoes for Men",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹1,262",
+      "deal_price_num": 1262,
+      "original_price": "₹7,880",
+      "discount": "84% OFF",
+      "discount_num": 84,
+      "image": "https://m.media-amazon.com/images/I/61Al+miiqqL.jpg",
+      "url": "https://amazon.in/dp/B0HSTXJRQV?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-29T02:33:17.553201",
+      "verified_at": "2026-12-29T02:33:19.867972"
+    },
+    {
       "asin": "B08Q4P5Q29",
       "title": "Karein Classic Adult Diaper Pant M Size",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-28T08:35:24.111549"
+      "posted_at": "2026-12-28T08:35:24.111549",
+      "verified_at": "2026-12-29T02:33:19.867972"
     },
     {
       "asin": "B0HL3Y2J5Y",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-27T17:07:43.970229"
+      "posted_at": "2026-12-27T17:07:43.970229",
+      "verified_at": "2026-12-29T02:33:19.867972"
     },
     {
       "asin": "B0CZPJRDQN",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-27T10:43:27.408943"
+      "posted_at": "2026-12-27T10:43:27.408943",
+      "verified_at": "2026-12-29T02:33:19.867972"
     },
     {
       "asin": "FK_PWBGXNFK7CZGDHYH",
@@ -3320,7 +3348,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-28T23:36:52.110837",
+      "posted_at": "2026-12-29T02:33:19.735525",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3346,7 +3374,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-28T23:36:52.110853",
+      "posted_at": "2026-12-29T02:33:19.735535",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3372,7 +3400,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-28T23:36:52.110860",
+      "posted_at": "2026-12-29T02:33:19.735541",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
