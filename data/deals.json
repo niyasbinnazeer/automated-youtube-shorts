@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30T20:33:08.548932",
+  "updated_at": "2026-12-30T23:37:26.636630",
   "stats": {
-    "total_deals": 164,
-    "active_deals": 1,
+    "total_deals": 165,
+    "active_deals": 2,
     "expired_deals": 163,
-    "avg_discount": "84%",
+    "avg_discount": "75%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B09VTDMRY7",
+      "title": "FUR JADEN Anti Theft Number Lock Backpack",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹679",
+      "deal_price_num": 679,
+      "original_price": "₹1,990",
+      "discount": "66% OFF",
+      "discount_num": 66,
+      "image": "https://m.media-amazon.com/images/I/61egMfcDWlL.jpg",
+      "url": "https://amazon.in/dp/B09VTDMRY7?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2026-12-30T23:37:24.222344",
+      "verified_at": "2026-12-30T23:37:26.636630"
+    },
+    {
       "asin": "B0HSTXJRQV",
       "title": "Red Tape Declan Walking Slip-On Shoes for Men",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-29T02:33:17.553201"
+      "posted_at": "2026-12-29T02:33:17.553201",
+      "verified_at": "2026-12-30T23:37:26.636630"
     },
     {
       "asin": "FK_SMWHG9B9KWQGTJDB",
@@ -3373,7 +3399,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-30T20:33:08.548439",
+      "posted_at": "2026-12-30T23:37:26.320340",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3399,7 +3425,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-30T20:33:08.548455",
+      "posted_at": "2026-12-30T23:37:26.320350",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3425,7 +3451,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-30T20:33:08.548463",
+      "posted_at": "2026-12-30T23:37:26.320356",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
