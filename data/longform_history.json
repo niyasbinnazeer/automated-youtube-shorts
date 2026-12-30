@@ -444,6 +444,17 @@
       "video_path": "",
       "published_at": "2026-12-29T20:42:33.850048",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_09",
+      "theme": "Smart Home LED Lighting & Plugs",
+      "max_price": 599,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2026-12-30T20:10:29.431290",
+      "skipped": true
     }
   ]
 }
