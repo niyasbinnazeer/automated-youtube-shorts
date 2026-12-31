@@ -455,6 +455,32 @@
       "video_path": "",
       "published_at": "2026-12-30T20:10:29.431290",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_24",
+      "theme": "Multi-Plug Surge Protectors & Extension Boards",
+      "max_price": 599,
+      "asins": [
+        "B0HC7RSGHS",
+        "B0HC42T5X2",
+        "B0FPXNJJH9",
+        "B0DVPLB7X7",
+        "B0B7X2625M",
+        "B0DF5KLWPR",
+        "B0G4VVYL2K"
+      ],
+      "titles": [
+        "7 Universal Socket Outlet Extension Board 10A",
+        "Multi-Functional Power Strip with 6 Color-Coded Sockets",
+        "Anchor by Panasonic 2 Universal Socket Extension",
+        "4 Universal Socket 3 Switch Multi Plug",
+        "Wipro 4+4 Extension Board",
+        "Ant Esports PS400 Power Strips with 4",
+        "AMAANA Electrical Travel Wallmount 7 Socket Power"
+      ],
+      "video_id": "xIDVcFi_fSw",
+      "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
+      "published_at": "2026-12-31T20:33:42.777787"
     }
   ]
 }
