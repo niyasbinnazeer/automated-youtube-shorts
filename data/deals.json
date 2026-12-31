@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31T03:53:25.926821",
+  "updated_at": "2026-12-31T11:27:36.940376",
   "stats": {
     "total_deals": 166,
     "active_deals": 2,
     "expired_deals": 164,
-    "avg_discount": "60%",
+    "avg_discount": "48%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-31T03:53:23.523582",
-      "verified_at": "2026-12-31T03:53:25.926821"
+      "posted_at": "2026-12-31T03:53:23.523582"
     },
     {
       "asin": "B09VTDMRY7",
@@ -105,33 +104,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-30T23:37:24.222344",
-      "verified_at": "2026-12-31T03:53:25.926821"
-    },
-    {
-      "asin": "B0HSTXJRQV",
-      "title": "Red Tape Declan Walking Slip-On Shoes for Men",
-      "store": "Amazon India",
-      "category": "fashion",
-      "category_label": "Fashion & Apparel",
-      "deal_price": "₹1,262",
-      "deal_price_num": 1262,
-      "original_price": "₹7,880",
-      "discount": "84% OFF",
-      "discount_num": 84,
-      "image": "https://m.media-amazon.com/images/I/61Al+miiqqL.jpg",
-      "url": "https://amazon.in/dp/B0HSTXJRQV?tag=dealcircuit08-21",
-      "badge": "FLASH LOOT",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
-      "expired": true,
-      "posted_at": "2026-12-29T02:33:17.553201",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-30T23:37:24.222344"
     },
     {
       "asin": "FK_SMWHG9B9KWQGTJDB",
@@ -158,6 +131,31 @@
       "posted_at": "2026-12-29T10:00:38.720459",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-29T10:00:43.408257"
+    },
+    {
+      "asin": "B0HSTXJRQV",
+      "title": "Red Tape Declan Walking Slip-On Shoes for Men",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹1,262",
+      "deal_price_num": 1262,
+      "original_price": "₹7,880",
+      "discount": "84% OFF",
+      "discount_num": 84,
+      "image": "https://m.media-amazon.com/images/I/61Al+miiqqL.jpg",
+      "url": "https://amazon.in/dp/B0HSTXJRQV?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-29T02:33:17.553201",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B08Q4P5Q29",
@@ -3424,7 +3422,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T03:53:25.687213",
+      "posted_at": "2026-12-31T11:27:36.939950",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3450,7 +3448,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T03:53:25.687225",
+      "posted_at": "2026-12-31T11:27:36.939963",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3476,7 +3474,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T03:53:25.687233",
+      "posted_at": "2026-12-31T11:27:36.939970",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
