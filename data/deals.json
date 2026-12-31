@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T19:17:01.924934",
+  "updated_at": "2026-12-31T20:47:58.443265",
   "stats": {
     "total_deals": 168,
     "active_deals": 3,
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-31T19:16:59.730892",
-      "verified_at": "2026-12-31T19:17:01.924934"
+      "posted_at": "2026-12-31T19:16:59.730892"
     },
     {
       "asin": "B0DT446S1W",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-31T03:53:23.523582",
-      "verified_at": "2026-12-31T19:17:01.924934"
+      "posted_at": "2026-12-31T03:53:23.523582"
     },
     {
       "asin": "B09VTDMRY7",
@@ -114,7 +112,7 @@
       "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹579",
+      "deal_price": "₹679",
       "deal_price_num": 679,
       "original_price": "₹1,990",
       "discount": "66% OFF",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-30T23:37:24.222344",
-      "verified_at": "2026-12-31T19:17:01.924934"
+      "posted_at": "2026-12-30T23:37:24.222344"
     },
     {
       "asin": "AJ_PUMA_SMASHIC_WHITE",
@@ -3475,7 +3472,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T19:17:01.816954",
+      "posted_at": "2026-12-31T20:47:58.442799",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3501,7 +3498,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T19:17:01.816964",
+      "posted_at": "2026-12-31T20:47:58.442812",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3527,7 +3524,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T19:17:01.816969",
+      "posted_at": "2026-12-31T20:47:58.442820",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
