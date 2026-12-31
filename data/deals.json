@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30T23:37:26.636630",
+  "updated_at": "2026-12-31T03:53:25.926821",
   "stats": {
-    "total_deals": 165,
+    "total_deals": 166,
     "active_deals": 2,
-    "expired_deals": 163,
-    "avg_discount": "75%",
+    "expired_deals": 164,
+    "avg_discount": "60%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0DT446S1W",
+      "title": "YATWIN Silicone Back Case",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹312",
+      "deal_price_num": 312,
+      "original_price": "₹450",
+      "discount": "31% OFF",
+      "discount_num": 31,
+      "image": "https://m.media-amazon.com/images/I/51UXdnizeDL.jpg",
+      "url": "https://amazon.in/dp/B0DT446S1W?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2026-12-31T03:53:23.523582",
+      "verified_at": "2026-12-31T03:53:25.926821"
+    },
+    {
       "asin": "B09VTDMRY7",
       "title": "FUR JADEN Anti Theft Number Lock Backpack",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-30T23:37:24.222344",
-      "verified_at": "2026-12-30T23:37:26.636630"
+      "verified_at": "2026-12-31T03:53:25.926821"
     },
     {
       "asin": "B0HSTXJRQV",
@@ -104,9 +129,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
+      "expired": true,
       "posted_at": "2026-12-29T02:33:17.553201",
-      "verified_at": "2026-12-30T23:37:26.636630"
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHG9B9KWQGTJDB",
@@ -3399,7 +3424,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-30T23:37:26.320340",
+      "posted_at": "2026-12-31T03:53:25.687213",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3425,7 +3450,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-30T23:37:26.320350",
+      "posted_at": "2026-12-31T03:53:25.687225",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3451,7 +3476,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-30T23:37:26.320356",
+      "posted_at": "2026-12-31T03:53:25.687233",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
