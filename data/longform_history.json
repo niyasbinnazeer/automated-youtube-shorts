@@ -481,6 +481,17 @@
       "video_id": "xIDVcFi_fSw",
       "video_path": "/home/runner/work/automated-youtube-shorts/automated-youtube-shorts/output/longform_final.mp4",
       "published_at": "2026-12-31T20:33:42.777787"
+    },
+    {
+      "topic_id": "topic_25",
+      "theme": "Laptop Sleeves, Backpacks & Tech Carry Cases",
+      "max_price": 799,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2027-01-01T20:46:37.564684",
+      "skipped": true
     }
   ]
 }
