@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T20:47:58.443265",
+  "updated_at": "2027-01-01T00:51:36.737429",
   "stats": {
     "total_deals": 168,
     "active_deals": 3,
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-31T19:16:59.730892"
+      "posted_at": "2026-12-31T19:16:59.730892",
+      "verified_at": "2027-01-01T00:51:36.737429"
     },
     {
       "asin": "B0DT446S1W",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-31T03:53:23.523582"
+      "posted_at": "2026-12-31T03:53:23.523582",
+      "verified_at": "2027-01-01T00:51:36.737429"
     },
     {
       "asin": "B09VTDMRY7",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-30T23:37:24.222344"
+      "posted_at": "2026-12-30T23:37:24.222344",
+      "verified_at": "2027-01-01T00:51:36.737429"
     },
     {
       "asin": "AJ_PUMA_SMASHIC_WHITE",
@@ -3472,7 +3475,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T20:47:58.442799",
+      "posted_at": "2027-01-01T00:51:36.643306",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3498,7 +3501,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T20:47:58.442812",
+      "posted_at": "2027-01-01T00:51:36.643314",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3524,7 +3527,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-31T20:47:58.442820",
+      "posted_at": "2027-01-01T00:51:36.643318",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
