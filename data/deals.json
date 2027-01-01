@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-01T11:43:10.786089",
+  "updated_at": "2027-01-01T16:15:11.547859",
   "stats": {
-    "total_deals": 169,
+    "total_deals": 170,
     "active_deals": 4,
-    "expired_deals": 165,
-    "avg_discount": "58%",
+    "expired_deals": 166,
+    "avg_discount": "62%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2027-01-01T07:48:15.926691"
+      "posted_at": "2027-01-01T07:48:15.926691",
+      "verified_at": "2027-01-01T16:15:11.547859"
     },
     {
       "asin": "B0G6F726G9",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-31T19:16:59.730892"
+      "posted_at": "2026-12-31T19:16:59.730892",
+      "verified_at": "2027-01-01T16:15:11.547859"
     },
     {
       "asin": "B0DT446S1W",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2026-12-31T03:53:23.523582"
+      "posted_at": "2026-12-31T03:53:23.523582",
+      "verified_at": "2027-01-01T16:15:11.547859"
     },
     {
       "asin": "B09VTDMRY7",
@@ -136,7 +139,7 @@
       "store": "Amazon India",
       "category": "kitchen",
       "category_label": "Home & Living",
-      "deal_price": "₹679",
+      "deal_price": "₹579",
       "deal_price_num": 679,
       "original_price": "₹1,990",
       "discount": "66% OFF",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-30T23:37:24.222344"
+      "posted_at": "2026-12-30T23:37:24.222344",
+      "verified_at": "2027-01-01T16:15:11.547859"
+    },
+    {
+      "asin": "FK_ACCHNCXFN4YMXA6Z",
+      "title": "TRIGGR Kraken X5 with 50H Battery, BT v6.0, 40 ms Low Latency, 4-Mic ENC, Rapid Pairing Bluetooth",
+      "store": "Flipkart",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹799",
+      "deal_price_num": 799,
+      "original_price": "₹3,999",
+      "discount": "80% OFF",
+      "discount_num": 80,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/b/o/2/-enriched-transparent-2-original-imahtec3g5svrycb.png?q=85",
+      "url": "https://fktr.in/ZZMorjf",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2027-01-01T16:15:06.742157",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2027-01-01T16:15:11.547859"
     },
     {
       "asin": "AJ_PUMA_SMASHIC_WHITE",
@@ -3496,7 +3526,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-01T11:43:10.785747",
+      "posted_at": "2027-01-01T16:15:11.399290",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3522,7 +3552,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-01T11:43:10.785756",
+      "posted_at": "2027-01-01T16:15:11.399301",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3548,7 +3578,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-01T11:43:10.785761",
+      "posted_at": "2027-01-01T16:15:11.399310",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
