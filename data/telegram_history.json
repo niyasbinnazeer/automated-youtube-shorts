@@ -2101,5 +2101,32 @@
     "price": "₹299",
     "discount": "70% OFF",
     "image": "https://m.media-amazon.com/images/I/518VqIk4DTL.jpg"
+  },
+  "FK_ACCHNCXFN4YMXA6Z": {
+    "asin": "FK_ACCHNCXFN4YMXA6Z",
+    "title": "TRIGGR Kraken X5 with 50H Battery, BT v6.0, 40 ms Low Latency, 4-Mic ENC, Rapid Pairing Bluetooth",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Audio",
+    "deal_price": "₹799",
+    "deal_price_num": 799,
+    "original_price": "₹3,999",
+    "discount": "80% OFF",
+    "discount_num": 80,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/b/o/2/-enriched-transparent-2-original-imahtec3g5svrycb.png?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/b/o/2/-enriched-transparent-2-original-imahtec3g5svrycb.png?q=85",
+    "url": "https://fktr.in/ZZMorjf",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 80% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2027-01-01T16:15:06.742145",
+    "timestamp": "2027-01-01T16:15:06.742157",
+    "price": "₹799"
   }
 }
