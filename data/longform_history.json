@@ -492,6 +492,17 @@
       "video_path": "",
       "published_at": "2027-01-01T20:46:37.564684",
       "skipped": true
+    },
+    {
+      "topic_id": "topic_26",
+      "theme": "Magnetic MagSafe & Wireless Charging Gear",
+      "max_price": 999,
+      "asins": [],
+      "titles": [],
+      "video_id": "",
+      "video_path": "",
+      "published_at": "2027-01-02T18:55:33.392904",
+      "skipped": true
     }
   ]
 }
