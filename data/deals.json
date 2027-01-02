@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-02T14:59:12.803510",
+  "updated_at": "2027-01-02T16:43:25.097309",
   "stats": {
-    "total_deals": 172,
+    "total_deals": 173,
     "active_deals": 4,
-    "expired_deals": 168,
-    "avg_discount": "64%",
+    "expired_deals": 169,
+    "avg_discount": "65%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,7 +80,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2027-01-02T09:46:52.625351"
+      "posted_at": "2027-01-02T09:46:52.625351",
+      "verified_at": "2027-01-02T16:43:25.097309"
     },
     {
       "asin": "B06Y2CH63N",
@@ -104,7 +105,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2027-01-02T02:47:53.836339"
+      "posted_at": "2027-01-02T02:47:53.836339",
+      "verified_at": "2027-01-02T16:43:25.097309"
     },
     {
       "asin": "B0HPPLP7BM",
@@ -128,7 +130,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2027-01-01T07:48:15.926691"
+      "posted_at": "2027-01-01T07:48:15.926691",
+      "verified_at": "2027-01-02T16:43:25.097309"
     },
     {
       "asin": "B0G6F726G9",
@@ -152,7 +155,34 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-31T19:16:59.730892"
+      "posted_at": "2026-12-31T19:16:59.730892",
+      "verified_at": "2027-01-02T16:43:25.097309"
+    },
+    {
+      "asin": "FK_ACCH77MF4NYVHZTE",
+      "title": "Aroma NB121 Pods Upto 40 Hours Playtime* Type C Fast Charging Dual Pairing Earbuds Bluetooth",
+      "store": "Flipkart",
+      "category": "audio",
+      "category_label": "Electronics & Audio",
+      "deal_price": "₹389",
+      "deal_price_num": 389,
+      "original_price": "₹1,299",
+      "discount": "70% OFF",
+      "discount_num": 70,
+      "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/d/u/0/nb121-pods-upto-40-hours-playtime-type-c-fast-charging-dual-enriched-transparent-1-original-imahh4a72k7jbk2h.png?q=85",
+      "url": "https://fktr.in/kouDbzo",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Flipkart Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2027-01-02T16:43:20.499866",
+      "expired_reason": "Product page removed (404)",
+      "expired_at": "2027-01-02T16:43:25.097309"
     },
     {
       "asin": "FK_ACCHNCXFN4YMXA6Z",
@@ -3572,7 +3602,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T14:59:12.803228",
+      "posted_at": "2027-01-02T16:43:24.988992",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3598,7 +3628,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T14:59:12.803239",
+      "posted_at": "2027-01-02T16:43:24.989003",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3624,7 +3654,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T14:59:12.803244",
+      "posted_at": "2027-01-02T16:43:24.989008",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
