@@ -2142,5 +2142,32 @@
     "price": "₹652",
     "discount": "75% OFF",
     "image": "https://m.media-amazon.com/images/I/61Rag7PIeiL.jpg"
+  },
+  "FK_ACCH77MF4NYVHZTE": {
+    "asin": "FK_ACCH77MF4NYVHZTE",
+    "title": "Aroma NB121 Pods Upto 40 Hours Playtime* Type C Fast Charging Dual Pairing Earbuds Bluetooth",
+    "store": "Flipkart",
+    "category": "audio",
+    "category_label": "Electronics & Audio",
+    "deal_price": "₹389",
+    "deal_price_num": 389,
+    "original_price": "₹1,299",
+    "discount": "70% OFF",
+    "discount_num": 70,
+    "image": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/d/u/0/nb121-pods-upto-40-hours-playtime-type-c-fast-charging-dual-enriched-transparent-1-original-imahh4a72k7jbk2h.png?q=85",
+    "image_url": "https://rukmini1.flixcart.com/image/612/612/xif0q/headphone/d/u/0/nb121-pods-upto-40-hours-playtime-type-c-fast-charging-dual-enriched-transparent-1-original-imahh4a72k7jbk2h.png?q=85",
+    "url": "https://fktr.in/kouDbzo",
+    "badge": "FLASH LOOT",
+    "features": [
+      "Verified Flipkart Assured Listing",
+      "Steep 70% Flash Discount",
+      "Easy Replacement & Fast Delivery"
+    ],
+    "verified": true,
+    "hotness": 95,
+    "expired": false,
+    "posted_at": "2027-01-02T16:43:20.499855",
+    "timestamp": "2027-01-02T16:43:20.499866",
+    "price": "₹389"
   }
 }
