@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-02T09:46:54.895058",
+  "updated_at": "2027-01-02T10:44:07.919394",
   "stats": {
     "total_deals": 172,
     "active_deals": 4,
     "expired_deals": 168,
-    "avg_discount": "58%",
+    "avg_discount": "64%",
     "coupons_active": 4
   },
   "coupons": [
@@ -80,8 +80,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2027-01-02T09:46:52.625351",
-      "verified_at": "2027-01-02T09:46:54.895058"
+      "posted_at": "2027-01-02T09:46:52.625351"
     },
     {
       "asin": "B06Y2CH63N",
@@ -105,8 +104,7 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2027-01-02T02:47:53.836339",
-      "verified_at": "2027-01-02T09:46:54.895058"
+      "posted_at": "2027-01-02T02:47:53.836339"
     },
     {
       "asin": "B0HPPLP7BM",
@@ -130,8 +128,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2027-01-01T07:48:15.926691",
-      "verified_at": "2027-01-02T09:46:54.895058"
+      "posted_at": "2027-01-01T07:48:15.926691"
     },
     {
       "asin": "B0G6F726G9",
@@ -155,33 +152,7 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2026-12-31T19:16:59.730892",
-      "verified_at": "2027-01-02T09:46:54.895058"
-    },
-    {
-      "asin": "B0DT446S1W",
-      "title": "YATWIN Silicone Back Case",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹312",
-      "deal_price_num": 312,
-      "original_price": "₹450",
-      "discount": "31% OFF",
-      "discount_num": 31,
-      "image": "https://m.media-amazon.com/images/I/51UXdnizeDL.jpg",
-      "url": "https://amazon.in/dp/B0DT446S1W?tag=dealcircuit08-21",
-      "badge": "VERIFIED DEAL",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 85,
-      "expired": true,
-      "posted_at": "2026-12-31T03:53:23.523582",
-      "expired_reason": "Deal duration exceeded (TTL 48h)"
+      "posted_at": "2026-12-31T19:16:59.730892"
     },
     {
       "asin": "FK_ACCHNCXFN4YMXA6Z",
@@ -234,6 +205,31 @@
       "posted_at": "2026-12-31T11:46:49.169718",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-31T11:46:51.944653"
+    },
+    {
+      "asin": "B0DT446S1W",
+      "title": "YATWIN Silicone Back Case",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹312",
+      "deal_price_num": 312,
+      "original_price": "₹450",
+      "discount": "31% OFF",
+      "discount_num": 31,
+      "image": "https://m.media-amazon.com/images/I/51UXdnizeDL.jpg",
+      "url": "https://amazon.in/dp/B0DT446S1W?tag=dealcircuit08-21",
+      "badge": "VERIFIED DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": true,
+      "posted_at": "2026-12-31T03:53:23.523582",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "B09VTDMRY7",
@@ -3576,7 +3572,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T09:46:54.721946",
+      "posted_at": "2027-01-02T10:44:07.919052",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3602,7 +3598,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T09:46:54.721964",
+      "posted_at": "2027-01-02T10:44:07.919063",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3628,7 +3624,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T09:46:54.721972",
+      "posted_at": "2027-01-02T10:44:07.919068",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
