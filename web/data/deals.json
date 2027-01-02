@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-02T02:47:56.051473",
+  "updated_at": "2027-01-02T09:46:54.895058",
   "stats": {
-    "total_deals": 171,
+    "total_deals": 172,
     "active_deals": 4,
-    "expired_deals": 167,
-    "avg_discount": "56%",
+    "expired_deals": 168,
+    "avg_discount": "58%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0H3Q1SL5S",
+      "title": "GoSriKi Women's Polyester Printed Straight Kurta Set",
+      "store": "Amazon India",
+      "category": "fashion",
+      "category_label": "Fashion & Apparel",
+      "deal_price": "₹652",
+      "deal_price_num": 652,
+      "original_price": "₹2,600",
+      "discount": "75% OFF",
+      "discount_num": 75,
+      "image": "https://m.media-amazon.com/images/I/61Rag7PIeiL.jpg",
+      "url": "https://amazon.in/dp/B0H3Q1SL5S?tag=dealcircuit08-21",
+      "badge": "FLASH LOOT",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": false,
+      "posted_at": "2027-01-02T09:46:52.625351",
+      "verified_at": "2027-01-02T09:46:54.895058"
+    },
+    {
       "asin": "B06Y2CH63N",
       "title": "Allen Solly Men’s Polo T‑Shirt",
       "store": "Amazon India",
@@ -81,7 +106,7 @@
       "hotness": 85,
       "expired": false,
       "posted_at": "2027-01-02T02:47:53.836339",
-      "verified_at": "2027-01-02T02:47:56.051473"
+      "verified_at": "2027-01-02T09:46:54.895058"
     },
     {
       "asin": "B0HPPLP7BM",
@@ -106,7 +131,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2027-01-01T07:48:15.926691",
-      "verified_at": "2027-01-02T02:47:56.051473"
+      "verified_at": "2027-01-02T09:46:54.895058"
     },
     {
       "asin": "B0G6F726G9",
@@ -131,7 +156,7 @@
       "hotness": 95,
       "expired": false,
       "posted_at": "2026-12-31T19:16:59.730892",
-      "verified_at": "2027-01-02T02:47:56.051473"
+      "verified_at": "2027-01-02T09:46:54.895058"
     },
     {
       "asin": "B0DT446S1W",
@@ -154,33 +179,8 @@
       ],
       "verified": true,
       "hotness": 85,
-      "expired": false,
-      "posted_at": "2026-12-31T03:53:23.523582",
-      "verified_at": "2027-01-02T02:47:56.051473"
-    },
-    {
-      "asin": "B09VTDMRY7",
-      "title": "FUR JADEN Anti Theft Number Lock Backpack",
-      "store": "Amazon India",
-      "category": "kitchen",
-      "category_label": "Home & Living",
-      "deal_price": "₹679",
-      "deal_price_num": 679,
-      "original_price": "₹1,990",
-      "discount": "66% OFF",
-      "discount_num": 66,
-      "image": "https://m.media-amazon.com/images/I/61egMfcDWlL.jpg",
-      "url": "https://amazon.in/dp/B09VTDMRY7?tag=dealcircuit08-21",
-      "badge": "MEGA DROP",
-      "features": [
-        "Verified Amazon India Authentic Item",
-        "Verified Price Crash",
-        "Fast Doorstep Delivery"
-      ],
-      "verified": true,
-      "hotness": 95,
       "expired": true,
-      "posted_at": "2026-12-30T23:37:24.222344",
+      "posted_at": "2026-12-31T03:53:23.523582",
       "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
@@ -234,6 +234,31 @@
       "posted_at": "2026-12-31T11:46:49.169718",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-12-31T11:46:51.944653"
+    },
+    {
+      "asin": "B09VTDMRY7",
+      "title": "FUR JADEN Anti Theft Number Lock Backpack",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹679",
+      "deal_price_num": 679,
+      "original_price": "₹1,990",
+      "discount": "66% OFF",
+      "discount_num": 66,
+      "image": "https://m.media-amazon.com/images/I/61egMfcDWlL.jpg",
+      "url": "https://amazon.in/dp/B09VTDMRY7?tag=dealcircuit08-21",
+      "badge": "MEGA DROP",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 95,
+      "expired": true,
+      "posted_at": "2026-12-30T23:37:24.222344",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_SMWHG9B9KWQGTJDB",
@@ -3551,7 +3576,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T02:47:55.923513",
+      "posted_at": "2027-01-02T09:46:54.721946",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3577,7 +3602,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T02:47:55.923523",
+      "posted_at": "2027-01-02T09:46:54.721964",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3603,7 +3628,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T02:47:55.923529",
+      "posted_at": "2027-01-02T09:46:54.721972",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
