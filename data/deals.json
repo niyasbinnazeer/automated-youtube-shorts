@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-02T19:14:39.944731",
+  "updated_at": "2027-01-02T21:12:58.230740",
   "stats": {
-    "total_deals": 173,
+    "total_deals": 174,
     "active_deals": 4,
-    "expired_deals": 169,
-    "avg_discount": "64%",
+    "expired_deals": 170,
+    "avg_discount": "61%",
     "coupons_active": 4
   },
   "coupons": [
@@ -59,6 +59,31 @@
   ],
   "deals": [
     {
+      "asin": "B0G151MCJR",
+      "title": "Happi Planet Washing Machine Cleaner & Descaler",
+      "store": "Amazon India",
+      "category": "kitchen",
+      "category_label": "Home & Living",
+      "deal_price": "₹158",
+      "deal_price_num": 158,
+      "original_price": "₹290",
+      "discount": "47% OFF",
+      "discount_num": 47,
+      "image": "https://m.media-amazon.com/images/I/513ZUC5RfIL.jpg",
+      "url": "https://amazon.in/dp/B0G151MCJR?tag=dealcircuit08-21",
+      "badge": "LOOT DEAL",
+      "features": [
+        "Verified Amazon India Authentic Item",
+        "Verified Price Crash",
+        "Fast Doorstep Delivery"
+      ],
+      "verified": true,
+      "hotness": 85,
+      "expired": false,
+      "posted_at": "2027-01-02T21:12:55.956880",
+      "verified_at": "2027-01-02T21:12:58.230740"
+    },
+    {
       "asin": "B0H3Q1SL5S",
       "title": "GoSriKi Women's Polyester Printed Straight Kurta Set",
       "store": "Amazon India",
@@ -80,7 +105,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2027-01-02T09:46:52.625351"
+      "posted_at": "2027-01-02T09:46:52.625351",
+      "verified_at": "2027-01-02T21:12:58.230740"
     },
     {
       "asin": "B06Y2CH63N",
@@ -104,7 +130,8 @@
       "verified": true,
       "hotness": 85,
       "expired": false,
-      "posted_at": "2027-01-02T02:47:53.836339"
+      "posted_at": "2027-01-02T02:47:53.836339",
+      "verified_at": "2027-01-02T21:12:58.230740"
     },
     {
       "asin": "B0HPPLP7BM",
@@ -128,7 +155,8 @@
       "verified": true,
       "hotness": 95,
       "expired": false,
-      "posted_at": "2027-01-01T07:48:15.926691"
+      "posted_at": "2027-01-01T07:48:15.926691",
+      "verified_at": "2027-01-02T21:12:58.230740"
     },
     {
       "asin": "B0G6F726G9",
@@ -151,8 +179,9 @@
       ],
       "verified": true,
       "hotness": 95,
-      "expired": false,
-      "posted_at": "2026-12-31T19:16:59.730892"
+      "expired": true,
+      "posted_at": "2026-12-31T19:16:59.730892",
+      "expired_reason": "Deal duration exceeded (TTL 48h)"
     },
     {
       "asin": "FK_ACCH77MF4NYVHZTE",
@@ -3598,7 +3627,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T19:14:39.944392",
+      "posted_at": "2027-01-02T21:12:58.066648",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3624,7 +3653,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T19:14:39.944401",
+      "posted_at": "2027-01-02T21:12:58.066661",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T16:26:16.773299"
     },
@@ -3650,7 +3679,7 @@
       "verified": true,
       "hotness": 95,
       "expired": true,
-      "posted_at": "2027-01-02T19:14:39.944407",
+      "posted_at": "2027-01-02T21:12:58.066669",
       "expired_reason": "Product page removed (404)",
       "expired_at": "2026-11-11T22:54:09.559509"
     },
